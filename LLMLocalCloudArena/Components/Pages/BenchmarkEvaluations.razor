@@ -1,0 +1,476 @@
+@page "/benchmark-evaluations"
+@rendermode InteractiveServer
+
+@using Microsoft.Extensions.Localization
+@using LLMLocalCloudArena.Components.Pages.Components
+@using LLMLocalCloudArena.Models.DTO
+@using LLMLocalCloudArena.Resources
+@using LLMLocalCloudArena.Services.Interfaces.Repositories
+@using LLMLocalCloudArena.Services.Interfaces.Services
+
+@inject IStringLocalizer<SharedResources> L
+@inject IBenchmarkRepository BenchmarkRepo
+@inject IDialogService DialogService
+@inject ILogger<BenchmarkEvaluations> Logger
+@inject IJSRuntime JS
+@inject IAnalysisService AnalysisService
+@inject ITopicInsightService TopicInsightService
+@inject IJudgeNameService JudgeNameService
+
+<div class="page">
+
+    <PageHeader Title="@L["Benchmarks"]" />
+
+    <FluentTabs @bind-ActiveTabId="_activeTabId" Class="benchmarks-tabs">
+        <FluentTab Id="avaliacoes" Label="@L["Benchmarks.TabEvaluations"]">
+            <div class="tab-content">
+                <div class="toolbar">
+
+                    <div class="toolbar-content">
+
+                        <div class="toolbar-row" style="display: flex; gap: 10px; align-items: center; width: 100%; margin:10px; flex-wrap: wrap;">
+                            <FluentSearch @bind-Value="_search"
+                                          @bind-Value:after="AplicarFiltros"
+                                          Placeholder="@L["Benchmarks.SearchPlaceholder"]"
+                                          class="search-box"
+                                          Clearable="true" />
+                            <FluentSpacer />
+                            <FluentButton Appearance="Appearance.Outline"
+                                          Disabled="@(_benchmarks.Any() == false)"
+                                          IconStart="@(new Icons.Regular.Size24.ArrowDownload())"
+                                          @onclick="ExportarParaExcel">
+                                @L["Common.ExportExcel"]
+                            </FluentButton>
+
+                            <FluentButton Appearance="Appearance.Outline"
+                                          Disabled="@(!_podeExportarPdf)"
+                                          IconStart="@(new Icons.Regular.Size24.DocumentText())"
+                                          @onclick="ExportarParaPdfAsync">
+                                @L["Benchmarks.ExportPdf"]
+                            </FluentButton>
+                            @if (!_podeExportarPdf && _quantidadePorAvaliar > 0)
+                            {
+                                <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px; max-width: 280px;">
+                                    @L["Benchmarks.ExportPdfHint", _quantidadePorAvaliar]
+                                </FluentLabel>
+                            }
+
+                            <FluentButton Appearance="Appearance.Accent"
+                                          Disabled="@(_benchmarks.Any() == false || _isAnalyzing)"
+                                          IconStart="@(new Icons.Regular.Size24.BrainCircuit())"
+                                          @onclick="AnalisarResultadosComModeloLocal">
+                                @L["Benchmarks.AnalysisLocal"]
+                            </FluentButton>
+
+                            <FluentButton Id="@_deleteMenuAnchorId"
+                                          Appearance="Appearance.Lightweight"
+                                          Disabled="@(_benchmarks.Any() == false)"
+                                          Color="rgba(255, 255,255, 1)"
+                                          BackgroundColor="rgba(231, 54, 24, 1)" Style="color:white"
+                                          IconStart="@(new Icons.Regular.Size16.Delete())">
+                                @L["Benchmarks.DeleteAll"]
+                            </FluentButton>
+                            <FluentMenu Anchor="@_deleteMenuAnchorId" Trigger="MouseButton.Left">
+                                <FluentMenuItem OnClick="@(() => DeleteByScopeAsync(DeleteScope.Filtrados))"
+                                                Disabled="@(_quantidadeFiltrados == 0)">
+                                    @L["Benchmarks.DeleteFiltered", _quantidadeFiltrados]
+                                </FluentMenuItem>
+                                <FluentMenuItem OnClick="@(() => DeleteByScopeAsync(DeleteScope.PorAvaliar))"
+                                                Disabled="@(_quantidadePorAvaliar == 0)">
+                                    @L["Benchmarks.DeleteUnevaluated", _quantidadePorAvaliar]
+                                </FluentMenuItem>
+                                <FluentMenuItem OnClick="@(() => DeleteByScopeAsync(DeleteScope.Avaliados))"
+                                                Disabled="@(_quantidadeAvaliados == 0)">
+                                    @L["Benchmarks.DeleteEvaluated", _quantidadeAvaliados]
+                                </FluentMenuItem>
+                                <FluentMenuItem OnClick="@(() => DeleteByScopeAsync(DeleteScope.Todos))"
+                                                Disabled="@(_benchmarks.Any() == false)">
+                                    @L["Benchmarks.DeleteAllWithCount", _benchmarks.Count()]
+                                </FluentMenuItem>
+                            </FluentMenu>
+
+                        </div>
+
+                        <div class="filter-bar">
+                            <FluentButton Appearance="@GetAppearance(BenchmarkFilter.Todos)"
+                                          IconStart="@(new Icons.Regular.Size20.Grid())"
+                                          @onclick="() => _filtroAtual = BenchmarkFilter.Todos">
+                                @L["Benchmarks.FilterAll"]
+                            </FluentButton>
+                            <FluentButton Appearance="@GetAppearance(BenchmarkFilter.PorAvaliar)"
+                                          IconStart="@(new Icons.Regular.Size20.Warning())"
+                                          @onclick="() => _filtroAtual = BenchmarkFilter.PorAvaliar">
+                                @L["Benchmarks.FilterToEvaluate"]
+                            </FluentButton>
+                            <FluentButton Appearance="@GetAppearance(BenchmarkFilter.Avaliados)"
+                                          IconStart="@(new Icons.Regular.Size20.Checkmark())"
+                                          @onclick="() => _filtroAtual = BenchmarkFilter.Avaliados">
+                                @L["Benchmarks.FilterEvaluated"]
+                            </FluentButton>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="grid-container">
+
+                    <FluentDataGrid Items="@FilteredBenchmarks"
+                                    TGridItem="BenchmarkEvaluationModel"
+                                    Pagination="@_pagination" OnRowDoubleClick="OnDoubleClick"
+                                    RowSize="DataGridRowSize.Medium"
+                                    DisplayMode="DataGridDisplayMode.Grid"
+                                    class="benchmark-grid">
+
+                        <PropertyColumn Property="@(b => b.ResponseId)" Width="110px" Align="Align.Center" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["SystemLogs.ColId"]</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <PropertyColumn Property="@(b => b.NomeModeloDisplay)" Title="@L["Benchmarks.ColModel"]" Sortable="true" Width="350px">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["Benchmarks.ColModel"]</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <TemplateColumn Title="@L["Benchmarks.ColDescription"]" Tooltip="true" Width="290px" Align="Align.Start">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["Benchmarks.ColDescription"]</span>
+                            </HeaderCellTitleTemplate>
+                            <ChildContent Context="context">
+                                <div class="prompt-cell">
+                                    @context.Descricao
+                                </div>
+                            </ChildContent>
+                        </TemplateColumn>
+
+                        <PropertyColumn Property="@(b => b.Slot1Rating)" Title="@RotuloColuna1" Align="Align.Center" Width="90px" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-blue">@RotuloColuna1</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <PropertyColumn Property="@(b => b.Slot2Rating)" Title="@RotuloColuna2" Align="Align.Center" Width="130px" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-blue">@RotuloColuna2</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <PropertyColumn Property="@(b => b.TokensPorSegundo)"
+                                        Title="@L["Benchmarks.ColTokensPerSecond"]"
+                                        Align="Align.Center" Width="110px" Format="F1" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["Benchmarks.ColTokensPerSecond"]</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <PropertyColumn Property="@(b => b.TamanhoTokens)"
+                                        Title="@L["Benchmarks.ColTokens"]"
+                                        Align="Align.Center" Width="100px" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["Benchmarks.ColTokens"]</span>
+                            </HeaderCellTitleTemplate>
+                        </PropertyColumn>
+
+                        <TemplateColumn Title="@L["Benchmarks.ColTime"]" Align="Align.Center" Width="100px" Sortable="true">
+                            <HeaderCellTitleTemplate>
+                                <span class="header-columns">@L["Benchmarks.ColTime"]</span>
+                            </HeaderCellTitleTemplate>
+                            <ChildContent Context="context">
+                                <span>@context.TempoPuroFormatado</span>
+                            </ChildContent>
+                        </TemplateColumn>
+
+                        <TemplateColumn Title="@L["Benchmarks.ColActions"]" Align="Align.Center" Width="140px">
+                            <FluentButton Appearance="Appearance.Outline"
+                                          IconStart="@(new Icons.Regular.Size24.Eye())"
+                                          OnClick="@(() => OpenDetailDialog(context))"
+                                          Title="@L["Benchmarks.ViewDetails"]" />
+                            <FluentButton Appearance="Appearance.Outline"
+                                          Color="Color.Error"
+                                          IconStart="@(new Icons.Regular.Size16.Delete())"
+                                          OnClick="@(() => DeleteBenchmark(context.ResponseId))"
+                                          Title="@L["Benchmarks.Delete"]" />
+                        </TemplateColumn>
+
+                    </FluentDataGrid>
+
+                </div>
+
+                <div class="pager">
+                    <FluentPaginator State="@_pagination" />
+                </div>
+            </div>
+        </FluentTab>
+
+        <FluentTab Id="topicos" Label="@L["Benchmarks.TabTopics"]">
+            <div class="tab-content">
+                @if (_topicInsights.Count > 0)
+                {
+                    <div class="grid-container topics-view">
+                        <FluentDataGrid Items="@_topicInsights.AsQueryable()"
+                                        TGridItem="TopicInsight"
+                                        DisplayMode="DataGridDisplayMode.Table"
+                                        RowSize="DataGridRowSize.Medium">
+                            <TemplateColumn Title="@L["Benchmarks.TopicsColTopic"]" Width="150px">
+                                <ChildContent Context="topic">
+                                    <span class="topic-name">@NomeTopico(topic.Topic)</span>
+                                </ChildContent>
+                            </TemplateColumn>
+                            <PropertyColumn Property="@(t => t.BestModel)" Title="@L["Benchmarks.TopicsColBestModel"]" Width="320px" />
+                            <PropertyColumn Property="@(t => t.BestScore)" Title="@L["Benchmarks.TopicsColScore"]"
+                                            Format="F1" Align="Align.Center" Width="90px" />
+                            <PropertyColumn Property="@(t => t.EvaluatedCount)" Title="@L["Benchmarks.TopicsColSamples"]"
+                                            Align="Align.Center" Width="120px" />
+                            <TemplateColumn Title="@L["Benchmarks.TopicsColRecommendation"]" Width="170px">
+                                <ChildContent Context="topic">
+                                    <span class="topic-badge @(topic.Recommended ? "topic-badge-success" : "topic-badge-warning")">
+                                        @(topic.Recommended ? L["Benchmarks.TopicsRecommended"] : L["Benchmarks.TopicsNotRecommended"])
+                                    </span>
+                                </ChildContent>
+                            </TemplateColumn>
+                        </FluentDataGrid>
+                    </div>
+                }
+                else
+                {
+                    <p class="topics-empty">@L["Benchmarks.TopicsNoData"]</p>
+                }
+            </div>
+        </FluentTab>
+    </FluentTabs>
+
+    @if (_mostrarPainelAnalise)
+    {
+        <FluentDialog Hidden="@(!_mostrarPainelAnalise)"
+                      Modal="true"
+                      Class="evaluation-detail-benchmark analysis-dialog"
+                      Style="--dialog-width: 800px; --dialog-height: auto;"
+                      TrapFocus="true"
+                      AriaLabel="@L["Benchmarks.AriaLabelDetail"]">
+            <FluentDialogBody>
+                <BenchmarkAnalysisViewer IsAnalyzing="@_isAnalyzing"
+                                         IsAnalyzingChanged="@((b) => _isAnalyzing = b)"
+                                         AnaliseResultado="@_resultadoLocal"
+                                         AnaliseResultadoChanged="@((r) => _resultadoLocal = r)" />
+            </FluentDialogBody>
+            <FluentDialogFooter>
+                <FluentSpacer />
+                <FluentButton Appearance="Appearance.Outline" Color="Color.Neutral"
+                              Disabled="@_isAnalyzing"
+                              OnClick="@(() => _mostrarPainelAnalise = false)">
+                    @L["Common.Close"]
+                </FluentButton>
+            </FluentDialogFooter>
+        </FluentDialog>
+    }
+
+</div>
+
+<BenchmarkEvaluationDetail Response="@_selectedDetailResponse"
+                           Visible="@_isDetailDialogVisible"
+                           VisibleChanged="@((v) => _isDetailDialogVisible = v)"
+                           OnClose="@CloseDetailDialog" />
+
+<style>
+    .page {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: var(--fill-color);
+    }
+
+    .benchmarks-tabs {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+        .benchmarks-tabs fluent-tab-panel {
+            height: 100%;
+            min-height: 0;
+        }
+
+    .tab-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .toolbar {
+        flex: 0 0 auto;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--neutral-stroke-rest);
+        background: var(--fill-color);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    .topics-view {
+        padding: 0 12px;
+    }
+
+        .topics-view td {
+            vertical-align: middle;
+        }
+
+    .topics-empty {
+        padding: 24px 12px;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .topic-name {
+        font-weight: 700;
+        color: var(--accent-fill-rest, #0078d4);
+    }
+
+    .topic-badge {
+        display: inline-block;
+        padding: 1px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    .topic-badge-success {
+        color: var(--success);
+        border-color: var(--success);
+    }
+
+    .topic-badge-warning {
+        color: var(--warning);
+        border-color: var(--warning);
+    }
+
+    .grid-container {
+        margin-top: 1rem;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+    }
+
+    fluent-data-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+    }
+
+    .prompt-cell {
+        display: block;
+        white-space: pre-wrap !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        min-width: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--neutral-foreground-rest);
+    }
+
+    fluent-data-grid-cell {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+
+        fluent-data-grid-cell[grid-column="Prompt"] {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
+        }
+
+    .pager {
+        flex: 0 0 auto;
+        position: sticky;
+        bottom: 0;
+        z-index: 30;
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        padding: 8px 0;
+        background: var(--fill-color);
+        border-top: 1px solid var(--neutral-stroke-rest);
+        backdrop-filter: blur(6px);
+    }
+
+    .toolbar-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filter-bar {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+        .filter-bar fluent-button {
+            border-radius: 999px;
+            min-width: 140px;
+            transition: all .15s ease;
+        }
+
+    @@media (max-width: 768px) {
+        .filter-bar {
+            flex-wrap: wrap;
+        }
+
+            .filter-bar fluent-button {
+                min-width: auto;
+            }
+
+        .toolbar-row {
+            margin: 12px 8px !important;
+            gap: 8px !important;
+        }
+
+        .search-box {
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+
+        .toolbar-row fluent-spacer,
+        .toolbar-row div.spacer {
+            flex: 0 0 100%;
+            height: 0;
+        }
+    }
+
+    .header-blue {
+        display: flex;
+        justify-content: center;
+        color: var(--accent-fill-rest, #0078d4) !important;
+        font-weight: 700;
+        font-size: 0.9rem;
+        border-radius: 3px;
+        border: 1px solid var(--neutral-stroke-rest);
+        align-items: center;
+        padding: 2px 8px;
+        white-space: nowrap;
+    }
+
+    .header-columns {
+        color: var(--accent-fill-rest, #0078d4);
+        font-weight: 700;
+    }
+
+    fluent-dialog.analysis-dialog::part(control) {
+        max-height: calc(100vh - 48px);
+    }
+
+    fluent-dialog.analysis-dialog .fluent-dialog-body {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
+</style>

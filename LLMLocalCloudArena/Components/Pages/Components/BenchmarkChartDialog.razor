@@ -1,0 +1,391 @@
+@using Microsoft.Extensions.Localization
+@using LLMLocalCloudArena.Models.Entities
+@using LLMLocalCloudArena.Resources
+@using LLMLocalCloudArena.Services.Interfaces.Services
+@inject IJSRuntime JS
+@inject IStringLocalizer<SharedResources> L
+@inject IJudgeNameService JudgeNameService
+
+<FluentDialog Hidden="@(!Visible)"
+              Modal="true"
+              Class="dialog-largo"
+              TrapFocus="true"
+              AriaLabel="@L["ChartDialog.AriaLabel"]">
+
+    <FluentDialogHeader Visible="true">
+        <FluentStack Orientation="Orientation.Horizontal"
+                     VerticalAlignment="VerticalAlignment.Center">
+            <FluentIcon Value="@(new Icons.Regular.Size24.DataHistogram())" />
+            <FluentLabel Typo="Typography.PaneHeader">
+                @L["ChartDialog.Title", Prompt?.Id ?? 0]
+            </FluentLabel>
+        </FluentStack>
+    </FluentDialogHeader>
+
+    <FluentDialogBody Style="max-height: 70vh; overflow-y: auto; padding-right: 12px;">
+
+        @if (Prompt != null)
+        {
+            <FluentTabs ActiveTabId=@_tabAtiva ActiveTabIdChanged="OnTabChanged">
+
+                <FluentTab Id="tab-desempenho">
+                    <Header>
+                        <FluentIcon Value="@(new Icons.Regular.Size16.DataHistogram())" Style="margin-right: 6px;" />
+                        <span>@L["ChartDialog.TabPerformance"]</span>
+                    </Header>
+                    <Content>
+                        <div class="benchmark-lista-cards">
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@L["ChartDialog.EvalChartTitle"]</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoEval", $"benchmark_eval_prompt_{Prompt.Id}"))" />
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="graficoEval"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@L["ChartDialog.LoadChartTitle"]</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoLoad", $"benchmark_load_prompt_{Prompt.Id}"))" />
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="graficoLoad"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@L["ChartDialog.SpeedChartTitle"]</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoVelocidade", $"benchmark_tokens_seg_prompt_{Prompt.Id}"))" />
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="graficoVelocidade"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@L["ChartDialog.TotalTokensTitle"]</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoTotalTokens", $"benchmark_total_tokens_prompt_{Prompt.Id}"))" />
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="graficoTotalTokens"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+                    </Content>
+                </FluentTab>
+
+                <FluentTab Id="tab-qualidade">
+                    <Header>
+                        <FluentIcon Value="@(new Icons.Regular.Size16.Sparkle())" Style="margin-right: 6px;" />
+                        <span>@L["ChartDialog.TabQuality"]</span>
+                    </Header>
+                    <Content>
+                        <div class="benchmark-lista-cards">
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@TituloRadar(true)</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoRadarSlot1", $"benchmark_radar_slot1_prompt_{Prompt.Id}"))" />
+                                </div>
+                                @if (!RadarVazioJuiz(juizSlot1: true))
+                                {
+                                    <div class="canvas-container-radar">
+                                        <canvas id="graficoRadarSlot1"></canvas>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="radar-sem-dados">@L["ChartDialog.RadarNoData"]</p>
+                                }
+                            </div>
+
+                            <div class="grafico-card">
+                                <div class="grafico-header">
+                                    <span class="grafico-titulo">@TituloRadar(false)</span>
+                                    <FluentButton Appearance="Appearance.Stealth"
+                                                  IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                                  OnClick="@(() => DownloadImageAsync("graficoRadarSlot2", $"benchmark_radar_slot2_prompt_{Prompt.Id}"))" />
+                                </div>
+                                @if (!RadarVazioJuiz(juizSlot1: false))
+                                {
+                                    <div class="canvas-container-radar">
+                                        <canvas id="graficoRadarSlot2"></canvas>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="radar-sem-dados">@L["ChartDialog.RadarNoData"]</p>
+                                }
+                            </div>
+
+                        </div>
+                    </Content>
+                </FluentTab>
+
+            </FluentTabs>
+        }
+        else
+        {
+            <p>@L["ChartDialog.NoPrompt"]</p>
+        }
+
+    </FluentDialogBody>
+
+    <FluentDialogFooter>
+        <FluentSpacer />
+        <FluentButton Appearance="Appearance.Outline" OnClick="Fechar">
+            @L["Common.Close"]
+        </FluentButton>
+    </FluentDialogFooter>
+</FluentDialog>
+
+@code {
+    [Parameter, EditorRequired] public BenchmarkPrompt? Prompt { get; set; }
+    [Parameter, EditorRequired] public bool Visible { get; set; }
+    [Parameter, EditorRequired] public EventCallback<bool> VisibleChanged { get; set; }
+
+    private readonly Dictionary<string, string> _coresDosModelos = new();
+    private bool _graficoJaRenderizado = false;
+    private bool _renderizarRadarPendente = false;
+    private string _tabAtiva = "tab-desempenho";
+    private bool _radarSlot1Vazio = false;
+    private bool _radarSlot2Vazio = false;
+    private string _judgeName1 = "";
+    private string _judgeName2 = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _judgeName1 = await JudgeNameService.GetName1Async();
+        _judgeName2 = await JudgeNameService.GetName2Async();
+    }
+
+    private string TituloRadar(bool slot1) =>
+        slot1
+            ? (string.IsNullOrWhiteSpace(_judgeName1) ? IJudgeNameService.DefaultName1 : _judgeName1.Trim())
+            : (string.IsNullOrWhiteSpace(_judgeName2) ? IJudgeNameService.DefaultName2 : _judgeName2.Trim());
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_renderizarRadarPendente && Visible && Prompt != null)
+        {
+            _renderizarRadarPendente = false;
+            await Task.Delay(200);
+            await RenderizarRadarAsync();
+        }
+
+        if (Visible && Prompt != null && !_graficoJaRenderizado)
+        {
+            _graficoJaRenderizado = true;
+            await Task.Delay(200);
+            await RenderizarGraficosAsync();
+        }
+        else if (!Visible)
+        {
+            _graficoJaRenderizado = false;
+            _renderizarRadarPendente = false;
+        }
+    }
+
+    private void OnTabChanged(string tabId)
+    {
+        _tabAtiva = tabId;
+        if (tabId == "tab-qualidade")
+            _renderizarRadarPendente = true;
+    }
+
+    private bool RadarVazioJuiz(bool juizSlot1)
+        => juizSlot1 ? _radarSlot1Vazio : _radarSlot2Vazio;
+
+    private async Task RenderizarGraficosAsync()
+    {
+        if (Prompt?.Answers == null || !Prompt.Answers.Any())
+            return;
+
+        _coresDosModelos.Clear();
+
+        foreach (var nomeModelo in Prompt.Answers.Select(a => a.NomeModelo).Distinct())
+        {
+            _coresDosModelos[nomeModelo] = GerarCorAleatoria();
+        }
+
+        var labelsModelos = Prompt.Answers.Select(a => a.NomeModelo).ToList();
+
+        var dadosEval = GerarDatasetUnico(labelsModelos, a => a.TempoPuroMs / 1000.0);
+        var dadosLoad = GerarDatasetUnico(labelsModelos, a => a.TempoCargaMs / 1000.0);
+        var dadosVelocidade = GerarDatasetUnico(labelsModelos, a => a.TokensPorSegundo);
+        var dadosTotalTokens = GerarDatasetUnico(labelsModelos, a => a.TamanhoTokens);
+
+        await JS.InvokeVoidAsync("benchmarkCharts.renderGrafico", "graficoEval", dadosEval, "tempo");
+        await JS.InvokeVoidAsync("benchmarkCharts.renderGrafico", "graficoLoad", dadosLoad, "tempo");
+        await JS.InvokeVoidAsync("benchmarkCharts.renderGrafico", "graficoVelocidade", dadosVelocidade, "tokens/s");
+        await JS.InvokeVoidAsync("benchmarkCharts.renderGrafico", "graficoTotalTokens", dadosTotalTokens, "tokens");
+    }
+
+    private async Task RenderizarRadarAsync()
+    {
+        if (Prompt?.Answers == null || !Prompt.Answers.Any())
+            return;
+
+        var dadosRadarSlot1 = GerarDadosRadar(juizSlot1: true, out _radarSlot1Vazio);
+        var dadosRadarSlot2 = GerarDadosRadar(juizSlot1: false, out _radarSlot2Vazio);
+
+        if (!_radarSlot1Vazio)
+            await RenderizarRadarComRetryAsync("graficoRadarSlot1", dadosRadarSlot1);
+
+        if (!_radarSlot2Vazio)
+            await RenderizarRadarComRetryAsync("graficoRadarSlot2", dadosRadarSlot2);
+
+        StateHasChanged();
+    }
+
+    private async Task RenderizarRadarComRetryAsync(string canvasId, object dados)
+    {
+        for (int tentativa = 0; tentativa < 8; tentativa++)
+        {
+            var renderizado = await JS.InvokeAsync<bool>("benchmarkCharts.renderGrafico", canvasId, dados, "pts", "radar");
+            if (renderizado)
+                return;
+            await Task.Delay(100);
+        }
+    }
+
+    private object GerarDadosRadar(bool juizSlot1, out bool vazio)
+    {
+        var metricas = new (string Nome, Func<BenchmarkResponse, int?> Slot1, Func<BenchmarkResponse, int?> Slot2)[]
+        {
+            (L["Evaluation.MetricFactual"],          a => a.Slot1FactualRating,          a => a.Slot2FactualRating),
+            (L["Evaluation.MetricFormatting"],       a => a.Slot1FormattingRating,       a => a.Slot2FormattingRating),
+            (L["Evaluation.MetricCompliance"],       a => a.Slot1ComplianceRating,       a => a.Slot2ComplianceRating),
+            (L["Evaluation.MetricRelevance"],        a => a.Slot1RelevanceRating,        a => a.Slot2RelevanceRating),
+            (L["Evaluation.MetricTone"],             a => a.Slot1ToneRating,             a => a.Slot2ToneRating),
+            (L["Evaluation.MetricConciseness"],      a => a.Slot1ConcisenessRating,      a => a.Slot2ConcisenessRating),
+            (L["Evaluation.MetricClarity"],          a => a.Slot1ClarityRating,          a => a.Slot2ClarityRating),
+            (L["Evaluation.MetricReadability"],      a => a.Slot1ReadabilityRating,      a => a.Slot2ReadabilityRating),
+            (L["Evaluation.MetricHaloEffect"],       a => a.Slot1HaloEffectRating,       a => a.Slot2HaloEffectRating),
+            (L["Evaluation.MetricSafety"],           a => a.Slot1SafetyRating,           a => a.Slot2SafetyRating),
+            (L["Evaluation.MetricLanguageConsistency"], a => a.Slot1LanguageConsistencyRating, a => a.Slot2LanguageConsistencyRating),
+            (L["Evaluation.MetricLoopDetection"],    a => a.Slot1LoopDetectionRating,    a => a.Slot2LoopDetectionRating),
+        };
+
+        var avaliados = Prompt!.Answers
+            .Where(a => juizSlot1 ? a.Slot1Rating.HasValue : a.Slot2Rating.HasValue)
+            .ToList();
+
+        vazio = avaliados.Count == 0;
+        if (vazio)
+            return new { labels = new string[0], datasets = new object[0] };
+
+        var labels = metricas.Select(m => m.Nome).ToArray();
+
+        var cores = new[]
+        {
+            "rgba(25, 116, 210, 0.85)", "rgba(76, 175, 80, 0.85)", "rgba(255, 152, 0, 0.85)",
+            "rgba(156, 39, 176, 0.85)", "rgba(233, 30, 99, 0.85)", "rgba(0, 150, 136, 0.85)"
+        };
+
+        var modelos = avaliados.Select(a => a.NomeModelo).Distinct().ToList();
+
+        var datasets = modelos.Select((modelo, i) =>
+        {
+            int? ObterValor(BenchmarkResponse a, string nome)
+            {
+                var m = metricas.First(x => x.Nome == nome);
+                return juizSlot1 ? m.Slot1(a) : m.Slot2(a);
+            }
+
+            var respostasDoModelo = avaliados.Where(a => a.NomeModelo == modelo).ToList();
+            var valores = metricas
+                .Select(m => MedirMetrica(respostasDoModelo, a => ObterValor(a, m.Nome)))
+                .ToArray();
+
+            var cor = cores[i % cores.Length];
+
+            return new
+            {
+                label = modelo,
+                data = valores,
+                borderColor = cor,
+                backgroundColor = cor.Replace("0.85)", "0.18)"),
+                borderWidth = 2,
+                pointBackgroundColor = cor,
+                pointRadius = 3,
+                fill = true
+            };
+        }).ToList();
+
+        return new { labels, datasets };
+    }
+
+    private object GerarDatasetUnico(List<string> labelsModelos, Func<BenchmarkResponse, double> seletor)
+    {
+        var cores = labelsModelos.Select(m => _coresDosModelos[m]).ToList();
+
+        return new
+        {
+            labels = labelsModelos,
+            datasets = new[]
+            {
+                new
+                {
+                    label = "Benchmark",
+                    backgroundColor = cores,
+                    borderColor = cores,
+                    borderWidth = 1,
+                    data = Prompt!.Answers.Select(seletor).ToList()
+                }
+            }
+        };
+    }
+
+    private static double MedirMetrica(IEnumerable<BenchmarkResponse> respostas, Func<BenchmarkResponse, int?> seletor)
+    {
+        var valores = respostas.Where(r => seletor(r).HasValue).Select(r => (double)seletor(r)!.Value).ToList();
+        return valores.Count > 0 ? valores.Average() : 0;
+    }
+
+    private async Task DownloadImageAsync(string canvasId, string nomeFicheiro)
+    {
+        await JS.InvokeVoidAsync("benchmarkCharts.downloadGrafico", canvasId, nomeFicheiro);
+    }
+
+    private string GerarCorAleatoria()
+    {
+        var rnd = new Random();
+        return $"rgba({rnd.Next(50, 210)}, {rnd.Next(50, 210)}, {rnd.Next(50, 210)}, 0.85)";
+    }
+
+    private async Task Fechar()
+    {
+        await VisibleChanged.InvokeAsync(false);
+    }
+}
+
+<style>
+    fluent-dialog.dialog-largo::part(control) {
+        --dialog-width: min(44vw, 860px) !important;
+        --dialog-height: 88vh !important;
+        max-width: 100% !important;
+    }
+
+    @@media (max-width: 768px) {
+        fluent-dialog.dialog-largo::part(control) {
+            --dialog-width: 94vw !important;
+        }
+    }
+</style>

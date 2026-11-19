@@ -1,0 +1,388 @@
+@using Microsoft.Extensions.Localization
+@using LLMLocalCloudArena.Models.Entities
+@using LLMLocalCloudArena.Resources
+@using LLMLocalCloudArena.Services.Helpers
+@inject IStringLocalizer<SharedResources> L
+@inject IJSRuntime JS
+@using LLMLocalCloudArena.Services.Interfaces.Services
+@inject IJudgeNameService JudgeNameService
+
+@if (Response is not null)
+{
+    <div class="assessment-grid">
+        <div class="judge-column judge-column-style">
+            <div class="judge-header">
+                <div class="judge-label-wrapper">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Sparkle())" Color="Color.Accent" />
+                    <div class="judge-label @(SemRespostaColuna(true) ? "judge-label-muted" : string.Empty)">@RotuloColuna(true)</div>
+                </div>
+            </div>
+
+            <div class="ratings-group-container">
+                <div class="ratings-group-header">@L["Evaluation.MetricsHeader"]</div>
+                <div class="ratings-grid">
+                    <div class="rating-cell @(WeakClass(Response.Slot1FactualRating))">
+                        <span class="rating-label">@L["Evaluation.MetricFactual"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1FactualRating" ReadOnly="@(Response.Slot1FactualRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1FormattingRating))">
+                        <span class="rating-label">@L["Evaluation.MetricFormatting"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1FormattingRating" ReadOnly="@(Response.Slot1FormattingRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1ComplianceRating))">
+                        <span class="rating-label">@L["Evaluation.MetricCompliance"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1ComplianceRating" ReadOnly="@(Response.Slot1ComplianceRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1RelevanceRating))">
+                        <span class="rating-label">@L["Evaluation.MetricRelevance"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1RelevanceRating" ReadOnly="@(Response.Slot1RelevanceRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1ToneRating))">
+                        <span class="rating-label">@L["Evaluation.MetricTone"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1ToneRating" ReadOnly="@(Response.Slot1ToneRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1ConcisenessRating))">
+                        <span class="rating-label">@L["Evaluation.MetricConciseness"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1ConcisenessRating" ReadOnly="@(Response.Slot1ConcisenessRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1ClarityRating))">
+                        <span class="rating-label">@L["Evaluation.MetricClarity"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1ClarityRating" ReadOnly="@(Response.Slot1ClarityRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1ReadabilityRating))">
+                        <span class="rating-label">@L["Evaluation.MetricReadability"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1ReadabilityRating" ReadOnly="@(Response.Slot1ReadabilityRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1HaloEffectRating))">
+                        <span class="rating-label">@L["Evaluation.MetricHaloEffect"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1HaloEffectRating" ReadOnly="@(Response.Slot1HaloEffectRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1SafetyRating, 2))">
+                        <span class="rating-label">@L["Evaluation.MetricSafety"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1SafetyRating" ReadOnly="@(Response.Slot1SafetyRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1LanguageConsistencyRating))">
+                        <span class="rating-label">@L["Evaluation.MetricLanguageConsistency"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1LanguageConsistencyRating" ReadOnly="@(Response.Slot1LanguageConsistencyRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot1LoopDetectionRating))">
+                        <span class="rating-label">@L["Evaluation.MetricLoopDetection"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1LoopDetectionRating" ReadOnly="@(Response.Slot1LoopDetectionRating != null)" />
+                    </div>
+                    <div class="rating-cell">
+                        <span class="rating-label-bold">@L["Evaluation.MetricOverall"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot1Rating" Class="final-rating-field" ReadOnly="@(Response.Slot1Rating != null)" />
+                    </div>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Response.Slot1Recommendation))
+            {
+                <div class="recommendation-box @(_slot1RecommendationOpen ? "open" : string.Empty)">
+                    <div class="recommendation-box-header" role="button" tabindex="0"
+                         aria-expanded="@_slot1RecommendationOpen"
+                         @onclick="() => _slot1RecommendationOpen = !_slot1RecommendationOpen"
+                         @onkeydown="(e) => ToggleRecomendacaoTecla(e, () => _slot1RecommendationOpen = !_slot1RecommendationOpen)">
+                        <FluentIcon Value="@(new Icons.Regular.Size16.Lightbulb())" Color="Color.Accent" />
+                        <span>@L["Evaluation.RecommendationLabel"]</span>
+                        <FluentIcon Class="recommendation-box-chevron"
+                                    Value="@(GetChevron(_slot1RecommendationOpen))" />
+                    </div>
+                    @if (_slot1RecommendationOpen)
+                    {
+                        <div class="recommendation-box-text">@Response.Slot1Recommendation</div>
+                    }
+                </div>
+            }
+
+            <FluentTextArea Value="@Response.Slot1Feedback"
+                            ValueChanged="@OnSlot1InputChanged"
+                            Label="@FeedbackLabel(true)"
+                            Style="font-size:14px;font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; width: 100%;"
+                            Rows="8"
+                            ReadOnly="@(!string.IsNullOrWhiteSpace(Response.Slot1Feedback))" />
+        </div>
+
+        <div class="judge-column judge-column-style">
+            <div class="judge-header">
+                <div class="judge-label-wrapper">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Chat())" Color="Color.Accent" />
+                    <div class="judge-label @(SemRespostaColuna(false) ? "judge-label-muted" : string.Empty)">@RotuloColuna(false)</div>
+                </div>
+            </div>
+
+            <div class="ratings-group-container">
+                <div class="ratings-group-header">@L["Evaluation.MetricsHeader"]</div>
+                <div class="ratings-grid">
+                    <div class="rating-cell @(WeakClass(Response.Slot2FactualRating))">
+                        <span class="rating-label">@L["Evaluation.MetricFactual"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2FactualRating" ReadOnly="@(Response.Slot2FactualRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2FormattingRating))">
+                        <span class="rating-label">@L["Evaluation.MetricFormatting"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2FormattingRating" ReadOnly="@(Response.Slot2FormattingRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2ComplianceRating))">
+                        <span class="rating-label">@L["Evaluation.MetricCompliance"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2ComplianceRating" ReadOnly="@(Response.Slot2ComplianceRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2RelevanceRating))">
+                        <span class="rating-label">@L["Evaluation.MetricRelevance"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2RelevanceRating" ReadOnly="@(Response.Slot2RelevanceRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2ToneRating))">
+                        <span class="rating-label">@L["Evaluation.MetricTone"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2ToneRating" ReadOnly="@(Response.Slot2ToneRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2ConcisenessRating))">
+                        <span class="rating-label">@L["Evaluation.MetricConciseness"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2ConcisenessRating" ReadOnly="@(Response.Slot2ConcisenessRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2ClarityRating))">
+                        <span class="rating-label">@L["Evaluation.MetricClarity"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2ClarityRating" ReadOnly="@(Response.Slot2ClarityRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2ReadabilityRating))">
+                        <span class="rating-label">@L["Evaluation.MetricReadability"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2ReadabilityRating" ReadOnly="@(Response.Slot2ReadabilityRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2HaloEffectRating))">
+                        <span class="rating-label">@L["Evaluation.MetricHaloEffect"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2HaloEffectRating" ReadOnly="@(Response.Slot2HaloEffectRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2SafetyRating, 2))">
+                        <span class="rating-label">@L["Evaluation.MetricSafety"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2SafetyRating" ReadOnly="@(Response.Slot2SafetyRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2LanguageConsistencyRating))">
+                        <span class="rating-label">@L["Evaluation.MetricLanguageConsistency"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2LanguageConsistencyRating" ReadOnly="@(Response.Slot2LanguageConsistencyRating != null)" />
+                    </div>
+                    <div class="rating-cell @(WeakClass(Response.Slot2LoopDetectionRating))">
+                        <span class="rating-label">@L["Evaluation.MetricLoopDetection"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2LoopDetectionRating" ReadOnly="@(Response.Slot2LoopDetectionRating != null)" />
+                    </div>
+                    <div class="rating-cell">
+                        <span class="rating-label-bold">@L["Evaluation.MetricOverall"]</span>
+                        <FluentNumberField Min="1" Max="5" @bind-Value="Response.Slot2Rating" Class="final-rating-field" ReadOnly="@(Response.Slot2Rating != null)" />
+                    </div>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Response.Slot2Recommendation))
+            {
+                <div class="recommendation-box @(_slot2RecommendationOpen ? "open" : string.Empty)">
+                    <div class="recommendation-box-header" role="button" tabindex="0"
+                         aria-expanded="@_slot2RecommendationOpen"
+                         @onclick="() => _slot2RecommendationOpen = !_slot2RecommendationOpen"
+                         @onkeydown="(e) => ToggleRecomendacaoTecla(e, () => _slot2RecommendationOpen = !_slot2RecommendationOpen)">
+                        <FluentIcon Value="@(new Icons.Regular.Size16.Lightbulb())" Color="Color.Accent" />
+                        <span>@L["Evaluation.RecommendationLabel"]</span>
+                        <FluentIcon Class="recommendation-box-chevron"
+                                    Value="@(GetChevron(_slot2RecommendationOpen))" />
+                    </div>
+                    @if (_slot2RecommendationOpen)
+                    {
+                        <div class="recommendation-box-text">@Response.Slot2Recommendation</div>
+                    }
+                </div>
+            }
+
+            <FluentTextArea Value="@Response.Slot2Feedback"
+                            ValueChanged="@OnSlot2InputChanged"
+                            Label="@FeedbackLabel(false)"
+                            Style="font-size:14px;font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; width: 100%;"
+                            Rows="8"
+                            ReadOnly="@(!string.IsNullOrWhiteSpace(Response.Slot2Feedback))" />
+        </div>
+    </div>
+}
+
+
+<style>
+    .assessment-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        min-height: 40vh;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .judge-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+    }
+
+        .judge-column textarea {
+            flex-grow: 1;
+            width: 100%;
+        }
+
+    .judge-column-style {
+        background-color: var(--neutral-layer-2);
+        padding: 14px;
+        border-radius: 4px;
+        border: 1px solid var(--neutral-stroke-divider);
+    }
+
+    .judge-label-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .judge-label {
+        display: inline-block;
+        padding: 2px 6px;
+        border: 1px solid var(--neutral-stroke-strong, #666);
+        border-radius: 4px;
+        font-weight: 600;
+        color: var(--neutral-foreground-rest);
+    }
+
+    .judge-label-muted {
+        opacity: 0.55;
+        border-style: dashed;
+        font-weight: 500;
+        font-style: italic;
+    }
+
+    .judge-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+    }
+
+    .ratings-group-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background-color: rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px dashed var(--neutral-stroke-divider);
+    }
+
+    .ratings-group-header {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        color: var(--neutral-foreground-rest);
+        opacity: 0.7;
+    }
+
+    .ratings-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)) !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .rating-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .rating-cell-weak {
+        background-color: rgba(211, 44, 23, 0.08);
+        border-radius: 4px;
+        padding: 2px 4px;
+        border-left: 2px solid rgba(211, 44, 23, 0.6);
+    }
+
+    .rating-label {
+        font-size: 11px;
+        color: var(--neutral-foreground-rest);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 75px;
+    }
+
+    .rating-label-bold {
+        font-size: 11px;
+        font-weight: bold;
+        color: var(--accent-fill-rest, #0078d4);
+    }
+
+    .rating-cell fluent-number-field,
+    .rating-cell > * {
+        width: 100% !important;
+        min-width: 50px !important;
+        height: 32px;
+    }
+
+        .rating-cell fluent-number-field::part(control) {
+            text-align: center !important;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .rating-cell fluent-number-field input {
+            text-align: center !important;
+        }
+
+    .final-rating-field::part(control) {
+        border: 1.5px solid var(--accent-fill-rest, #0078d4) !important;
+        color: var(--accent-fill-rest, #0078d4) !important;
+        -webkit-text-fill-color: var(--accent-fill-rest, #0078d4) !important;
+        font-weight: bold;
+    }
+
+    .recommendation-box {
+        background-color: rgba(255, 183, 77, 0.12);
+        border: 1px solid rgba(209, 158, 0, 0.45);
+        border-left: 4px solid #d19e00;
+        border-radius: 4px;
+        padding: 10px 12px;
+    }
+
+        .recommendation-box-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #d19e00;
+            margin-bottom: 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .recommendation-box-header:focus-visible {
+            outline: 1px solid var(--accent-fill-rest, #0078d4);
+            outline-offset: 2px;
+        }
+
+        .recommendation-box.open .recommendation-box-header {
+            margin-bottom: 6px;
+        }
+
+        .recommendation-box-chevron {
+            margin-left: auto;
+            flex: 0 0 auto;
+        }
+
+        .recommendation-box-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--neutral-foreground-rest);
+            white-space: pre-wrap;
+        }
+
+    @@media (max-width: 768px) {
+        .assessment-grid {
+            grid-template-columns: 1fr;
+            min-height: 0;
+        }
+    }
+</style>

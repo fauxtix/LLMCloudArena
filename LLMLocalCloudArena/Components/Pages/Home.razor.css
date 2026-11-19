@@ -1,0 +1,26 @@
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.home-title {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1.1;
+}
+
+.home-title-accent {
+    background: linear-gradient(90deg, var(--accent-fill-rest), var(--accent-fill-hover));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}

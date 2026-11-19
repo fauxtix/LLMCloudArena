@@ -1,0 +1,717 @@
+@page "/chat"
+@rendermode InteractiveServer
+@using LLMLocalCloudArena.Components.Pages.Components
+
+<PageTitle>@L["Chat.PageTitle"]</PageTitle>
+
+<div class="chat-container">
+    <FluentCard Class="chat-card">
+
+        <FluentStack Orientation="Orientation.Horizontal"
+                     HorizontalAlignment="HorizontalAlignment.Stretch"
+                     VerticalAlignment="VerticalAlignment.Center"
+                     Class="chat-header-bar"
+                     Style="border-bottom: 1px solid var(--neutral-stroke-layer-rest);
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+                justify-content: space-between;">
+
+            <FluentStack Orientation="Orientation.Horizontal" Width="auto" Style="gap: 8px; flex-shrink: 0;">
+                <FluentPersona Name="Cloud AI"
+                               Status="@(_streaming ? PresenceStatus.Busy : PresenceStatus.Available)"
+                               Initials="AI" />
+            </FluentStack>
+
+            <FluentStack Orientation="Orientation.Horizontal" Width="auto"
+                         HorizontalAlignment="HorizontalAlignment.Center" Style="gap: 12px;">
+                <label class="chat-provider-radio">
+                    <input type="radio" name="chat-provider"
+                           checked="@(_selectedSlotDisplay == _slotDisplayNames[0])"
+                           disabled="@_streaming"
+                           @onchange="() => OnProviderRadioChanged(0)" />
+                    <span>@_slotDisplayNames[0]</span>
+                </label>
+                <label class="chat-provider-radio">
+                    <input type="radio" name="chat-provider"
+                           checked="@(_selectedSlotDisplay == _slotDisplayNames[1])"
+                           disabled="@_streaming"
+                           @onchange="() => OnProviderRadioChanged(1)" />
+                    <span>@_slotDisplayNames[1]</span>
+                </label>
+            </FluentStack>
+
+            <FluentStack Orientation="Orientation.Horizontal" Width="auto" Style="gap: 4px; min-width: 0;">
+                <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 0.8rem;">
+                    @(_elapsed > 0 ? $"{_elapsed:F1}s" : "")
+                </FluentLabel>
+            </FluentStack>
+
+        </FluentStack>
+
+        <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; margin-bottom: 12px;">
+            <FluentButton Appearance="Appearance.Outline"
+                          IconStart="@(new Icons.Regular.Size16.Add())"
+                          OnClick="NewChat"
+                          Disabled="@_streaming">
+                @L["Chat.NewChat"]
+            </FluentButton>
+
+            <FluentButton Appearance="Appearance.Outline"
+                          Disabled="@_streaming"
+                          OnClick="@OpenHistory">
+                @L["Chat.History"]
+            </FluentButton>
+
+            <FluentButton Appearance="Appearance.Outline"
+                          Disabled="@(_streaming || _lastPromptCancelled || string.IsNullOrWhiteSpace(_lastUserPrompt))"
+                          OnClick="CompareInOtherSlotAsync"
+                          Title="@L["Chat.RepeatOtherSlotTitle"]">
+                @L["Chat.RepeatOtherSlot"]
+            </FluentButton>
+
+            <FluentButton Appearance="Appearance.Outline"
+                          Disabled="@(_streaming || _lastPromptId <= 0)"
+                          OnClick="OpenEvaluationCockpit">
+                @L["Chat.Evaluate"]
+            </FluentButton>
+        </FluentStack>
+
+        @if (_showContextBar && _contextLength > 0)
+        {
+            <div class="context-progress">
+                <FluentProgress Min="0"
+                                Max="@_contextLength"
+                                Value="@ContextProgressValue"
+                                Color="@(ContextNearLimit ? "#f59e0b" : "var(--accent-fill-rest)")" />
+                <div class="context-progress-labels">
+                    <span>@L["Chat.ContextTokens", _contextUsedTokens.ToString("N0"), _contextLength.ToString("N0")]</span>
+                    <span>@L["Chat.ContextRemaining", ContextRemaining.ToString("N0")]</span>
+                </div>
+            </div>
+        }
+
+        @if (_showComparison && _comparison is not null)
+        {
+            <div class="comparison-panel">
+                <div class="comparison-header">
+                    <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold">@L["Chat.ComparisonTitle"]</FluentLabel>
+                    <div class="comparison-header-actions">
+                        <FluentButton Appearance="Appearance.Accent"
+                                      Disabled="@(_comparison.PromptId <= 0)"
+                                      OnClick="OpenComparisonCockpit">
+                            @L["Chat.Evaluate"]
+                        </FluentButton>
+                        <FluentButton Appearance="Appearance.Outline" OnClick="CloseComparison">
+                            @L["Common.Close"]
+                        </FluentButton>
+                    </div>
+                </div>
+
+                <div class="comparison-prompt">@_comparison.Prompt</div>
+
+                <div class="comparison-grid">
+                    @foreach (var side in new[] { _comparison.First, _comparison.Second })
+                    {
+                        <FluentCard Class="comparison-card">
+                            <div class="comparison-card-header">
+                                <strong>@side.DisplayModel</strong>
+                                <span class="comparison-provider">@side.Provider</span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(side.RealModel) &&
+                                 !string.Equals(side.RealModel, side.Model, StringComparison.OrdinalIgnoreCase))
+                            {
+                                <div class="comparison-provider">@side.Model</div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(side.ConfiguredModel) &&
+                                 !string.Equals(side.ConfiguredModel, side.Model, StringComparison.OrdinalIgnoreCase))
+                            {
+                                <div class="comparison-provider">@L["Comparison.ConfiguredModel", side.ConfiguredModel]</div>
+                            }
+                            <div class="comparison-metrics">
+                                <span>@L["Comparison.Ttft", FormatComparisonTtft(side.TimeToFirstChunkMs)]</span>
+                                <span>@L["Comparison.TotalTime", FormatComparisonTime(side.ElapsedMs)]</span>
+                                <span>@L["Comparison.Tokens", side.Tokens]</span>
+                                <span>@L["Comparison.TokensPerSecond", side.TokensPerSecond.ToString("F1")]</span>
+                                <span>@L["Comparison.Temperature", side.Temperature.ToString("F2")]</span>
+                            </div>
+                            <div class="comparison-text">
+                                @((MarkupString)FormatMessage(side.Text))
+                            </div>
+                        </FluentCard>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+        <div @ref="messagesDiv" @onscroll="OnScroll"
+             style="flex-grow: 1; min-height: 0; overflow-y: auto; padding-right: 8px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;">
+
+            @if (_messages.Count == 0 && !_streaming)
+            {
+                <div class="loading-state">
+                    @L["Chat.EmptyState"]
+                </div>
+            }
+
+            @foreach (var msg in _messages)
+            {
+                @if (msg.IsSystem)
+                {
+                    <div class="chat-system-note">@msg.Text</div>
+                }
+                else
+                {
+                <div style="display: flex; flex-direction: column; align-items: @(msg.IsCurrentUser ? "flex-end" : "flex-start"); width: 100%;">
+
+                    <span style="font-size: 0.75rem; color: var(--neutral-foreground-hint); margin-bottom: 2px;">
+
+                        <span>@msg.User</span>
+                        <span class="timestamp">- @msg.Timestamp.ToString("HH:mm")</span>
+
+                        @if (!string.IsNullOrWhiteSpace(msg.Summary))
+                        {
+                            <span style="margin-left: 6px; padding: 2px 6px; background-color: var(--neutral-layer-3); border-radius: 4px; font-weight: 600;">
+                                @msg.Summary
+                            </span>
+                        }
+                        @if (msg.Temperature > 0)
+                        {
+                            <span class="elapsed-time">• @L["Chat.TemperatureLabel", msg.Temperature]</span>
+                        }
+                        @if (!string.IsNullOrEmpty(msg.ElapsedTime))
+                        {
+                            <span class="elapsed-time">- @msg.ElapsedTime</span>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(msg.AttemptingModel))
+                        {
+                            <span class="attempt-note">· @L["Chat.AttemptingTry", msg.AttemptingModel]</span>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(msg.RealModelName) && !string.IsNullOrWhiteSpace(msg.AttemptingModel))
+                        {
+                            <span class="attempt-note" style="margin-left: 4px; opacity: 0.8;">(@msg.RealModelName)</span>
+                        }
+                        else if (msg.AllAttemptsFailed && msg.AttemptedModelsCount > 1)
+                        {
+                            <span class="attempt-note">· @L["Chat.AttemptAllFailed"]</span>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(msg.LanguageWarning))
+                        {
+                            <span class="language-warning" title="@msg.LanguageWarning">
+                                ! @msg.LanguageWarning
+                            </span>
+                        }
+                        @if (!string.IsNullOrEmpty(msg.Provider) && !string.IsNullOrEmpty(msg.ModelName))
+                        {
+                            var displayName = !string.IsNullOrEmpty(msg.RealModelName) && !string.Equals(msg.RealModelName, msg.ModelName, StringComparison.OrdinalIgnoreCase)
+                                ? msg.RealModelName
+                                : msg.ModelName;
+                            <span style="margin-left: 6px; padding: 1px 6px; background: var(--neutral-fill-secondary); border-radius: 4px; font-size: 0.7rem;">@msg.Provider - @displayName</span>
+                        }
+                    </span>
+
+                    <div class="chat-content"
+                         style="max-width: 95%; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem;
+                                background-color: @(msg.IsCurrentUser ? "var(--accent-fill-rest)" : "var(--neutral-layer-2)");
+                                color: @(msg.IsCurrentUser ? "var(--foreground-on-accent-rest)" : "var(--neutral-foreground-rest)");">
+
+                        @if (!msg.IsCurrentUser && !string.IsNullOrWhiteSpace(msg.Reasoning))
+                        {
+                            <details class="reasoning-block">
+                                <summary>
+                                    <FluentIcon Value="@(new Icons.Regular.Size16.Sparkle())" Color="Color.Accent" />
+                                    @L["Chat.ReasoningLabel"]
+                                </summary>
+                                <div class="reasoning-content">@msg.Reasoning</div>
+                            </details>
+                        }
+
+                        @if (msg.IsError)
+                        {
+                            <div style="color: #c62828;">@msg.Text</div>
+                        }
+                        else if (msg.Text == "...")
+                        {
+                            <div class="typing-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                        }
+                        else
+                        {
+                            @((MarkupString)FormatMessage(msg.Text))
+                        }
+
+                    </div>
+                </div>
+                }
+            }
+        </div>
+        }
+
+        <FluentStack Orientation="Orientation.Horizontal"
+                     Width="100%"
+                     VerticalAlignment="VerticalAlignment.Center"
+                     Style="gap: 8px;">
+
+            <textarea class="chat-input" style="color:var(--neutral-foreground-rest);"
+                      @bind="_currentMessage"
+                      @bind:event="oninput"
+                      @ref="chatInputRef"
+                      placeholder="@L["Chat.InputPlaceholder"]"
+                      disabled="@_streaming">
+            </textarea>
+
+            @if (!_streaming)
+            {
+                <FluentButton Appearance="Appearance.Stealth"
+                              OnClick="@SendMessage"
+                              Disabled="@(string.IsNullOrWhiteSpace(_currentMessage))"
+                              Title="@L["Chat.SendPrompt"]"
+                              Style="min-width: 40px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Send())" Color="Color.Custom" CustomColor="var(--neutral-foreground-rest)" />
+                </FluentButton>
+            }
+            else
+            {
+                <FluentButton Appearance="Appearance.Stealth"
+                              OnClick="@CancelRequest"
+                              Title="@L["Chat.CancelRequest"]"
+                              Class="chat-cancel-button">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Square())" Color="Color.Custom" CustomColor="#ffffff" />
+                </FluentButton>
+            }
+        </FluentStack>
+    </FluentCard>
+    <HistoryPanel @ref="historyPanel"
+                  CurrentConversationId="_conversationId"
+                  OnLoadConversation="@LoadConversationAsync" />
+</div>
+<style>
+    .chat-content h1,
+    .chat-content h2,
+    .chat-content h3,
+    .chat-content h4 {
+        font-size: 0.95rem !important;
+        font-weight: bold !important;
+        margin-top: 0px !important;
+        margin-bottom: 2px !important;
+        display: block !important;
+        color: inherit !important;
+    }
+
+    .chat-content div,
+    .chat-content p {
+        font-size: 0.9rem;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .chat-content ul, .chat-content ol {
+        padding-left: 20px;
+        margin: 4px 0;
+    }
+
+    .chat-content code {
+        background-color: rgba(0,0,0,0.1);
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-family: monospace;
+    }
+
+    .typing-dots {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 20px;
+    }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background-color: currentColor;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+            .typing-dots span:nth-child(1) {
+                animation-delay: -0.32s;
+            }
+
+            .typing-dots span:nth-child(2) {
+                animation-delay: -0.16s;
+            }
+
+    @@keyframes bounce {
+        0%, 80%, 100% {
+            transform: scale(0);
+        }
+
+        40% {
+            transform: scale(1.0);
+        }
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: var(--neutral-fill-layer-rest);
+        min-height: 40px;
+        max-height: 220px;
+        resize: vertical;
+        overflow: auto;
+        box-sizing: border-box;
+    }
+
+    .chat-cancel-button {
+        min-width: 44px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background-color: #dc2626;
+        border: 1px solid rgba(220, 38, 38, .9);
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(220, 38, 38, .35);
+        transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+        animation: cancelPulse 1.6s infinite ease-out;
+    }
+
+    .chat-cancel-button:hover {
+        background-color: #b91c1c;
+        transform: translateY(-1px) scale(1.05);
+    }
+
+    .chat-cancel-button:active {
+        transform: scale(.95);
+    }
+
+    .chat-cancel-button::part(control) {
+        background-color: transparent;
+        border: none;
+        border-radius: inherit;
+        color: #ffffff;
+    }
+
+    .chat-cancel-button::part(control):hover {
+        background-color: transparent;
+    }
+
+    @@keyframes cancelPulse {
+        0% {
+            box-shadow: 0 2px 6px rgba(220, 38, 38, .35), 0 0 0 0 rgba(220, 38, 38, .45);
+        }
+
+        70% {
+            box-shadow: 0 2px 6px rgba(220, 38, 38, .35), 0 0 0 10px rgba(220, 38, 38, 0);
+        }
+
+        100% {
+            box-shadow: 0 2px 6px rgba(220, 38, 38, .35), 0 0 0 0 rgba(220, 38, 38, 0);
+        }
+    }
+
+    .chat-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 0.85rem;
+        background-color: var(--neutral-layer-1);
+        color: var(--neutral-foreground-rest);
+    }
+
+    .chat-content th, .chat-content td {
+        border: 1px solid var(--neutral-stroke-layer-rest);
+        padding: 6px 10px;
+        text-align: left;
+    }
+
+    .chat-content th {
+        background-color: var(--neutral-layer-3);
+        font-weight: bold;
+    }
+
+    .chat-content[style*="var(--accent-fill-rest)"] th,
+    .chat-content[style*="var(--accent-fill-rest)"] td {
+        border-color: rgba(255, 255, 255, 0.25);
+        color: var(--foreground-on-accent-rest) !important;
+    }
+
+    .chat-content[style*="var(--accent-fill-rest)"] th {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .chat-content pre {
+        background-color: rgba(0, 0, 0, 0.2);
+        padding: 8px;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+
+    .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .elapsed-time {
+        color: #8b9cb3;
+        font-size: 0.85em;
+        margin-left: 4px;
+    }
+
+    .attempt-note {
+        color: #c8863a;
+        font-size: 0.85em;
+        margin-left: 4px;
+    }
+
+    .language-warning {
+        margin-left: 6px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        font-weight: 600;
+        background-color: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.6);
+        color: #b45309;
+    }
+
+    body[data-theme="dark"] .language-warning {
+        color: #fbbf24;
+    }
+
+    .reasoning-block {
+        border: 1px solid var(--neutral-stroke-layer-rest);
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        background-color: var(--neutral-layer-1);
+    }
+
+    .reasoning-block summary {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--neutral-foreground-rest);
+        user-select: none;
+    }
+
+    .reasoning-content {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: var(--neutral-foreground-hint);
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .chat-content[style*="var(--accent-fill-rest)"] .reasoning-block,
+    .chat-content[style*="var(--accent-fill-rest)"] .reasoning-content {
+        color: var(--foreground-on-accent-rest);
+    }
+
+    .comparison-panel {
+        flex-grow: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 8px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .comparison-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .comparison-header-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .comparison-prompt {
+        font-size: 0.85rem;
+        color: var(--neutral-foreground-hint);
+        background: var(--neutral-layer-2);
+        border-radius: 8px;
+        padding: 8px 10px;
+        white-space: pre-wrap;
+    }
+
+    .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    .comparison-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        min-width: 0;
+    }
+
+    .comparison-card-header {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .comparison-provider {
+        font-size: 0.75rem;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .comparison-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.75rem;
+        color: var(--neutral-foreground-hint);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .comparison-text {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-container {
+        display: flex;
+        justify-content: start;
+        margin-left: 10px;
+        padding: 20px;
+        min-width: 0;
+    }
+
+    .chat-card {
+        width: 75vw;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        border-radius: 12px;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .chat-header-bar {
+        flex-wrap: nowrap;
+        min-width: 0;
+    }
+
+    .chat-provider-radio {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.85rem;
+        color: var(--neutral-foreground-rest);
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+    }
+
+    .chat-provider-radio input[type="radio"] {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        border: 2px solid var(--neutral-stroke-rest);
+        border-radius: 50%;
+        flex-shrink: 0;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .chat-provider-radio input[type="radio"]:checked {
+        border-color: var(--accent-fill-rest, #0078d4);
+    }
+
+    .chat-provider-radio input[type="radio"]:checked::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: var(--accent-fill-rest, #0078d4);
+    }
+
+    .chat-provider-radio input[type="radio"]:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    .context-progress {
+        margin-bottom: 12px;
+    }
+
+    .context-progress-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--neutral-foreground-hint);
+        margin-top: 4px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .chat-system-note {
+        align-self: center;
+        max-width: 90%;
+        font-size: 0.8rem;
+        color: var(--neutral-foreground-hint);
+        background: var(--neutral-layer-2);
+        border-radius: 999px;
+        padding: 5px 14px;
+        text-align: center;
+    }
+
+    @@media (max-width: 768px) {
+        .chat-container {
+            margin-left: 0;
+            padding: 8px;
+        }
+
+        .chat-card {
+            width: 100%;
+            height: calc(100dvh - 120px);
+        }
+
+        .chat-model-select {
+            width: 100%;
+        }
+
+        .chat-header-bar {
+            flex-wrap: wrap;
+            row-gap: 8px;
+        }
+
+        .chat-header-bar > .stack-horizontal {
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .comparison-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -1,0 +1,11 @@
+.table-scroll {
+    overflow-x: auto;
+}
+
+.model-desc {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 500px;
+    min-width: 200px;
+    line-height: 1.4;
+}

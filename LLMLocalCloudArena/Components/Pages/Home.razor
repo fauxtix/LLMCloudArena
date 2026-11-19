@@ -1,0 +1,32 @@
+@page "/"
+@rendermode InteractiveServer
+@inject IStringLocalizer<SharedResources> L
+
+@{
+    var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var heroImage = language.Equals("en", System.StringComparison.OrdinalIgnoreCase)
+        ? "images/LLMLocalCloudArena_en.jpg"
+        : "images/LLMLocalCloudArena.jpg";
+}
+
+<PageTitle>@L["Home.PageTitle"]</PageTitle>
+
+<div class="home-container">
+    <FluentStack Orientation="Orientation.Vertical" HorizontalAlignment="HorizontalAlignment.Center" VerticalAlignment="VerticalAlignment.Center" Style="width: 100%; gap: 30px;">
+        <h1 class="home-title">@L["Home.Title"]</h1>
+        <p style="max-width: 600px; text-align: center; color: var(--neutral-foreground-hint);">
+            @L["Home.Intro"]
+        </p>
+        <img class="home-hero-image" src="@Assets[heroImage]" alt="@L["Home.ImageAlt"]" />
+    </FluentStack>
+</div>
+
+<style>
+    .home-hero-image {
+        width: min(100%, 900px);
+        height: auto;
+        border-radius: 12px;
+        display: block;
+        box-shadow: var(--elevation-shadow-card-rest, 0 4px 12px rgba(0, 0, 0, 0.15));
+    }
+</style>

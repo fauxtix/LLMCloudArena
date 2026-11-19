@@ -1,0 +1,181 @@
+@using LLMLocalCloudArena.Resources
+@using LLMLocalCloudArena.Services
+@using LLMLocalCloudArena.Services.Helpers
+@rendermode InteractiveServer
+@inject IStringLocalizer<SharedResources> L
+@inject ReadmeService ReadmeService
+@inject MarkdownRenderer MarkdownRenderer
+@inject IJSRuntime JS
+@inject ILogger<ReadmePreview> Logger
+
+<FluentDialog Hidden="!IsOpen"
+              Modal="true"
+              TrapFocus="true"
+              Class="dialog-readme"
+              AriaLabel="@L["Readme.AriaLabel"]">
+
+    <FluentDialogHeader Visible="true">
+        <FluentStack Orientation="Orientation.Horizontal"
+                     VerticalAlignment="VerticalAlignment.Center">
+            <FluentIcon Value="@(new Icons.Regular.Size24.DataHistogram())" />
+            <FluentLabel Typo="Typography.PaneHeader">
+                @L["Readme.Title"]
+            </FluentLabel>
+        </FluentStack>
+    </FluentDialogHeader>
+
+    <FluentDialogBody>
+        <div class="readme-markdown" @ref="_markdownContainer">
+            @if (HtmlContent is null)
+            {
+                <p>@L["Common.Loading"]</p>
+            }
+            else
+            {
+                @((MarkupString)HtmlContent)
+            }
+        </div>
+    </FluentDialogBody>
+
+    <FluentDialogFooter>
+        <div class="readme-footer">
+            <FluentButton Appearance="Appearance.Outline"
+                          IconStart="@(new Icons.Regular.Size16.ArrowUp())"
+                          OnClick="ScrollToTopAsync">@L["Common.BackToTop"]</FluentButton>
+            <FluentButton Appearance="Appearance.Outline" OnClick="Close">@L["Common.Close"]</FluentButton>
+        </div>
+    </FluentDialogFooter>
+</FluentDialog>
+
+@code {
+    public bool IsOpen { get; set; }
+    public string? HtmlContent { get; set; }
+
+    private ElementReference _markdownContainer;
+
+    public async Task OpenAsync()
+    {
+        IsOpen = true;
+        StateHasChanged();
+
+        try
+        {
+            var markdown = await ReadmeService.LoadReadmeAsync();
+            HtmlContent = MarkdownRenderer.Render(markdown);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Erro ao apresentar o README.");
+        }
+
+        StateHasChanged();
+    }
+
+    private void Close()
+    {
+        IsOpen = false;
+        StateHasChanged();
+    }
+
+    private async Task ScrollToTopAsync()
+    {
+        await JS.InvokeVoidAsync("scrollElementToTop", _markdownContainer);
+    }
+}
+
+<style>
+    .readme-markdown {
+        max-width: 48vw;
+        max-height: 65vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        line-height: 1.6;
+    }
+
+    .readme-markdown h1,
+    .readme-markdown h2,
+    .readme-markdown h3 {
+        margin-top: 1rem;
+        border-bottom: 1px solid var(--neutral-stroke-rest);
+        padding-bottom: .3rem;
+    }
+
+    .readme-markdown table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+        font-size: .95rem;
+    }
+
+    .readme-markdown th,
+    .readme-markdown td {
+        border: 1px solid var(--neutral-stroke-rest);
+        padding: .5rem .8rem;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .readme-markdown th {
+        background: rgba(128, 128, 128, .10);
+        font-weight: 600;
+    }
+
+    .readme-markdown code {
+        font-family: Consolas, 'Cascadia Mono', monospace;
+        font-size: .88em;
+        padding: .1em .38em;
+        border-radius: 5px;
+        background: rgba(128, 128, 128, .14);
+    }
+
+    .readme-markdown pre {
+        background: rgba(128, 128, 128, .12);
+        border: 1px solid var(--neutral-stroke-rest);
+        border-radius: 8px;
+        padding: .85rem 1rem;
+        margin: .75rem 0;
+        overflow-x: auto;
+    }
+
+    .readme-markdown pre code {
+        background: transparent;
+        padding: 0;
+        font-size: .9em;
+    }
+
+    .readme-markdown blockquote {
+        margin: 1rem 0;
+        padding: .65rem 1rem;
+        border-left: 4px solid var(--accent-fill-rest);
+        border-radius: 0 8px 8px 0;
+        background: rgba(128, 128, 128, .07);
+    }
+
+    .readme-markdown a {
+        color: var(--accent-fill-rest);
+    }
+
+    .readme-footer {
+        width: 100%;
+        display: flex;
+        gap: .5rem;
+        justify-content: flex-end;
+    }
+
+    fluent-dialog.dialog-readme::part(control) {
+        --dialog-width: 50vw !important;
+        --dialog-height: 85vh !important;
+        max-width: 100% !important;
+    }
+
+    @@media (max-width: 768px) {
+        fluent-dialog.dialog-readme::part(control) {
+            --dialog-width: 94vw !important;
+        }
+
+        .readme-markdown {
+            max-width: 94vw !important;
+        }
+    }
+</style>

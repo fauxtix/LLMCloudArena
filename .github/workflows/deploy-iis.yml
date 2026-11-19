@@ -1,0 +1,100 @@
+name: Deploy IIS
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: powershell -ExecutionPolicy Bypass -file {0}
+    env:
+      IIS_SITE_PATH: ${{ vars.IIS_SITE_PATH || 'C:\inetpub\wwwroot\LLMLocalCloudArena' }}
+      IIS_APP_POOL: ${{ vars.IIS_APP_POOL || 'LLMLocalCloudArena' }}
+      SITE_PORT: ${{ vars.IIS_SITE_PORT || '4550' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish (Release)
+        run: |
+          dotnet publish "$env:GITHUB_WORKSPACE\LLMLocalCloudArena\LLMLocalCloudArena.csproj" -c Release -o "$env:RUNNER_TEMP\publish" --nologo
+
+      - name: Take site offline
+        run: |
+          Import-Module WebAdministration
+          Stop-WebAppPool -Name $env:IIS_APP_POOL
+          $deadline = (Get-Date).AddMinutes(5)
+          $state = (Get-WebAppPoolState -Name $env:IIS_APP_POOL).Value
+          while ($state -ne 'Stopped' -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 2
+            $state = (Get-WebAppPoolState -Name $env:IIS_APP_POOL).Value
+          }
+          if ($state -ne 'Stopped') { throw "App pool $env:IIS_APP_POOL nao parou em 5 minutos (estado: $state)" }
+          Write-Host "App pool stopped: $env:IIS_APP_POOL"
+
+      - name: Deploy files (preserving DB and local config)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $site = $env:IIS_SITE_PATH
+          $publish = Join-Path $env:RUNNER_TEMP 'publish'
+          $keep = @(
+            'cloud_arena.db',
+            'cloud_arena.db-shm',
+            'cloud_arena.db-wal',
+            'cloud_arena.db-journal',
+            'appsettings.Local.json'
+          )
+          $maxAttempts = 30
+          for ($i = 1; $i -le $maxAttempts; $i++) {
+            try {
+              Get-ChildItem -LiteralPath $site -Force | Where-Object { $_.Name -notin $keep } | ForEach-Object {
+                Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction Stop
+              }
+              break
+            } catch {
+              if ($i -eq $maxAttempts) { throw }
+              Start-Sleep -Seconds 2
+            }
+          }
+
+          Get-ChildItem -LiteralPath $publish | Where-Object { $_.Name -ne 'appsettings.Local.json' } |
+            Copy-Item -Destination $site -Recurse -Force
+
+          $webConfig = Join-Path $site 'web.config'
+          function Test-BadWebConfig([string]$path) {
+            if (-not (Test-Path -LiteralPath $path)) { return $true }
+            $bytes = [System.IO.File]::ReadAllBytes($path)
+            if ($bytes.Length -eq 0) { return $true }
+            if ($bytes -contains 0) { return $true }
+            try { $null = [xml](Get-Content -LiteralPath $path -Raw); return $false } catch { return $true }
+          }
+          if (Test-BadWebConfig $webConfig) {
+            $publishWebConfig = Join-Path $publish 'web.config'
+            if (-not (Test-Path -LiteralPath $publishWebConfig)) { throw "web.config invalido em $site sem fonte valida no publish" }
+            Copy-Item -LiteralPath $publishWebConfig -Destination $webConfig -Force
+            Write-Host "web.config invalido - recopiado a partir do publish"
+          }
+          if (Test-BadWebConfig $webConfig) { throw "web.config de $site continua invalido apos reparacao" }
+          Write-Host "web.config valido: $webConfig"
+
+          $local = Join-Path $site 'appsettings.Local.json'
+          $cfg = if (Test-Path $local) { Get-Content -LiteralPath $local -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+          $cfg | Add-Member -NotePropertyName Security -NotePropertyValue ([pscustomobject]@{ EnableHttpsRedirection = $false }) -Force
+          $cfg | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $local -Encoding utf8
+
+      - name: Bring site online
+        run: |
+          Import-Module WebAdministration
+          Start-WebAppPool -Name $env:IIS_APP_POOL
+          Write-Host "App pool started: $env:IIS_APP_POOL"
+
+      - name: Smoke test
+        run: |
+          Start-Sleep -Seconds 10
+          $r = Invoke-WebRequest -Uri "http://localhost:$env:SITE_PORT" -UseBasicParsing -TimeoutSec 120
+          Write-Host "HTTP $($r.StatusCode) - $($r.RawContentLength) bytes"
+          if ($r.StatusCode -ne 200) { throw "Smoke test failed: HTTP $($r.StatusCode)" }

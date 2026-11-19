@@ -1,0 +1,552 @@
+@page "/benchmarks"
+@rendermode InteractiveServer
+@using LLMLocalCloudArena.Components.Pages.Components
+@using LLMLocalCloudArena.Resources
+@using Microsoft.Extensions.Localization
+
+@inject IDialogService DialogService
+@inject IJSRuntime JS
+@inject NavigationManager NavigationManager
+@inject MarkdownRenderer MarkdownRenderer 
+
+
+<div class="analise-container-horizontal">
+
+    <PageHeader Title="@L["Benchmarks.PageTitle"]">
+        <Actions>
+            <FluentButton Appearance="Appearance.Outline"
+                          IconStart="@(new Icons.Regular.Size24.ArrowClockwise())"
+                          OnClick="RefreshPage"
+                          Title="@L["Benchmarks.ReloadPageTitle"]">
+                @L["Common.Refresh"]
+            </FluentButton>
+        </Actions>
+    </PageHeader>
+
+    @if (isLoading)
+    {
+        <div class="loading-state">
+            <FluentProgressRing></FluentProgressRing>
+            <p>@L["Benchmarks.LoadingHistory"]</p>
+        </div>
+    }
+    else if (_promptsList == null || !_promptsList.Any())
+    {
+        <div class="empty-state">
+            <p>@L["Benchmarks.EmptyDatabase"]</p>
+        </div>
+    }
+    else
+    {
+        <FluentSplitter Orientation="@_splitterOrientation"
+                        BarSize="6"
+                        Panel1Size="@_panel1Size"
+                        Panel1MinSize="@_panel1MinSize"
+                        Panel2MinSize="@_panel2MinSize"
+                        Class="benchmarks-splitter">
+
+            <Panel1>
+                <div class="painel-esquerdo-scroll">
+                    <div class="lista-cards-prompts">
+                        @foreach (var prompt in _promptsList)
+                        {
+                            <FluentCard MinimalStyle="true"
+                                        Class="@($"card-prompt-item {(prompt == _selectedPrompt ? "card-selecionado" : "")}")"
+                                        @onclick="@(() => SelectPrompt(prompt))">
+
+                                <div class="card-prompt-header">
+                                    <span class="prompt-id-badge">#@prompt.Id</span>
+                                    <span class="prompt-data">@prompt.DataCriacaoFormatada</span>
+                                </div>
+
+                                <p class="prompt-texto-curto"
+                                   title="@prompt.TextoPrompt">
+                                    @prompt.TextoPrompt
+                                </p>
+                                <div class="separator-line"></div>
+
+                                <div class="card-prompt-footer">
+                                    <FluentBadge Appearance="Appearance.Neutral">
+                                        @L["Benchmarks.ModelCount", prompt.Answers?.Count ?? 0]
+                                    </FluentBadge>
+
+                                    <FluentButton Appearance="Appearance.Outline"
+                                                  IconStart="@(new Icons.Regular.Size24.LayoutInfographic())"
+                                                  OnClick="@(() => OpenChartDialog(prompt))"
+                                                  Title="@L["Benchmarks.ShowChartTitle"]"
+                                                      StopPropagation="true">
+                                        @L["Benchmarks.Chart"]
+                                    </FluentButton>
+
+                                    <FluentButton Appearance="Appearance.Outline"
+                                                  Color="Color.Error"
+                                                  IconStart="@(new Icons.Regular.Size24.Delete())"
+                                                  OnClick="@( async () => await DeletePromptAsync(prompt))"
+                                                  Title="@L["Benchmarks.DeletePromptTitle"]"
+                                                  Style="--neutral-stroke-rest: #d32f2f; --neutral-stroke-hover: #c62828; color: #d32f2f;"
+                                                  StopPropagation="true">
+                                    </FluentButton>
+                                </div>
+                            </FluentCard>
+                        }
+                    </div>
+                </div>
+            </Panel1>
+
+            <Panel2>
+                <div class="painel-direito-container">
+                    @if (_selectedPrompt == null)
+                    {
+                        <div class="placeholder-direito">
+                            <FluentIcon Value="@(new Icons.Regular.Size32.DocumentSearch())" Color="Color.Neutral" />
+                            <p>@L["Benchmarks.SelectPromptPlaceholder"]</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="detalhe-header">
+                            <h3>@L["Benchmarks.ResponsesTitle", _selectedPrompt.Id]</h3>
+
+                            <div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;">
+                                <div class="recommendation-box prompt-collapse-box @(_promptOpen ? "open" : string.Empty)" style="flex: 1; margin: 0;">
+                                    <div class="recommendation-box-header" role="button" tabindex="0"
+                                         aria-expanded="@_promptOpen"
+                                         @onclick="() => _promptOpen = !_promptOpen"
+                                         @onkeydown="(e) => TogglePromptTecla(e, () => _promptOpen = !_promptOpen)">
+                                        <FluentIcon Value="@(new Icons.Regular.Size16.DocumentText())" Color="Color.Accent" />
+                                        <span>@L["Benchmarks.ShowPromptLabel"]</span>
+                                        <FluentIcon Class="recommendation-box-chevron"
+                                                    Value="@(GetPromptChevron(_promptOpen))" />
+                                    </div>
+                                    @if (_promptOpen)
+                                    {
+                                        <div class="recommendation-box-text">"@_selectedPrompt.TextoPrompt"</div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (!_selectedPrompt.Answers.Any())
+                        {
+                            <FluentMessageBar Intent="MessageIntent.Warning" AllowClose="false">
+                                @L["Benchmarks.NoAnswersWarning"]
+                            </FluentMessageBar>
+                        }
+                        else
+                        {
+                            <div class="conteudo-respostas-scroll">
+                                <div class="cartoes-respostas-container">
+                                    @foreach (var resp in _selectedPrompt.Answers)
+                                    {
+                                        <div class="cartao-resposta">
+                                            <div class="cartao-header">
+                                                <div class="modelo-info">
+                                                    <FluentIcon Value="@(new Icons.Regular.Size20.Bot())" Color="Color.Neutral" />
+                                                    <h4>@resp.NomeModelo</h4>
+                                                    @if (resp.TemModeloResolvido)
+                                                    {
+                                                        <FluentBadge Appearance="Appearance.Neutral"
+                                                                     Title="@L["Benchmarks.ResolvedModel", resp.ModeloResolvido!]">
+                                                            @L["Benchmarks.ResolvedModel", resp.ModeloResolvido!]
+                                                        </FluentBadge>
+                                                    }
+                                                </div>
+                                                <div class="metricas-tags" style="display: flex; justify-content: space-around; align-items: center; gap:8px">
+                                                    <FluentBadge Appearance="Appearance.Accent">@L["Benchmarks.TokensPerSecond", resp.TokensPorSegundoFormatado]</FluentBadge>
+                                                    <FluentBadge Appearance="Appearance.Accent">@L["Benchmarks.EvalTime", resp.TempoPuroFormatado]</FluentBadge>
+                                                    <FluentBadge Appearance="Appearance.Accent">@L["Benchmarks.Tokens", resp.TamanhoTokens]</FluentBadge>
+                                                </div>
+                                                <div style="display: flex; gap: 4px; align-items: center; padding:2px;">
+                                                    <FluentButton Appearance="Appearance.Outline"
+                                                                  IconStart="@(new Icons.Regular.Size20.ClipboardCode())"
+                                                                  OnClick="() => OpenEvaluationCockpit(_selectedPrompt.Id)">
+                                                        @(PendingCount(_selectedPrompt) == 0
+                                                            ? L["Benchmarks.ViewEvaluation"]
+                                                            : L["Benchmarks.EvaluateInCockpit"])
+                                                    </FluentButton>
+                                                    <FluentButton Appearance="Appearance.Accent"
+                                                                  Disabled="@isCreatingPrompt"
+                                                                  IconStart="@(new Icons.Regular.Size20.ClipboardCode())"
+                                                                  OnClick="() => CopiarPromptAsync(resp, _selectedPrompt.TextoPrompt)"
+                                                                  Title="@L["Benchmarks.CopyPromptTitle"]">
+                                                        @L["Benchmarks.CopyForEvaluation"]
+                                                    </FluentButton>
+                                                </div>
+                                            </div>
+
+                                            <div class="cartao-corpo">
+                                                <div class="recommendation-box resposta-collapse-box @(RespostaAberta(resp) ? "open" : string.Empty)">
+                                                    <div class="recommendation-box-header" role="button" tabindex="0"
+                                                         aria-expanded="@RespostaAberta(resp)"
+                                                         @onclick="() => AlternarResposta(resp.Id)"
+                                                         @onkeydown="(e) => TogglePromptTecla(e, () => AlternarResposta(resp.Id))">
+                                                        <FluentIcon Value="@(new Icons.Regular.Size16.DocumentText())" Color="Color.Neutral" />
+                                                        <span>@L["Benchmarks.ShowResponseLabel"]</span>
+                                                        <FluentIcon Class="recommendation-box-chevron"
+                                                                    Value="@GetPromptChevron(RespostaAberta(resp))" />
+                                                    </div>
+                                                    @if (RespostaAberta(resp))
+                                                    {
+                                                        <div class="texto-resposta-raw">
+                                                            @((MarkupString)FormatMessage(resp.TextoResposta))
+
+                                                            @* @resp.TextoResposta *@
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div style="display: flex; flex-direction: column; align-items: stretch; gap: 8px;">
+                                                <div class="separator-line"></div>
+                                                <div class="avaliacao-footer">
+                                                    <div class="rating-box @(resp.Slot1Rating.HasValue ? "" : "judge-label-muted")">
+                                                        <FluentIcon Value="@(new Icons.Regular.Size16.Sparkle())" />
+                                                        <span>@RotuloSlot(true, resp.Slot1Origem, resp.Slot1Rating.HasValue)</span>
+                                                        <strong>@(resp.Slot1Rating?.ToString("F1") ?? "—")</strong>
+                                                    </div>
+                                                    <div class="rating-box @(resp.Slot2Rating.HasValue ? "" : "judge-label-muted")">
+                                                        <FluentIcon Value="@(new Icons.Regular.Size16.Chat())" />
+                                                        <span>@RotuloSlot(false, resp.Slot2Origem, resp.Slot2Rating.HasValue)</span>
+                                                        <strong>@(resp.Slot2Rating?.ToString("F1") ?? "—")</strong>
+                                                    </div>
+                                                    <FluentSpacer />
+                                                    <div>
+                                                        <FluentButton Appearance="Appearance.Accent" Color="Color.Success"
+                                                                      IconStart="@(new Icons.Regular.Size16.Edit())"
+                                                                      OnClick="@(() => OpenEvaluation(resp.Id))">
+                                                            @L["Benchmarks.Evaluate"]
+                                                        </FluentButton>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </Panel2>
+
+        </FluentSplitter>
+    }
+</div>
+
+@if (_chartDialogVisible)
+{
+    <BenchmarkChartDialog Prompt="@_chartPrompt"
+                          Visible="@_chartDialogVisible"
+                          VisibleChanged="@((v) => _chartDialogVisible = v)" />
+}
+
+@if (_isEvaluationDialogVisible)
+{
+    <BenchmarkEvaluationDialog Response="@_selectedEvaluationResponse"
+                               Visible="@_isEvaluationDialogVisible"
+                               VisibleChanged="@((v) => _isEvaluationDialogVisible = v)"
+                               OnSave="@SaveEvaluationAsync"
+                               OnClose="@CloseEvaluationDialog" />
+}
+
+<style>
+    .analise-container-horizontal {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 40px);
+        overflow: hidden;
+    }
+
+    .painel-esquerdo-scroll {
+        height: 100%;
+        overflow-y: auto;
+        padding: 16px;
+        box-sizing: border-box;
+        background-color: var(--neutral-layer-2);
+        border-right: 1px solid var(--neutral-stroke-rest);
+    }
+
+    .painel-direito-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .detalhe-header {
+        flex: 0 0 auto;
+        background-color: var(--neutral-layer-1);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--neutral-stroke-divider);
+        margin-bottom: 12px;
+    }
+
+    .conteudo-respostas-scroll {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .lista-cards-prompts {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card-prompt-item {
+        cursor: pointer;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+        padding: 12px;
+        border: 1px solid var(--neutral-stroke-rest);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .card-prompt-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--elevation-shadow-card-hover);
+        }
+
+    .card-selecionado {
+        border-left: 4px solid var(--accent-fill-rest) !important;
+        background-color: var(--neutral-layer-3) !important;
+    }
+
+    .card-prompt-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+
+    .prompt-id-badge {
+        font-weight: bold;
+        color: var(--accent-fill-rest);
+    }
+
+    .prompt-data {
+        font-size: 11px;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .prompt-texto-curto {
+        margin: 4px 0 10px 0;
+        font-size: 13px;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .card-prompt-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .placeholder-direito {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 70%;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .cartoes-respostas-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 4px;
+    }
+
+    .cartao-resposta {
+        background: var(--neutral-layer-1);
+        border: 1px solid var(--neutral-stroke-rest);
+        border-radius: 4px;
+        padding: 16px;
+    }
+
+    .cartao-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--neutral-stroke-divider);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+    }
+
+    .modelo-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .modelo-info h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 9px;
+            padding: 4px 10px;
+            background: var(--neutral-fill-secondary);
+            border: 1px solid var(--neutral-stroke-rest);
+        }
+
+    .metricas-tags {
+        display: flex;
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .detalhe-header h3 {
+        margin-top: 0;
+    }
+
+    /* Caixa colapsável (padrão das recomendações do diálogo de avaliação) */
+    .recommendation-box {
+        background-color: rgba(255, 183, 77, 0.12);
+        border: 1px solid rgba(209, 158, 0, 0.45);
+        border-left: 4px solid #d19e00;
+        border-radius: 4px;
+        padding: 10px 12px;
+    }
+
+        .recommendation-box-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #d19e00;
+            margin-bottom: 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .recommendation-box-header:focus-visible {
+            outline: 1px solid var(--accent-fill-rest, #0078d4);
+            outline-offset: 2px;
+        }
+
+        .recommendation-box.open .recommendation-box-header {
+            margin-bottom: 6px;
+        }
+
+        .recommendation-box-chevron {
+            margin-left: auto;
+            flex: 0 0 auto;
+        }
+
+        .recommendation-box-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--neutral-foreground-rest);
+            white-space: pre-wrap;
+        }
+
+    .prompt-collapse-box .recommendation-box-text {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    /* Variante neutra para o texto da resposta */
+    .resposta-collapse-box {
+        background-color: var(--neutral-layer-2);
+        border: 1px solid var(--neutral-stroke-rest);
+        border-left: 4px solid var(--accent-fill-rest);
+    }
+
+        .resposta-collapse-box .recommendation-box-header {
+            color: var(--neutral-foreground-hint);
+            transition: color 0.1s ease;
+        }
+
+        .resposta-collapse-box:hover .recommendation-box-header,
+        .resposta-collapse-box.open .recommendation-box-header {
+            color: var(--accent-fill-rest);
+        }
+
+    .cartao-corpo {
+        font-size: 13.5px;
+        line-height: 1.5;
+    }
+
+    .texto-resposta-raw {
+        word-break: break-word;
+        max-width: 850px;
+    }
+
+    .separator-line {
+        width: 100%;
+        height: 1px;
+        margin: 0;
+        background-color: #d1d1d1;
+        margin: 10px 0 5px 0;
+    }
+
+    .avaliacao-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .rating-box {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 120px;
+        padding: 4px 10px;
+        border-radius: 9px;
+        background: var(--neutral-fill-secondary);
+        border: 1px solid var(--neutral-stroke-rest);
+    }
+
+        .rating-box strong {
+            margin-left: auto;
+            color: var(--accent-fill-rest);
+        }
+
+        .rating-box.judge-label-muted {
+            opacity: 0.55;
+            font-style: italic;
+            border-style: dashed;
+        }
+
+    .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .benchmarks-splitter {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+    }
+
+    @@media (max-width: 768px) {
+        .cartao-header {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .metricas-tags {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .avaliacao-footer {
+            flex-wrap: wrap;
+        }
+
+        .card-prompt-footer {
+            gap: 8px;
+        }
+    }
+</style>

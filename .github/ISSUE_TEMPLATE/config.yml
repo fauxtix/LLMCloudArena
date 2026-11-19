@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📘 Guia "Como comparar modelos" (metodologia e limites)
+    url: https://github.com/fauxtix/LLMCloudArena/blob/master/LLMLocalCloudArena/ComoCompararModelos/Guia_Como_Comparar_Modelos.md
+    about: Leia primeiro o método, as 12 métricas e os limites antes de abrir um issue.
+  - name: 📋 Plano de Testes (15 casos)
+    url: https://github.com/fauxtix/LLMCloudArena/blob/master/LLMLocalCloudArena/PlanoDeTestes/Prompts_Teste_Juiz.md
+    about: Prompts de exemplo para validar o comportamento dos modelos.

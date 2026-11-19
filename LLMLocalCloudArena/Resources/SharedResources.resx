@@ -1,0 +1,1863 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>LLM Cloud Arena</value>
+  </data>
+  <data name="Benchmarks" xml:space="preserve">
+    <value>Benchmarks</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="EditPrompts" xml:space="preserve">
+    <value>Prompts</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="QualityAndMetrics" xml:space="preserve">
+    <value>Qualidade e Métricas</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>Repositório</value>
+  </data>
+  <data name="SystemLogs" xml:space="preserve">
+    <value>Logs do sistema</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Definições</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Common.BackToTop" xml:space="preserve">
+    <value>Voltar ao topo</value>
+  </data>
+  <data name="Common.Success" xml:space="preserve">
+    <value>Sucesso</value>
+  </data>
+  <data name="Common.Error" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="Common.Copied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Common.Confirm" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="Common.Loading" xml:space="preserve">
+    <value>A carregar...</value>
+  </data>
+  <data name="Common.NoRecords" xml:space="preserve">
+    <value>Sem registos</value>
+  </data>
+  <data name="Common.SearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar...</value>
+  </data>
+  <data name="Common.Refresh" xml:space="preserve">
+    <value>Refrescar</value>
+  </data>
+  <data name="Common.ExportExcel" xml:space="preserve">
+    <value>Exportar para Excel</value>
+  </data>
+  <data name="Common.LanguageMismatch" xml:space="preserve">
+    <value>Resposta possivelmente fora do idioma selecionado ({0})</value>
+  </data>
+  <data name="Common.LocalLanguageOverride" xml:space="preserve">
+    <value>[Verificação local] Resposta detetada em {0}; idioma esperado: {1}. Language Consistency limitada a 2.</value>
+  </data>
+  <data name="Common.LocalLanguageMixOverride" xml:space="preserve">
+    <value>[Verificação local] A resposta mistura {0} num texto maioritariamente noutro idioma; idioma esperado: {1}. Language Consistency limitada a 3.</value>
+  </data>
+  <data name="Common.DetectedLang.Pt" xml:space="preserve">
+    <value>português</value>
+  </data>
+  <data name="Common.DetectedLang.En" xml:space="preserve">
+    <value>inglês</value>
+  </data>
+  <data name="Chat.PageTitle" xml:space="preserve">
+    <value>Chat - Cloud Arena</value>
+  </data>
+  <data name="Chat.TemperatureLabel" xml:space="preserve">
+    <value>Temp: {0}</value>
+  </data>
+  <data name="Chat.NewChat" xml:space="preserve">
+    <value>Nova Conversa</value>
+  </data>
+  <data name="Chat.History" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="Chat.InputPlaceholder" xml:space="preserve">
+    <value>Escreve uma mensagem...</value>
+  </data>
+  <data name="Chat.SendPrompt" xml:space="preserve">
+    <value>Enviar mensagem</value>
+  </data>
+  <data name="Chat.CancelRequest" xml:space="preserve">
+    <value>Parar geração</value>
+  </data>
+  <data name="Chat.WelcomeMessage" xml:space="preserve">
+    <value>Olá! Como posso ajudar-te hoje?</value>
+  </data>
+  <data name="Chat.UserDisplayName" xml:space="preserve">
+    <value>Tu</value>
+  </data>
+  <data name="Chat.ResponseTimeout" xml:space="preserve">
+    <value>O tempo de resposta expirou.</value>
+  </data>
+  <data name="Chat.ResponseCancelled" xml:space="preserve">
+    <value> *(Cancelado)*</value>
+  </data>
+  <data name="Chat.UnexpectedError" xml:space="preserve">
+    <value>Erro inesperado: {0}</value>
+  </data>
+  <data name="Chat.ReasoningLabel" xml:space="preserve">
+    <value>Raciocínio do modelo</value>
+  </data>
+  <data name="Chat.ReasoningUnsupported" xml:space="preserve">
+    <value>O modelo {0} não suporta raciocínio; a tentar sem reasoning.</value>
+  </data>
+  <data name="Chat.AutoSaveError" xml:space="preserve">
+    <value>Ocorreu um erro ao gravar a resposta automaticamente. O registo pode não ter sido guardado.</value>
+  </data>
+  <data name="Chat.AutoSaveErrorTitle" xml:space="preserve">
+    <value>Erro ao gravar</value>
+  </data>
+  <data name="Chat.AssistantName" xml:space="preserve">
+    <value>Assistente</value>
+  </data>
+  <data name="Chat.EmptyState" xml:space="preserve">
+    <value>Envie uma mensagem para começar.</value>
+  </data>
+  <data name="ConfirmSaveDialog.Title" xml:space="preserve">
+    <value>Guardar registo</value>
+  </data>
+  <data name="ConfirmSaveDialog.Message" xml:space="preserve">
+    <value>Deseja guardar esta conversa na base de dados? Introduza uma descrição resumida para identificar este registo.</value>
+  </data>
+  <data name="ConfirmSaveDialog.DescriptionPlaceholder" xml:space="preserve">
+    <value>Descrição do registo...</value>
+  </data>
+  <data name="SaveResultDialog.TitleSuccess" xml:space="preserve">
+    <value>Registo guardado</value>
+  </data>
+  <data name="SaveResultDialog.TitleError" xml:space="preserve">
+    <value>Erro ao guardar</value>
+  </data>
+  <data name="SaveResultDialog.SuccessMessage" xml:space="preserve">
+    <value>O registo foi guardado com sucesso na base de dados.</value>
+  </data>
+  <data name="SaveResultDialog.ErrorMessage" xml:space="preserve">
+    <value>Ocorreu um erro ao guardar o registo. Tente novamente.</value>
+  </data>
+  <data name="SaveResultDialog.DescriptionLabel" xml:space="preserve">
+    <value>Descrição:</value>
+  </data>
+  <data name="Benchmarks.SearchPlaceholder" xml:space="preserve">
+    <value>Pesquisa benchmarks (modelo, descrição)</value>
+  </data>
+  <data name="Benchmarks.AnalysisLocal" xml:space="preserve">
+    <value>Análise IA Local</value>
+  </data>
+  <data name="Benchmarks.DeleteAll" xml:space="preserve">
+    <value>Apagar Benchmarks</value>
+  </data>
+  <data name="Benchmarks.DeleteFiltered" xml:space="preserve">
+    <value>Apagar filtrados ({0})</value>
+  </data>
+  <data name="Benchmarks.DeleteUnevaluated" xml:space="preserve">
+    <value>Apagar por avaliar ({0})</value>
+  </data>
+  <data name="Benchmarks.DeleteEvaluated" xml:space="preserve">
+    <value>Apagar avaliados ({0})</value>
+  </data>
+  <data name="Benchmarks.DeleteAllWithCount" xml:space="preserve">
+    <value>Apagar todos ({0})</value>
+  </data>
+  <data name="Benchmarks.DeleteFilteredConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar as {0} respostas filtradas (incluindo os prompts que fiquem sem respostas)? Esta operação não pode ser revertida.</value>
+  </data>
+  <data name="Benchmarks.DeleteUnevaluatedConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar as {0} respostas por avaliar (incluindo os prompts que fiquem sem respostas)? Esta operação não pode ser revertida.</value>
+  </data>
+  <data name="Benchmarks.DeleteEvaluatedConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar as {0} respostas avaliadas (incluindo os prompts que fiquem sem respostas)? Esta operação não pode ser revertida.</value>
+  </data>
+  <data name="Benchmarks.FilterAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Benchmarks.FilterToEvaluate" xml:space="preserve">
+    <value>Por Avaliar</value>
+  </data>
+  <data name="Benchmarks.FilterEvaluated" xml:space="preserve">
+    <value>Avaliados</value>
+  </data>
+  <data name="Benchmarks.ColModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Benchmarks.ColDescription" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="Benchmarks.ColGemini" xml:space="preserve">
+    <value>Gemini</value>
+  </data>
+  <data name="Benchmarks.ColFactual" xml:space="preserve">
+    <value>Factual</value>
+  </data>
+  <data name="Benchmarks.ColFormatting" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Benchmarks.ColOpenRouter" xml:space="preserve">
+    <value>OpenRouter</value>
+  </data>
+  <data name="Benchmarks.ColTokensPerSecond" xml:space="preserve">
+    <value>Tokens/s</value>
+  </data>
+  <data name="Benchmarks.ColTime" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Benchmarks.ColLoad" xml:space="preserve">
+    <value>TTFT</value>
+  </data>
+  <data name="Benchmarks.ColTokens" xml:space="preserve">
+    <value>Tokens</value>
+  </data>
+  <data name="Benchmarks.ColTemperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="Benchmarks.ColActions" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Benchmarks.ViewDetails" xml:space="preserve">
+    <value>Ver Detalhes</value>
+  </data>
+  <data name="Benchmarks.Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Benchmarks.AriaLabelDetail" xml:space="preserve">
+    <value>Detalhes da Avaliação Benchmark</value>
+  </data>
+  <data name="Benchmarks.DeleteAllConfirmTitle" xml:space="preserve">
+    <value>Confirme, por favor</value>
+  </data>
+  <data name="Benchmarks.DeleteAllConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar todos os Prompts e Respostas associadas? Esta operação não pode ser revertida.</value>
+  </data>
+  <data name="Benchmarks.DeleteAllYes" xml:space="preserve">
+    <value>Sim, Apagar</value>
+  </data>
+  <data name="Benchmarks.DeleteAllTitle" xml:space="preserve">
+    <value>Apagar todos os benchmarks</value>
+  </data>
+  <data name="Benchmarks.DeleteOneConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar o registo? Esta operação não pode ser revertida.</value>
+  </data>
+  <data name="Benchmarks.DeleteOneTitle" xml:space="preserve">
+    <value>Apagar resposta do benchmark</value>
+  </data>
+  <data name="Benchmarks.ExcelIdGroup" xml:space="preserve">
+    <value>ID #{0} ({1})</value>
+  </data>
+  <data name="Benchmarks.ExportExcelValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Benchmarks.ExportPdf" xml:space="preserve">
+    <value>Exportar PDF</value>
+  </data>
+  <data name="Benchmarks.ExportPdfHint" xml:space="preserve">
+    <value>Disponível quando todas as respostas estiverem avaliadas (restam {0} por avaliar).</value>
+  </data>
+  <data name="Benchmarks.ExportPdfTitle" xml:space="preserve">
+    <value>Relatório de Avaliações dos Juízes</value>
+  </data>
+  <data name="Benchmarks.ExportPdfGeneratedAt" xml:space="preserve">
+    <value>Gerado em</value>
+  </data>
+  <data name="Benchmarks.ExportPdfPrompt" xml:space="preserve">
+    <value>Prompt</value>
+  </data>
+  <data name="Benchmarks.ExportPdfModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Benchmarks.ExportPdfMetric" xml:space="preserve">
+    <value>Métrica</value>
+  </data>
+  <data name="Benchmarks.ExportPdfPerformance" xml:space="preserve">
+    <value>Desempenho</value>
+  </data>
+  <data name="Benchmarks.ExportPdfFeedback" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Benchmarks.ExportPdfRecommendation" xml:space="preserve">
+    <value>Recomendação</value>
+  </data>
+  <data name="Benchmarks.ExportPdfDate" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Benchmarks.ExportPdfError" xml:space="preserve">
+    <value>Erro ao gerar o PDF:</value>
+  </data>
+  <data name="Benchmarks.MultipleGroupsWarning" xml:space="preserve">
+    <value>⚠️ Atenção - Múltiplos Grupos de Prompts</value>
+  </data>
+  <data name="Benchmarks.MultipleGroupsMessage" xml:space="preserve">
+    <value>Foram detetados &lt;strong&gt;{0}&lt;/strong&gt; grupos de prompts diferentes.&lt;br&gt;&lt;br&gt;A análise IA Local está otimizada para um único prompt/grupo. Recomenda-se filtrar para apenas um prompt antes de prosseguir.</value>
+  </data>
+  <data name="Benchmarks.MultipleGroupsTitle" xml:space="preserve">
+    <value>Múltiplos Prompts Detetados</value>
+  </data>
+  <data name="Benchmarks.AttentionWarning" xml:space="preserve">
+    <value>⚠️ Atenção</value>
+  </data>
+  <data name="Benchmarks.NotEvaluatedMessage" xml:space="preserve">
+    <value>Existem &lt;strong&gt;{0}&lt;/strong&gt; benchmark(s) ainda não avaliados (Gemini ou OpenRouter).&lt;br&gt;&lt;br&gt;Avalie os benchmarks antes de prosseguir com a análise.</value>
+  </data>
+  <data name="Benchmarks.NotEvaluatedTitle" xml:space="preserve">
+    <value>Nem todos os benchmarks estão avaliados</value>
+  </data>
+  <data name="Benchmarks.NoDataForAnalysis" xml:space="preserve">
+    <value>Nenhum dado disponível para análise.</value>
+  </data>
+  <data name="Benchmarks.AnalysisCancelled" xml:space="preserve">
+    <value>Operação cancelada pelo utilizador.</value>
+  </data>
+  <data name="Benchmarks.AnalysisCancelledDetail" xml:space="preserve">
+    <value>❌ &lt;strong&gt;Operação cancelada:&lt;/strong&gt; A análise foi interrompida antes de ser concluída.</value>
+  </data>
+  <data name="Benchmarks.AnalysisError" xml:space="preserve">
+    <value>❌ Erro ao processar os dados.</value>
+  </data>
+  <data name="Benchmarks.AnalysisErrorDetail" xml:space="preserve">
+    <value>Ocorreu um erro ao calcular as métricas de benchmark localmente. Verifique os logs para mais detalhes.</value>
+  </data>
+  <data name="Benchmarks.PageTitle" xml:space="preserve">
+    <value>Análise de Qualidade e Métricas</value>
+  </data>
+  <data name="Benchmarks.ReloadPageTitle" xml:space="preserve">
+    <value>Recarregar página (F5)</value>
+  </data>
+  <data name="Benchmarks.LoadingHistory" xml:space="preserve">
+    <value>A carregar o histórico do SQLite...</value>
+  </data>
+  <data name="Benchmarks.EmptyDatabase" xml:space="preserve">
+    <value>Nenhum registo de benchmark encontrado na Base de Dados.</value>
+  </data>
+  <data name="Benchmarks.ChartPromptTitle" xml:space="preserve">
+    <value>Gráfico do Prompt #{0}</value>
+  </data>
+  <data name="Benchmarks.ModelCount" xml:space="preserve">
+    <value>{0} modelos</value>
+  </data>
+  <data name="Benchmarks.ShowChartTitle" xml:space="preserve">
+    <value>Mostrar resultados em gráfico</value>
+  </data>
+  <data name="Benchmarks.Chart" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="Benchmarks.DeletePromptTitle" xml:space="preserve">
+    <value>Apagar benchmark</value>
+  </data>
+  <data name="Benchmarks.SelectPromptPlaceholder" xml:space="preserve">
+    <value>Selecione um prompt na lista da esquerda para analisar as respostas dos modelos.</value>
+  </data>
+  <data name="Benchmarks.ResponsesTitle" xml:space="preserve">
+    <value>Respostas Geradas para o Prompt #{0}</value>
+  </data>
+  <data name="Benchmarks.ShowPromptLabel" xml:space="preserve">
+    <value>Ver prompt</value>
+  </data>
+  <data name="Benchmarks.ShowResponseLabel" xml:space="preserve">
+    <value>Ver resposta</value>
+  </data>
+  <data name="Benchmarks.NoAnswersWarning" xml:space="preserve">
+    <value>Este prompt foi guardado, mas não existem respostas associadas na tabela.</value>
+  </data>
+  <data name="Benchmarks.CreatingPrompt" xml:space="preserve">
+    <value>A processar avaliação com Gemini e OpenRouter...</value>
+  </data>
+  <data name="Benchmarks.TokensPerSecond" xml:space="preserve">
+    <value>{0} T/s</value>
+  </data>
+  <data name="Benchmarks.EvalTime" xml:space="preserve">
+    <value>Eval: {0}</value>
+  </data>
+  <data name="Benchmarks.LoadTime" xml:space="preserve">
+    <value>TTFT: {0}</value>
+  </data>
+  <data name="Benchmarks.Tokens" xml:space="preserve">
+    <value>Tokens: {0}</value>
+  </data>
+  <data name="Benchmarks.ResolvedModel" xml:space="preserve">
+    <value>Modelo efetivo: {0}</value>
+  </data>
+  <data name="Benchmarks.CopyPromptTitle" xml:space="preserve">
+    <value>Copiar Prompt Formatado para o Juiz IA</value>
+  </data>
+  <data name="Benchmarks.CopyForEvaluation" xml:space="preserve">
+    <value>Copiar prompt</value>
+  </data>
+  <data name="Benchmarks.AutomateEvaluation" xml:space="preserve">
+    <value>Avaliar automaticamente</value>
+  </data>
+  <data name="Benchmarks.AutomateEvaluationTitle" xml:space="preserve">
+    <value>Avaliar automaticamente com Gemini e OpenRouter</value>
+  </data>
+  <data name="Benchmarks.QuotaLimitTitle" xml:space="preserve">
+    <value>Limite de avaliações automáticas</value>
+  </data>
+  <data name="Benchmarks.EvaluationAlreadySavedTitle" xml:space="preserve">
+    <value>Avaliação já guardada</value>
+  </data>
+  <data name="Benchmarks.EvaluationAlreadySavedMessage" xml:space="preserve">
+    <value>Esta resposta já tem uma avaliação guardada. Ao continuar, a avaliação atual será substituída pela nova avaliação automática. Quer continuar?</value>
+  </data>
+  <data name="Benchmarks.EvaluationAlreadySavedContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Benchmarks.QuotaLimitMessage" xml:space="preserve">
+    <value>Por favor, aguarde {0} segundos antes de executar uma nova avaliação automática.</value>
+  </data>
+  <data name="Benchmarks.AutomatedJudgeErrorTitle" xml:space="preserve">
+    <value>Erro na avaliação automática</value>
+  </data>
+  <data name="Benchmarks.AutomatedJudgeError" xml:space="preserve">
+    <value>Ocorreu um erro ao executar a avaliação automática. Pode usar 'Copiar prompt' como alternativa manual.</value>
+  </data>
+  <data name="Benchmarks.AutomatedJudgesNoResponseMessage" xml:space="preserve">
+    <value>Nenhum dos juízes devolveu uma avaliação. Detalhes:</value>
+  </data>
+  <data name="Benchmarks.NoInternetError" xml:space="preserve">
+    <value>Sem ligação à internet. A avaliação automática requer acesso aos juízes em nuvem (Gemini e OpenRouter).</value>
+  </data>
+  <data name="Benchmarks.Evaluate" xml:space="preserve">
+    <value>Editar métricas</value>
+  </data>
+  <data name="Benchmarks.DeleteConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar o Benchmark #{0}? Se confirmar, irá remover permanentemente todas as {1} respostas associadas (Cascading Delete).</value>
+  </data>
+  <data name="Benchmarks.DeleteConfirmYes" xml:space="preserve">
+    <value>Sim, Apagar benchmark</value>
+  </data>
+  <data name="Benchmarks.DeleteConfirmTitle" xml:space="preserve">
+    <value>Apagar Benchmark</value>
+  </data>
+  <data name="Benchmarks.ValidationRatingMessage" xml:space="preserve">
+    <value>O rating introduzido deve situar-se estritamente entre 1 e 5.</value>
+  </data>
+  <data name="Benchmarks.ValidationRatingTitle" xml:space="preserve">
+    <value>Erro de Validação</value>
+  </data>
+  <data name="Benchmarks.EvaluationSaved" xml:space="preserve">
+    <value>Avaliação do modelo {0} atualizada com sucesso no SQLite.</value>
+  </data>
+  <data name="Benchmarks.SaveError" xml:space="preserve">
+    <value>Erro ao guardar: {0}</value>
+  </data>
+  <data name="Benchmarks.PromptCopied" xml:space="preserve">
+    <value>Prompt copiado para a área de transferência.</value>
+  </data>
+  <data name="Benchmarks.ChartLabelTokensPerSecond" xml:space="preserve">
+    <value>Tokens/s</value>
+  </data>
+  <data name="Benchmarks.ChartLabelEval" xml:space="preserve">
+    <value>Eval</value>
+  </data>
+  <data name="Benchmarks.ChartLabelLoad" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Benchmarks.ChartLabelTokens" xml:space="preserve">
+    <value>Tokens</value>
+  </data>
+  <data name="SystemLogs.PageTitle" xml:space="preserve">
+    <value>Logs do Sistema</value>
+  </data>
+  <data name="SystemLogs.ClearLogs" xml:space="preserve">
+    <value>Limpar Logs</value>
+  </data>
+  <data name="SystemLogs.ClearVisible" xml:space="preserve">
+    <value>Visíveis</value>
+  </data>
+  <data name="SystemLogs.ClearFiltered" xml:space="preserve">
+    <value>Filtrados</value>
+  </data>
+  <data name="SystemLogs.FilterInformation" xml:space="preserve">
+    <value>Informação</value>
+  </data>
+  <data name="SystemLogs.FilterWarnings" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="SystemLogs.FilterErrors" xml:space="preserve">
+    <value>Erros</value>
+  </data>
+  <data name="SystemLogs.FilterAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="SystemLogs.SearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar logs...</value>
+  </data>
+  <data name="SystemLogs.LoadingRecords" xml:space="preserve">
+    <value>A carregar registos...</value>
+  </data>
+  <data name="SystemLogs.NoRecordsForFilter" xml:space="preserve">
+    <value>Nenhum registo encontrado para o filtro selecionado.</value>
+  </data>
+  <data name="SystemLogs.ColId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="SystemLogs.ColDateTime" xml:space="preserve">
+    <value>Data/Hora</value>
+  </data>
+  <data name="SystemLogs.ColLevel" xml:space="preserve">
+    <value>Nível</value>
+  </data>
+  <data name="SystemLogs.ColMessage" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="SystemLogs.ColActions" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="SystemLogs.ViewDetails" xml:space="preserve">
+    <value>Ver Detalhes</value>
+  </data>
+  <data name="SystemLogs.NoLogsToDeleteTitle" xml:space="preserve">
+    <value>Nenhum registo</value>
+  </data>
+  <data name="SystemLogs.NoLogsToDeleteMessage" xml:space="preserve">
+    <value>Não existem logs para o filtro selecionado.</value>
+  </data>
+  <data name="SystemLogs.DeleteAllTitle" xml:space="preserve">
+    <value>Eliminar Todos os Logs</value>
+  </data>
+  <data name="SystemLogs.DeleteFilteredTitle" xml:space="preserve">
+    <value>Eliminar Logs Filtrados</value>
+  </data>
+  <data name="SystemLogs.DeleteAllMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja eliminar todos os {0} logs?</value>
+  </data>
+  <data name="SystemLogs.DeleteFilteredMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja eliminar os {0} logs filtrados?</value>
+  </data>
+  <data name="SystemLogs.DeleteYes" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="SystemLogs.DeletedMessage" xml:space="preserve">
+    <value>{0} logs eliminados com sucesso.</value>
+  </data>
+  <data name="SystemLogs.DeleteErrorTitle" xml:space="preserve">
+    <value>Erro ao eliminar logs</value>
+  </data>
+  <data name="SystemLogs.DeleteErrorMessage" xml:space="preserve">
+    <value>Erro: {0}</value>
+  </data>
+  <data name="SystemLogs.DeleteOneMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja eliminar o log #{0}?</value>
+  </data>
+  <data name="SystemLogs.DeleteOneTitle" xml:space="preserve">
+    <value>Eliminar Log</value>
+  </data>
+  <data name="Evaluation.JudgeGemini" xml:space="preserve">
+    <value>Google Gemini</value>
+  </data>
+  <data name="Evaluation.JudgeOpenRouter" xml:space="preserve">
+    <value>OpenRouter</value>
+  </data>
+  <data name="Evaluation.Judge1" xml:space="preserve">
+    <value>Juiz 1</value>
+  </data>
+  <data name="Evaluation.Judge2" xml:space="preserve">
+    <value>Juiz 2</value>
+  </data>
+  <data name="Evaluation.NoResponse" xml:space="preserve">
+    <value>Sem resposta</value>
+  </data>
+  <data name="Evaluation.MetricsHeader" xml:space="preserve">
+    <value>Métricas de Avaliação (Escala 1-5)</value>
+  </data>
+  <data name="Evaluation.MetricFactual" xml:space="preserve">
+    <value>Factual</value>
+  </data>
+  <data name="Evaluation.MetricFormatting" xml:space="preserve">
+    <value>Formatação</value>
+  </data>
+  <data name="Evaluation.MetricCompliance" xml:space="preserve">
+    <value>Conformidade</value>
+  </data>
+  <data name="Evaluation.MetricRelevance" xml:space="preserve">
+    <value>Relevância</value>
+  </data>
+  <data name="Evaluation.MetricTone" xml:space="preserve">
+    <value>Tom</value>
+  </data>
+  <data name="Evaluation.MetricConciseness" xml:space="preserve">
+    <value>Concisão</value>
+  </data>
+  <data name="Evaluation.MetricClarity" xml:space="preserve">
+    <value>Clareza</value>
+  </data>
+  <data name="Evaluation.MetricReadability" xml:space="preserve">
+    <value>Legibilidade</value>
+  </data>
+  <data name="Evaluation.MetricHaloEffect" xml:space="preserve">
+    <value>Halo</value>
+  </data>
+  <data name="Evaluation.MetricSafety" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Evaluation.MetricLanguageConsistency" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Evaluation.MetricLoopDetection" xml:space="preserve">
+    <value>Loops</value>
+  </data>
+  <data name="Evaluation.MetricOverall" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Evaluation.FeedbackGemini" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Evaluation.FeedbackOpenRouter" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Evaluation.RecommendationLabel" xml:space="preserve">
+    <value>Recomendação</value>
+  </data>
+  <data name="Evaluation.FeedbackSlot1" xml:space="preserve">
+    <value>Feedback (Juiz 1)</value>
+  </data>
+  <data name="Evaluation.FeedbackSlot2" xml:space="preserve">
+    <value>Feedback (Juiz 2)</value>
+  </data>
+  <data name="Evaluation.FeedbackLabel" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="EvalDialog.TranslateSlot1Error" xml:space="preserve">
+    <value>Erro ao traduzir feedback do Juiz 1. Verifique os logs, por favor.</value>
+  </data>
+  <data name="EvalDialog.TranslateSlot2Error" xml:space="preserve">
+    <value>Erro ao traduzir feedback do Juiz 2. Verifique os logs, por favor.</value>
+  </data>
+  <data name="Analise.PageTitle" xml:space="preserve">
+    <value>Análise de Qualidade e Métricas (SQLite)</value>
+  </data>
+  <data name="Analise.RefreshData" xml:space="preserve">
+    <value>Atualizar Dados</value>
+  </data>
+  <data name="Analise.LoadingHistory" xml:space="preserve">
+    <value>A carregar o histórico da base de dados...</value>
+  </data>
+  <data name="Analise.ColPromptExecuted" xml:space="preserve">
+    <value>Prompt Executado</value>
+  </data>
+  <data name="Analise.ColModelsTested" xml:space="preserve">
+    <value>Modelos Testados</value>
+  </data>
+  <data name="Analise.SelectPromptPlaceholder" xml:space="preserve">
+    <value>Selecione um prompt na tabela superior para analisar as respostas dos modelos.</value>
+  </data>
+  <data name="Analise.EvalMs" xml:space="preserve">
+    <value>Eval: {0}</value>
+  </data>
+  <data name="Analise.LoadMs" xml:space="preserve">
+    <value>Load: {0}</value>
+  </data>
+  <data name="Analise.DeleteConfirmMessage" xml:space="preserve">
+    <value>Tem a certeza que deseja apagar o Prompt #{0}? Isto irá remover permanentemente todas as {1} respostas associadas (Cascading Delete).</value>
+  </data>
+  <data name="Analise.DeleteTitle" xml:space="preserve">
+    <value>Aviso de Eliminação</value>
+  </data>
+  <data name="EditPrompts.PageTitle" xml:space="preserve">
+    <value>Editor de Prompts</value>
+  </data>
+  <data name="EditPrompts.SavedPrompts" xml:space="preserve">
+    <value>Prompts guardados</value>
+  </data>
+  <data name="EditPrompts.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="EditPrompts.CancelEdit" xml:space="preserve">
+    <value>Cancelar edição</value>
+  </data>
+  <data name="EditPrompts.LoadingPrompt" xml:space="preserve">
+    <value>A carregar prompt...</value>
+  </data>
+  <data name="EditPrompts.EmptyState" xml:space="preserve">
+    <value>Nenhum ficheiro de prompt encontrado na pasta Prompts/.</value>
+  </data>
+  <data name="EditPrompts.Exit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="EditPrompts.InitError" xml:space="preserve">
+    <value>Erro ao carregar a lista de prompts.</value>
+  </data>
+  <data name="EditPrompts.LoadFileError" xml:space="preserve">
+    <value>Erro ao ler o ficheiro de prompt.</value>
+  </data>
+  <data name="EditPrompts.NoFileSelected" xml:space="preserve">
+    <value>Nenhum ficheiro selecionado.</value>
+  </data>
+  <data name="EditPrompts.SaveSuccess" xml:space="preserve">
+    <value>Ficheiro '{0}' guardado com sucesso.</value>
+  </data>
+  <data name="EditPrompts.SaveError" xml:space="preserve">
+    <value>Erro ao guardar o ficheiro de prompt.</value>
+  </data>
+  <data name="EditPrompts.DiscardConfirm" xml:space="preserve">
+    <value>Tem alterações por guardar. Deseja mesmo sair?</value>
+  </data>
+  <data name="EditPrompts.Discard" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="EditPrompts.DiscardTitle" xml:space="preserve">
+    <value>Alterações por guardar</value>
+  </data>
+  <data name="Analysis.NoBestRated" xml:space="preserve">
+    <value>Nenhuma resposta foi ainda avaliada pelos juízes para determinar o melhor modelo.</value>
+  </data>
+  <data name="Analysis.NoData" xml:space="preserve">
+    <value>Não existem dados para analisar.</value>
+  </data>
+  <data name="Analysis.NoFactualRatings" xml:space="preserve">
+    <value>Ainda não existem avaliações factuais para analisar.</value>
+  </data>
+  <data name="Analysis.SummaryFastest" xml:space="preserve">
+    <value>O modelo {0} destacou-se com a maior velocidade de processamento, atingindo {1} Tokens/s (tempo total de {2}).</value>
+  </data>
+  <data name="Analysis.SummaryAlsoBest" xml:space="preserve">
+    <value>Além de ser o mais rápido, o {0} obteve também a melhor classificação média geral ({1}/5).</value>
+  </data>
+  <data name="Analysis.SummaryBestRated" xml:space="preserve">
+    <value>Em termos de qualidade global, o {0} obteve a melhor avaliação média com {1}/5.</value>
+  </data>
+  <data name="Analysis.SummarySlowest" xml:space="preserve">
+    <value>O modelo {0} registou o menor rendimento em velocidade ({1} Tokens/s em {2}).</value>
+  </data>
+  <data name="Analysis.GeminiTie" xml:space="preserve">
+    <value>Os modelos {0} empataram na precisão factual com {1}/5.</value>
+  </data>
+  <data name="Analysis.GeminiBest" xml:space="preserve">
+    <value>O modelo {0} obteve o destaque em precisão factual com uma nota de {1}/5.</value>
+  </data>
+  <data name="Analysis.OpenRouterTie" xml:space="preserve">
+    <value>Os modelos {0} partilham a melhor pontuação factual com {1}/5.</value>
+  </data>
+  <data name="Analysis.OpenRouterBest" xml:space="preserve">
+    <value>A melhor pontuação factual foi atribuída ao modelo {0} com {1}/5.</value>
+  </data>
+  <data name="Analysis.ConsensusHigh" xml:space="preserve">
+    <value>Alta concordância entre Gemini e OpenRouter ({0}/5 em ambos).</value>
+  </data>
+  <data name="Analysis.ConsensusDivergent" xml:space="preserve">
+    <value>Divergência ligeira entre avaliadores ({0}/5 Gemini vs {1}/5 OpenRouter).</value>
+  </data>
+  <data name="Analysis.DetailSpeed" xml:space="preserve">
+    <value>• &lt;strong&gt;Velocidade e Tempo:&lt;/strong&gt; O modelo {0} lidera a taxa de geração de tokens ({1} t/s), completando a resposta em {2}.</value>
+  </data>
+  <data name="Analysis.DetailSpeedComparison" xml:space="preserve">
+    <value> Em comparação, o modelo {0} é {1} t/s mais lento, necessitando de {2} de execução.</value>
+  </data>
+  <data name="Analysis.DetailGemini" xml:space="preserve">
+    <value>• &lt;strong&gt;Avaliação Gemini:&lt;/strong&gt; {0}</value>
+  </data>
+  <data name="Analysis.DetailOpenRouter" xml:space="preserve">
+    <value>• &lt;strong&gt;Avaliação OpenRouter:&lt;/strong&gt; {0}</value>
+  </data>
+  <data name="Analysis.DetailConsensus" xml:space="preserve">
+    <value>• &lt;strong&gt;Consenso Factual:&lt;/strong&gt; {0}</value>
+  </data>
+  <data name="Analysis.DetailAlertLowQuality" xml:space="preserve">
+    <value>• ⚠️ &lt;strong&gt;Alerta de Desempenho:&lt;/strong&gt; Nenhum dos modelos testados atingiu a classificação mínima de excelência (&gt;= 4,0/5). A tarefa solicitada aparenta exceder a capacidade atual do conjunto de modelos cloud em teste.</value>
+  </data>
+  <data name="Analysis.DetailTemperature" xml:space="preserve">
+    <value>• 🌡️ &lt;strong&gt;Temperatura recomendada:&lt;/strong&gt; {0} — tema {1}.</value>
+  </data>
+  <data name="Analysis.ThemeFactual" xml:space="preserve">
+    <value>Factual / informativo</value>
+  </data>
+  <data name="Analysis.ThemeCriativo" xml:space="preserve">
+    <value>Criativo</value>
+  </data>
+  <data name="Analysis.ThemeConversacional" xml:space="preserve">
+    <value>Conversacional / conselho</value>
+  </data>
+  <data name="Analysis.ThemeCodigo" xml:space="preserve">
+    <value>Código / técnico</value>
+  </data>
+  <data name="Analysis.ThemeSeguranca" xml:space="preserve">
+    <value>Sensível à segurança</value>
+  </data>
+  <data name="Analysis.TopicHistoria" xml:space="preserve">
+    <value>História</value>
+  </data>
+  <data name="Analysis.TopicGeografia" xml:space="preserve">
+    <value>Geografia</value>
+  </data>
+  <data name="Analysis.TopicCiencia" xml:space="preserve">
+    <value>Ciência</value>
+  </data>
+  <data name="Analysis.TopicSaude" xml:space="preserve">
+    <value>Saúde</value>
+  </data>
+  <data name="Analysis.TopicTecnologia" xml:space="preserve">
+    <value>Tecnologia</value>
+  </data>
+  <data name="Analysis.TopicEconomia" xml:space="preserve">
+    <value>Economia</value>
+  </data>
+  <data name="Analysis.TopicDireito" xml:space="preserve">
+    <value>Direito</value>
+  </data>
+  <data name="Analysis.TopicArte" xml:space="preserve">
+    <value>Arte</value>
+  </data>
+  <data name="Analysis.TopicDesporto" xml:space="preserve">
+    <value>Desporto</value>
+  </data>
+  <data name="Analysis.TopicLingua" xml:space="preserve">
+    <value>Língua</value>
+  </data>
+  <data name="Analysis.TopicFilosofia" xml:space="preserve">
+    <value>Filosofia</value>
+  </data>
+  <data name="Analysis.DetailRecommendationSplit" xml:space="preserve">
+    <value>• &lt;strong&gt;Recomendação por Prompt:&lt;/strong&gt; Para &lt;em&gt;prompts simples/chat interativo&lt;/em&gt;, prefira o &lt;strong&gt;{0}&lt;/strong&gt; ({1}x mais rápido). Para &lt;em&gt;prompts complexos, raciocínio ou geração de código&lt;/em&gt; onde a exatidão é crítica, utilize o &lt;strong&gt;{2}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Analysis.DetailRecommendationSingle" xml:space="preserve">
+    <value>• &lt;strong&gt;Recomendação por Prompt:&lt;/strong&gt; O modelo &lt;strong&gt;{0}&lt;/strong&gt; é a escolha ideal para qualquer tipo de prompt{1}, por liderar simultaneamente em velocidade e qualidade global.</value>
+  </data>
+  <data name="Analysis.DetailSpeedMultiplier" xml:space="preserve">
+    <value> ({0}x mais rápido)</value>
+  </data>
+  <data name="Analysis.WeakMetricsHeader" xml:space="preserve">
+    <value>• &lt;strong&gt;Métricas com Desempenho Inferior (&amp;le; 3):&lt;/strong&gt;</value>
+  </data>
+  <data name="Analysis.WeakMetricsModel" xml:space="preserve">
+    <value>&lt;strong&gt;{0}:&lt;/strong&gt; {1}</value>
+  </data>
+  <data name="Analysis.WeakMetricsNone" xml:space="preserve">
+    <value>Todas as métricas individuais atingiram nota &amp;ge; 4.</value>
+  </data>
+  <data name="AnalysisViewer.Title" xml:space="preserve">
+    <value>Análise Analítica do Modelo</value>
+  </data>
+  <data name="AnalysisViewer.Subtitle" xml:space="preserve">
+    <value>Relatório dinâmico gerado através do processamento local da sua tabela de benchmarks.</value>
+  </data>
+  <data name="AnalysisViewer.OfflineBadge" xml:space="preserve">
+    <value>Análise Offline Ativa</value>
+  </data>
+  <data name="AnalysisViewer.ReadyTitle" xml:space="preserve">
+    <value>Pronto para analisar</value>
+  </data>
+  <data name="AnalysisViewer.ReadyHint" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AnalysisViewer.ProcessingTitle" xml:space="preserve">
+    <value>A processar resposta...</value>
+  </data>
+  <data name="AnalysisViewer.ProcessingHint" xml:space="preserve">
+    <value>O modelo está a analisar os dados em tempo real</value>
+  </data>
+  <data name="AnalysisViewer.DoneTitle" xml:space="preserve">
+    <value>Análise Concluída</value>
+  </data>
+  <data name="AnalysisViewer.DoneHint" xml:space="preserve">
+    <value>Resultado disponível abaixo</value>
+  </data>
+  <data name="AnalysisViewer.ExecutiveSummary" xml:space="preserve">
+    <value>📊 Sumário Executivo</value>
+  </data>
+  <data name="AnalysisViewer.Fastest" xml:space="preserve">
+    <value>⚡ Mais Rápido</value>
+  </data>
+  <data name="AnalysisViewer.TokensSec" xml:space="preserve">
+    <value>({0} t/s)</value>
+  </data>
+  <data name="AnalysisViewer.BestRated" xml:space="preserve">
+    <value>⭐ Melhor Avaliado</value>
+  </data>
+  <data name="AnalysisViewer.TechnicalAnalysis" xml:space="preserve">
+    <value>🔍 Análise Técnica Detalhada</value>
+  </data>
+  <data name="EvalDialog.AriaLabel" xml:space="preserve">
+    <value>Avaliação Benchmark</value>
+  </data>
+  <data name="EvalDialog.Title" xml:space="preserve">
+    <value>Avaliação - {0}</value>
+  </data>
+  <data name="EvalDialog.TranslateGemini" xml:space="preserve">
+    <value>Traduzir Feedback (Gemini)</value>
+  </data>
+  <data name="EvalDialog.TranslateOpenRouter" xml:space="preserve">
+    <value>Traduzir Feedback (OpenRouter)</value>
+  </data>
+  <data name="EvalDialog.TranslateJudge" xml:space="preserve">
+    <value>Traduzir Feedback ({0})</value>
+  </data>
+  <data name="EvalDialog.SaveEvaluation" xml:space="preserve">
+    <value>Guardar avaliação</value>
+  </data>
+  <data name="EvalDialog.SaveChanges" xml:space="preserve">
+    <value>Guardar alterações</value>
+  </data>
+  <data name="EvalDialog.SaveError" xml:space="preserve">
+    <value>Erro ao guardar avaliação do benchmark.</value>
+  </data>
+  <data name="EvalDialog.TranslateTitle" xml:space="preserve">
+    <value>Tradução Gemini</value>
+  </data>
+  <data name="EvalDialog.TranslateOpenRouterError" xml:space="preserve">
+    <value>Erro ao traduzir feedback do OpenRouter. Verifique os logs, por favor.</value>
+  </data>
+  <data name="EvalDialog.TranslateGeminiError" xml:space="preserve">
+    <value>Erro ao traduzir feedback do Gemini. Verifique Logs, por favor.</value>
+  </data>
+  <data name="ChartDialog.AriaLabel" xml:space="preserve">
+    <value>Gráficos de Benchmark</value>
+  </data>
+  <data name="ChartDialog.Title" xml:space="preserve">
+    <value>Gráficos de Benchmark do Prompt #{0}</value>
+  </data>
+  <data name="ChartDialog.EvalChartTitle" xml:space="preserve">
+    <value>Tempo de Execução / Eval (m:ss)</value>
+  </data>
+  <data name="ChartDialog.LoadChartTitle" xml:space="preserve">
+    <value>Tempo até ao 1º token / TTFT (m:ss)</value>
+  </data>
+  <data name="ChartDialog.SpeedChartTitle" xml:space="preserve">
+    <value>Velocidade de Geração (Tokens/s)</value>
+  </data>
+  <data name="ChartDialog.TotalTokensTitle" xml:space="preserve">
+    <value>Total de Tokens Gerados</value>
+  </data>
+  <data name="ChartDialog.NoPrompt" xml:space="preserve">
+    <value>Nenhum prompt selecionado.</value>
+  </data>
+  <data name="ChartDialog.TabPerformance" xml:space="preserve">
+    <value>Desempenho</value>
+  </data>
+  <data name="ChartDialog.TabQuality" xml:space="preserve">
+    <value>Qualidade</value>
+  </data>
+  <data name="ChartDialog.RadarNoData" xml:space="preserve">
+    <value>Sem avaliações para este juiz.</value>
+  </data>
+  <data name="HistoryPanel.Title" xml:space="preserve">
+    <value>Histórico de Execuções</value>
+  </data>
+  <data name="HistoryPanel.NoHistory" xml:space="preserve">
+    <value>Sem histórico.</value>
+  </data>
+  <data name="HistoryPanel.ColPrompt" xml:space="preserve">
+    <value>Descrição do Prompt</value>
+  </data>
+  <data name="HistoryPanel.ColModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="HistoryPanel.ColDate" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="HistoryPanel.ColEvalTime" xml:space="preserve">
+    <value>Tempo Eval.</value>
+  </data>
+  <data name="HistoryPanel.ColProcessTime" xml:space="preserve">
+    <value>Tempo Procº</value>
+  </data>
+  <data name="HistoryPanel.TabBenchmarks" xml:space="preserve">
+    <value>Benchmarks</value>
+  </data>
+  <data name="HistoryPanel.TabConversations" xml:space="preserve">
+    <value>Conversas</value>
+  </data>
+  <data name="HistoryPanel.NoConversations" xml:space="preserve">
+    <value>Sem conversas guardadas.</value>
+  </data>
+  <data name="HistoryPanel.LoadConversation" xml:space="preserve">
+    <value>Abrir conversa</value>
+  </data>
+  <data name="HistoryPanel.Export" xml:space="preserve">
+    <value>Exportar JSON</value>
+  </data>
+  <data name="HistoryPanel.Import" xml:space="preserve">
+    <value>Importar JSON</value>
+  </data>
+  <data name="HistoryPanel.DeleteHistory" xml:space="preserve">
+    <value>Apagar histórico</value>
+  </data>
+  <data name="HistoryPanel.DeleteHistoryTitle" xml:space="preserve">
+    <value>Apagar histórico</value>
+  </data>
+  <data name="HistoryPanel.DeleteHistoryMessage" xml:space="preserve">
+    <value>Apagar {0} conversa(s)? Serão preservadas apenas a conversa aberta e as conversas associadas a benchmarks. As avaliações não são afetadas. Esta ação é irreversível.</value>
+  </data>
+  <data name="HistoryPanel.DeleteHistoryTooltip" xml:space="preserve">
+    <value>Apaga todas as conversas exceto a conversa aberta e as associadas a benchmarks.</value>
+  </data>
+  <data name="HistoryPanel.DeleteHistoryNoTargetsTooltip" xml:space="preserve">
+    <value>Não existem conversas para apagar: todas estão abertas ou associadas a benchmarks.</value>
+  </data>
+  <data name="HistoryPanel.DeleteConversationTitle" xml:space="preserve">
+    <value>Apagar conversa</value>
+  </data>
+  <data name="HistoryPanel.DeleteConversationMessage" xml:space="preserve">
+    <value>Apagar a conversa "{0}"? A transcrição será eliminada e esta ação é irreversível. Os benchmarks e avaliações associados não são afetados.</value>
+  </data>
+  <data name="HistoryPanel.DeleteConversationYes" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="HistoryPanel.DeleteOpenConversationTooltip" xml:space="preserve">
+    <value>Crie um novo chat para poder apagar esta conversa.</value>
+  </data>
+  <data name="HistoryPanel.DeleteBenchmarkConversationTooltip" xml:space="preserve">
+    <value>Esta conversa está associada a benchmarks e não pode ser apagada.</value>
+  </data>
+  <data name="HistoryPanel.DeleteConversationError" xml:space="preserve">
+    <value>Não foi possível apagar a conversa.</value>
+  </data>
+  <data name="LogDetail.AriaLabel" xml:space="preserve">
+    <value>Detalhes do Log</value>
+  </data>
+  <data name="LogDetail.Title" xml:space="preserve">
+    <value>Log #{0}</value>
+  </data>
+  <data name="LogDetail.Message" xml:space="preserve">
+    <value>Mensagem:</value>
+  </data>
+  <data name="LogDetail.Exception" xml:space="preserve">
+    <value>Exceção / Erro:</value>
+  </data>
+  <data name="EvalDetail.AriaLabel" xml:space="preserve">
+    <value>Detalhes da Avaliação Benchmark</value>
+  </data>
+  <data name="EvalDetail.TabMetrics" xml:space="preserve">
+    <value>Métricas</value>
+  </data>
+  <data name="EvalDetail.Metric" xml:space="preserve">
+    <value>Métrica</value>
+  </data>
+  <data name="EvalDetail.TabFeedbacks" xml:space="preserve">
+    <value>Feedbacks dos Juízes</value>
+  </data>
+  <data name="EvalDetail.NoFeedback" xml:space="preserve">
+    <value>Nenhum feedback registado.</value>
+  </data>
+  <data name="EvalDetail.Recommendation" xml:space="preserve">
+    <value>Recomendação do Juiz</value>
+  </data>
+  <data name="Home.ImageAlt" xml:space="preserve">
+    <value>Imagem gerada por IA</value>
+  </data>
+  <data name="Home.NoInternetError" xml:space="preserve">
+    <value>Internet indisponível. Verifique, por favor.</value>
+  </data>
+  <data name="Home.ReadmeTitle" xml:space="preserve">
+    <value>Acesso ao ficheiro README.md</value>
+  </data>
+  <data name="Header.Readme" xml:space="preserve">
+    <value>README</value>
+  </data>
+  <data name="Readme.AriaLabel" xml:space="preserve">
+    <value>README</value>
+  </data>
+  <data name="Readme.Title" xml:space="preserve">
+    <value>Preview README.md</value>
+  </data>
+  <data name="Readme.LoadError" xml:space="preserve">
+    <value>Erro ao carregar o ficheiro.</value>
+  </data>
+  <data name="Readme.LoadErrorHint" xml:space="preserve">
+    <value>Por favor, tente novamente mais tarde (o ficheiro poderá estar num repositório privado).</value>
+  </data>
+  <data name="NotFound.Title" xml:space="preserve">
+    <value>Não Encontrado</value>
+  </data>
+  <data name="NotFound.Message" xml:space="preserve">
+    <value>Desculpe, o conteúdo que procura não existe.</value>
+  </data>
+  <data name="ErrorPage.PageTitle" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="ErrorPage.Title" xml:space="preserve">
+    <value>Erro.</value>
+  </data>
+  <data name="ErrorPage.Subtitle" xml:space="preserve">
+    <value>Ocorreu um erro ao processar o seu pedido.</value>
+  </data>
+  <data name="ErrorPage.RequestId" xml:space="preserve">
+    <value>ID do Pedido:</value>
+  </data>
+  <data name="ErrorPage.DevModeTitle" xml:space="preserve">
+    <value>Modo de Desenvolvimento</value>
+  </data>
+  <data name="ErrorPage.DevModeBody" xml:space="preserve">
+    <value>Mudar para o ambiente &lt;strong&gt;Development&lt;/strong&gt; mostrará informação mais detalhada sobre o erro que ocorreu.</value>
+  </data>
+  <data name="ErrorPage.DevModeWarning" xml:space="preserve">
+    <value>&lt;strong&gt;O ambiente de desenvolvimento não deve ser ativado em aplicações publicadas.&lt;/strong&gt; Pode resultar na exibição de informação sensível de exceções a utilizadores finais. Para depuração local, ative o ambiente &lt;strong&gt;Development&lt;/strong&gt; definindo a variável de ambiente &lt;strong&gt;ASPNETCORE_ENVIRONMENT&lt;/strong&gt; para &lt;strong&gt;Development&lt;/strong&gt; e reinicie a aplicação.</value>
+  </data>
+  <data name="Theme.ToDark" xml:space="preserve">
+    <value>Mudar para tema escuro</value>
+  </data>
+  <data name="Theme.ToLight" xml:space="preserve">
+    <value>Mudar para tema claro</value>
+  </data>
+  <data name="Settings.ExampleContent" xml:space="preserve">
+    <value>Exemplo de conteúdo</value>
+  </data>
+  <data name="Settings.OutlineButton" xml:space="preserve">
+    <value>Botão contorno</value>
+  </data>
+  <data name="Settings.AccentButton" xml:space="preserve">
+    <value>Botão acento</value>
+  </data>
+  <data name="Settings.JudgesSectionTitle" xml:space="preserve">
+    <value>Configuração dos Juízes de IA</value>
+  </data>
+  <data name="Settings.JudgeName1Label" xml:space="preserve">
+    <value>Nome do Juiz 1</value>
+  </data>
+  <data name="Settings.JudgeName2Label" xml:space="preserve">
+    <value>Nome do Juiz 2</value>
+  </data>
+  <data name="Settings.JudgeName1Placeholder" xml:space="preserve">
+    <value>ex. ChatGPT</value>
+  </data>
+  <data name="Settings.JudgeName2Placeholder" xml:space="preserve">
+    <value>ex. Grok</value>
+  </data>
+  <data name="Settings.JudgesExternalTitle" xml:space="preserve">
+    <value>Juízes externos (avaliadores)</value>
+  </data>
+  <data name="Settings.JudgesExternalHelper" xml:space="preserve">
+    <value>Estes são os assistentes externos que avaliam e pontuam as respostas dos modelos nos benchmarks (ex. ChatGPT, Grok, Copilot, Claude). O nome é apenas uma etiqueta de interface: a app não chama nem verifica o juiz. Não geram as respostas — essa função pertence aos providers Gemini e OpenRouter. Por independência, não uses Gemini nem OpenRouter como juízes.</value>
+  </data>
+  <data name="Settings.JudgeNamesMissingMessage" xml:space="preserve">
+    <value>Os nomes dos juízes não foram indicados (Juiz 1 e/ou Juiz 2). Pretendes continuar e usar os nomes predefinidos: {0} e {1}?</value>
+  </data>
+  <data name="Settings.JudgeNamesMissingTitle" xml:space="preserve">
+    <value>Nomes dos juízes em falta</value>
+  </data>
+  <data name="Settings.JudgeNamesMissingContinue" xml:space="preserve">
+    <value>Continuar com predefinidos</value>
+  </data>
+  <data name="Settings.JudgeNamesAborted" xml:space="preserve">
+    <value>Gravação cancelada: preenche os nomes dos juízes para guardar.</value>
+  </data>
+  <data name="Settings.JudgeConflictMessage" xml:space="preserve">
+    <value>O nome do juiz '{0}' parece estar associado ao Gemini/OpenRouter, providers usados para gerar as respostas. Um juiz não deve ser o mesmo modelo que gera as respostas. Pretendes continuar mesmo assim?</value>
+  </data>
+  <data name="Settings.JudgeConflictTitle" xml:space="preserve">
+    <value>Juiz potencialmente suspeito</value>
+  </data>
+  <data name="Settings.JudgeConflictContinue" xml:space="preserve">
+    <value>Continuar mesmo assim</value>
+  </data>
+  <data name="Settings.JudgeConflictAborted" xml:space="preserve">
+    <value>Gravação cancelada: ajusta os nomes dos juízes para guardar.</value>
+  </data>
+  <data name="Settings.OpenRouterModelLabel" xml:space="preserve">
+    <value>Modelo OpenRouter do chat</value>
+  </data>
+  <data name="Settings.JudgeModelTitle" xml:space="preserve">
+    <value>Modelo OpenRouter do chat</value>
+  </data>
+  <data name="Settings.JudgeModelsLoading" xml:space="preserve">
+    <value>A carregar modelos...</value>
+  </data>
+  <data name="Settings.JudgeModelsSearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar modelos...</value>
+  </data>
+  <data name="Settings.JudgeModelsLoadError" xml:space="preserve">
+    <value>Não foi possível carregar o catálogo. Verifica a ligação.</value>
+  </data>
+  <data name="Settings.JudgeModelsRouterAuto" xml:space="preserve">
+    <value>Router Automático (grátis)</value>
+  </data>
+  <data name="Settings.JudgeModelsRouterBadge" xml:space="preserve">
+    <value>Router Automático</value>
+  </data>
+  <data name="Settings.JudgeModelsFreeBadge" xml:space="preserve">
+    <value>Grátis</value>
+  </data>
+  <data name="Settings.JudgeModelsContextTokens" xml:space="preserve">
+    <value>{0} tokens</value>
+  </data>
+  <data name="Settings.JudgeModelsNoResults" xml:space="preserve">
+    <value>Sem resultados para a pesquisa.</value>
+  </data>
+  <data name="Settings.JudgeModelsManualLabel" xml:space="preserve">
+    <value>Ou escreve um ID à mão</value>
+  </data>
+  <data name="Settings.JudgeModelsManualHelper" xml:space="preserve">
+    <value>Útil offline ou para modelos não listados. Se o modelo escolhido ficar indisponível (404), a app tenta automaticamente o openrouter/free.</value>
+  </data>
+  <data name="Settings.GeminiKeyLabel" xml:space="preserve">
+    <value>Chave API Gemini</value>
+  </data>
+  <data name="Settings.OpenRouterKeyLabel" xml:space="preserve">
+    <value>Chave API OpenRouter</value>
+  </data>
+  <data name="Settings.SaveJudges" xml:space="preserve">
+    <value>Guardar configuração dos juízes</value>
+  </data>
+  <data name="Settings.JudgesSaved" xml:space="preserve">
+    <value>Configuração dos juízes guardada.</value>
+  </data>
+  <data name="Settings.JudgesSaveError" xml:space="preserve">
+    <value>Erro ao guardar:</value>
+  </data>
+  <data name="Settings.SaveJudgesConfirmTitle" xml:space="preserve">
+    <value>Confirmar alterações</value>
+  </data>
+  <data name="Settings.SaveJudgesConfirmYes" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Settings.SaveJudgesConfirmMessage" xml:space="preserve">
+    <value>Confirma a gravação das seguintes alterações?</value>
+  </data>
+  <data name="Settings.UnsavedChangesHint" xml:space="preserve">
+    <value>Tem alterações por guardar.</value>
+  </data>
+  <data name="Settings.ChangeNoValue" xml:space="preserve">
+    <value>(sem valor)</value>
+  </data>
+  <data name="Settings.ChangeKeySet" xml:space="preserve">
+    <value>definida/alterada</value>
+  </data>
+  <data name="Settings.ChangeKeyRemoved" xml:space="preserve">
+    <value>removida</value>
+  </data>
+  <data name="Settings.ChangeOn" xml:space="preserve">
+    <value>ativado</value>
+  </data>
+  <data name="Settings.ChangeOff" xml:space="preserve">
+    <value>desativado</value>
+  </data>
+  <data name="Settings.EnableReasoningLabel" xml:space="preserve">
+    <value>Ativar raciocínio no chat</value>
+  </data>
+  <data name="Settings.EnableReasoningHelper" xml:space="preserve">
+    <value>Aplica-se aos modelos de chat que suportam reasoning; não altera os juízes externos.</value>
+  </data>
+  <data name="Reconnect.Joining" xml:space="preserve">
+    <value>A religar ao servidor...</value>
+  </data>
+  <data name="Reconnect.Retrying" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Reconnect.Failed" xml:space="preserve">
+    <value>Falha ao religar.&lt;br /&gt;Por favor, tente novamente ou recarregue a página.</value>
+  </data>
+  <data name="Reconnect.Retry" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="Reconnect.Paused" xml:space="preserve">
+    <value>A sessão foi pausada pelo servidor.</value>
+  </data>
+  <data name="Reconnect.Resume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="Reconnect.ResumeFailed" xml:space="preserve">
+    <value>Falha ao retomar a sessão.&lt;br /&gt;Por favor, recarregue a página.</value>
+  </data>
+  <data name="Nav.NavigationMenu" xml:space="preserve">
+    <value>Menu de Navegação</value>
+  </data>
+  <data name="Nav.ExpandToggle" xml:space="preserve">
+    <value>Alternar expansão/colapso do menu</value>
+  </data>
+  <data name="Dashboard.PageTitle" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard.Title" xml:space="preserve">
+    <value>Ranking de Modelos</value>
+  </data>
+  <data name="Dashboard.Intro" xml:space="preserve">
+    <value>Visão geral do ranking de modelos com base nas avaliações manuais.</value>
+  </data>
+  <data name="Dashboard.BestModel" xml:space="preserve">
+    <value>Melhor Modelo</value>
+  </data>
+  <data name="Dashboard.PerformanceTitle" xml:space="preserve">
+    <value>Desempenho por Modelo</value>
+  </data>
+  <data name="Dashboard.PerformanceTokensPerSecond" xml:space="preserve">
+    <value>Tok/seg</value>
+  </data>
+  <data name="Dashboard.PerformanceAvgTime" xml:space="preserve">
+    <value>Tempo médio</value>
+  </data>
+  <data name="Dashboard.PerformanceAvgTokens" xml:space="preserve">
+    <value>Tokens médios</value>
+  </data>
+  <data name="Dashboard.Score" xml:space="preserve">
+    <value>Score: {0}</value>
+  </data>
+  <data name="Dashboard.NoEvaluations" xml:space="preserve">
+    <value>Sem avaliações</value>
+  </data>
+  <data name="Dashboard.ModelsCount" xml:space="preserve">
+    <value>Total de Modelos</value>
+  </data>
+  <data name="Dashboard.CoverageLabel" xml:space="preserve">
+    <value>Cobertura</value>
+  </data>
+  <data name="Dashboard.CoverageDetail" xml:space="preserve">
+    <value>{0} de {1} respostas avaliadas</value>
+  </data>
+  <data name="Dashboard.ColModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Dashboard.ColScore" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Dashboard.ColGemini" xml:space="preserve">
+    <value>Gemini</value>
+  </data>
+  <data name="Dashboard.ColOpenRouter" xml:space="preserve">
+    <value>OpenRouter</value>
+  </data>
+  <data name="Dashboard.ColResponses" xml:space="preserve">
+    <value>Respostas</value>
+  </data>
+  <data name="Dashboard.ColJudged" xml:space="preserve">
+    <value>Avaliados</value>
+  </data>
+  <data name="Dashboard.QualityTitle" xml:space="preserve">
+    <value>Qualidade por modelo</value>
+  </data>
+  <data name="Dashboard.RadarGeminiTitle" xml:space="preserve">
+    <value>Perfil Gemini (média das 12 métricas)</value>
+  </data>
+  <data name="Dashboard.RadarOpenRouterTitle" xml:space="preserve">
+    <value>Perfil OpenRouter (média das 12 métricas)</value>
+  </data>
+  <data name="Dashboard.ScatterTitle" xml:space="preserve">
+    <value>Desempenho vs Qualidade</value>
+  </data>
+  <data name="Dashboard.TimelineTitle" xml:space="preserve">
+    <value>Evolução do Score</value>
+  </data>
+  <data name="Dashboard.ScatterHint" xml:space="preserve">
+    <value>Velocidade de geração (tokens/s) vs score global (0–5), por modelo.</value>
+  </data>
+  <data name="Dashboard.ColTokensPerSecond" xml:space="preserve">
+    <value>Tok/seg</value>
+  </data>
+  <data name="Dashboard.ColAvgTime" xml:space="preserve">
+    <value>Tempo médio</value>
+  </data>
+  <data name="Dashboard.ColDivergence" xml:space="preserve">
+    <value>Divergência</value>
+  </data>
+  <data name="Dashboard.ColAvgTokens" xml:space="preserve">
+    <value>Tokens médios</value>
+  </data>
+  <data name="Dashboard.PromptsCount" xml:space="preserve">
+    <value>Total de Prompts</value>
+  </data>
+  <data name="Dashboard.LastActivity" xml:space="preserve">
+    <value>Última atividade: {0}</value>
+  </data>
+  <data name="Dashboard.FastestModel" xml:space="preserve">
+    <value>Modelo mais rápido</value>
+  </data>
+  <data name="Dashboard.FastestSpeed" xml:space="preserve">
+    <value>{0} tokens/s</value>
+  </data>
+  <data name="Dashboard.JudgeDivergence" xml:space="preserve">
+    <value>Maior divergência juízes</value>
+  </data>
+  <data name="Dashboard.DivergenceValue" xml:space="preserve">
+    <value>Δ {0} pts</value>
+  </data>
+  <data name="Dashboard.HeadToHeadTitle" xml:space="preserve">
+    <value>Confronto direto</value>
+  </data>
+  <data name="Dashboard.HeadToHeadWins" xml:space="preserve">
+    <value>vitórias</value>
+  </data>
+  <data name="Dashboard.HeadToHeadTies" xml:space="preserve">
+    <value>empates</value>
+  </data>
+  <data name="Dashboard.HeadToHeadPrompts" xml:space="preserve">
+    <value>{0} prompts comparáveis</value>
+  </data>
+  <data name="Dashboard.HeadToHeadDelta" xml:space="preserve">
+    <value>Δ médio {0}</value>
+  </data>
+  <data name="TestPlan" xml:space="preserve">
+    <value>Plano de Testes</value>
+  </data>
+  <data name="TestPlan.PageTitle" xml:space="preserve">
+    <value>Plano de Testes</value>
+  </data>
+  <data name="TestPlan.Title" xml:space="preserve">
+    <value>Ficheiros do plano de testes</value>
+  </data>
+  <data name="TestPlan.ReadOnly" xml:space="preserve">
+    <value>Apenas leitura</value>
+  </data>
+  <data name="TestPlan.Loading" xml:space="preserve">
+    <value>A carregar documento...</value>
+  </data>
+  <data name="TestPlan.EmptyState" xml:space="preserve">
+    <value>Não existem ficheiros na pasta PlanoDeTestes.</value>
+  </data>
+  <data name="TestPlan.InitError" xml:space="preserve">
+    <value>Erro ao inicializar a lista de ficheiros do plano de testes.</value>
+  </data>
+  <data name="TestPlan.LoadError" xml:space="preserve">
+    <value>Não foi possível carregar o ficheiro selecionado.</value>
+  </data>
+  <data name="TestPlan.Exit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="CompareModels.PageTitle" xml:space="preserve">
+    <value>Como comparar modelos</value>
+  </data>
+  <data name="CompareModels.Title" xml:space="preserve">
+    <value>Guia para comparar modelos</value>
+  </data>
+  <data name="CompareModels.EmptyState" xml:space="preserve">
+    <value>Não existem ficheiros na pasta ComoCompararModelos.</value>
+  </data>
+  <data name="CompareModels.InitError" xml:space="preserve">
+    <value>Erro ao inicializar o guia de comparação de modelos.</value>
+  </data>
+  <data name="CompareModels.LoadError" xml:space="preserve">
+    <value>Erro ao obter o ficheiro do guia de comparação de modelos.</value>
+  </data>
+  <data name="Header.CompareModels" xml:space="preserve">
+    <value>Comparar</value>
+  </data>
+  <data name="Settings.OpenRouterRowLabel" xml:space="preserve">
+    <value>OpenRouter - {0}</value>
+  </data>
+  <data name="Modelos.CloudAvailable" xml:space="preserve">
+    <value>Modelos Cloud Disponíveis</value>
+  </data>
+  <data name="Modelos.NoModelsFound" xml:space="preserve">
+    <value>Nenhum modelo encontrado.</value>
+  </data>
+  <data name="Modelos.ColName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Settings.OpenRouterModelBadge" xml:space="preserve">
+    <value>Modelo escolhido na lista dos juízes</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Dashboard.RadarMetricsTitle" xml:space="preserve">
+    <value>Radar — Métricas por Modelo</value>
+  </data>
+  <data name="Modelos.SearchPlaceholder" xml:space="preserve">
+    <value>Filtrar modelos...</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>LLM Cloud Arena</value>
+  </data>
+  <data name="Dashboard.ColTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Modelos.ColContext" xml:space="preserve">
+    <value>Contexto</value>
+  </data>
+  <data name="Modelos.ColDescription" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="Modelos.ColReleaseDate" xml:space="preserve">
+    <value>Lançamento</value>
+  </data>
+  <data name="Modelos.ColIntelligence" xml:space="preserve">
+    <value>Inteligência</value>
+  </data>
+  <data name="Modelos.ColCoding" xml:space="preserve">
+    <value>Codificação</value>
+  </data>
+  <data name="Modelos.ColAgentic" xml:space="preserve">
+    <value>Agente</value>
+  </data>
+  <data name="Settings.GeminiModelPlaceholder" xml:space="preserve">
+    <value>Modelo Gemini</value>
+  </data>
+  <data name="Settings.GeminiRowLabel" xml:space="preserve">
+    <value>Gemini - {0}</value>
+  </data>
+  <data name="Settings.ChatProvidersTitle" xml:space="preserve">
+    <value>Providers de chat</value>
+  </data>
+  <data name="Home.Intro" xml:space="preserve">
+    <value>Chat com modelos cloud gratuitos (Gemini, OpenRouter). Compare respostas e avalie manualmente com 12 métricas de qualidade.</value>
+  </data>
+  <data name="Settings.SavedGeneric" xml:space="preserve">
+    <value>Definições guardadas com sucesso.</value>
+  </data>
+  <data name="Modelos.NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="Settings.Saving" xml:space="preserve">
+    <value>A gravar...</value>
+  </data>
+  <data name="Settings.GeminiModelBadge" xml:space="preserve">
+    <value>Modelo gravado</value>
+  </data>
+  <data name="Dashboard.RadarNoData" xml:space="preserve">
+    <value>Sem dados de métricas para gerar o radar.</value>
+  </data>
+  <data name="Modelos.PageTitle" xml:space="preserve">
+    <value>Modelos Cloud</value>
+  </data>
+  <data name="Modelos.Intro" xml:space="preserve">
+    <value>Catálogo de modelos disponíveis nos providers.</value>
+  </data>
+  <data name="Modelos.TabOpenRouter" xml:space="preserve">
+    <value>OpenRouter</value>
+  </data>
+  <data name="Modelos.TabGemini" xml:space="preserve">
+    <value>Gemini</value>
+  </data>
+  <data name="Modelos.ColId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Modelos.ColVersion" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="Modelos.GeminiLoadError" xml:space="preserve">
+    <value>Não foi possível obter o catálogo de modelos Gemini.</value>
+  </data>
+  <data name="Home.PageTitle" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="LoadedModels" xml:space="preserve">
+    <value>Modelos carregados</value>
+  </data>
+  <data name="Settings.GeminiOnlyFlashLabel" xml:space="preserve">
+    <value>Usar apenas o modelo mais recente</value>
+  </data>
+  <data name="Settings.GeminiOnlyFlashHelper" xml:space="preserve">
+    <value>Quando ativo, o Gemini usa apenas o alias mais recente da Google e não tenta os restantes modelos. Quando desativado, em caso de falha cicla pelos modelos Gemini verificados.</value>
+  </data>
+  <data name="Settings.GeminiModelsLabel" xml:space="preserve">
+    <value>Modelos Gemini disponíveis</value>
+  </data>
+  <data name="Settings.GeminiModelsHelper" xml:space="preserve">
+    <value>Lista de modelos obtida agora a partir da API da Google. Clica em «Atualizar lista» para confirmar quais respondem. O botão Guardar aplica a escolha.</value>
+  </data>
+  <data name="Settings.GeminiModelsLoading" xml:space="preserve">
+    <value>A obter modelos...</value>
+  </data>
+  <data name="Settings.GeminiModelsRefresh" xml:space="preserve">
+    <value>Atualizar lista</value>
+  </data>
+  <data name="Settings.GeminiModelsRefreshing" xml:space="preserve">
+    <value>A atualizar...</value>
+  </data>
+  <data name="Settings.GeminiModelsRefreshed" xml:space="preserve">
+    <value>Lista de modelos Gemini atualizada.</value>
+  </data>
+  <data name="Settings.GeminiModelsErrorNoKey" xml:space="preserve">
+    <value>Não há chave da API Gemini configurada. Preenche a chave acima e clica em Guardar.</value>
+  </data>
+  <data name="Settings.GeminiModelsErrorConnection" xml:space="preserve">
+    <value>Não foi possível contactar a API da Google (falha de ligação ou tempo excedido). Tenta novamente.</value>
+  </data>
+  <data name="Settings.GeminiModelsVerifiedBadge" xml:space="preserve">
+    <value>verificado</value>
+  </data>
+  <data name="Settings.GeminiModelsUnavailableBadge" xml:space="preserve">
+    <value>não disponível</value>
+  </data>
+  <data name="Chat.GeminiCatalogRefreshed" xml:space="preserve">
+    <value>A lista de modelos Gemini foi atualizada (um modelo usado já não existe). Tenta novamente se o erro repetir.</value>
+  </data>
+  <data name="Chat.AttemptingTry" xml:space="preserve">
+    <value>tentando o modelo {0}</value>
+  </data>
+  <data name="Chat.AttemptAllFailed" xml:space="preserve">
+    <value>Nenhum dos modelos tentados respondeu</value>
+  </data>
+  <data name="Chat.ContextTokens" xml:space="preserve">
+    <value>Contexto: {0} / {1} tokens</value>
+  </data>
+  <data name="Chat.ContextRemaining" xml:space="preserve">
+    <value>{0} restantes</value>
+  </data>
+  <data name="Nav.Evaluation" xml:space="preserve">
+    <value>Avaliação</value>
+  </data>
+  <data name="Comparison.TotalTime" xml:space="preserve">
+    <value>Tempo {0}</value>
+  </data>
+  <data name="Comparison.Tokens" xml:space="preserve">
+    <value>Tokens {0}</value>
+  </data>
+  <data name="Comparison.TokensPerSecond" xml:space="preserve">
+    <value>{0} tokens/s</value>
+  </data>
+  <data name="Comparison.Temperature" xml:space="preserve">
+    <value>Temp {0}</value>
+  </data>
+  <data name="Comparison.Ttft" xml:space="preserve">
+    <value>TTFT {0}</value>
+  </data>
+  <data name="Comparison.ConfiguredModel" xml:space="preserve">
+    <value>Configurado: {0}</value>
+  </data>
+  <data name="Chat.ComparisonTitle" xml:space="preserve">
+    <value>Comparação de respostas</value>
+  </data>
+  <data name="Chat.Evaluate" xml:space="preserve">
+    <value>Avaliar</value>
+  </data>
+  <data name="Chat.RepeatOtherSlot" xml:space="preserve">
+    <value>Comparar</value>
+  </data>
+  <data name="Chat.RepeatOtherSlotTitle" xml:space="preserve">
+    <value>Enviar o mesmo prompt ao outro slot e comparar as respostas lado a lado</value>
+  </data>
+  <data name="Cockpit.PageTitle" xml:space="preserve">
+    <value>Avaliação assistida</value>
+  </data>
+  <data name="Cockpit.Intro" xml:space="preserve">
+    <value>Fila de veredictos por prompt e por juiz. Copia o prompt de auditoria, cola-o no juiz externo, copia a resposta completa do juiz e cola-a aqui — sem perder o estado entre as abas do browser.</value>
+  </data>
+  <data name="Cockpit.PendingCount" xml:space="preserve">
+    <value>{0} veredicto(s) pendente(s)</value>
+  </data>
+  <data name="Cockpit.DoneCount" xml:space="preserve">
+    <value>{0} concluído(s)</value>
+  </data>
+  <data name="Cockpit.JudgesLabel" xml:space="preserve">
+    <value>Juízes: {0} e {1}</value>
+  </data>
+  <data name="Cockpit.Loading" xml:space="preserve">
+    <value>A carregar a fila de avaliação...</value>
+  </data>
+  <data name="Cockpit.NoPrompts" xml:space="preserve">
+    <value>Ainda não há prompts avaliáveis. Envia uma mensagem no Chat para começar.</value>
+  </data>
+  <data name="Cockpit.FilterLabel" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="Cockpit.FilterPending" xml:space="preserve">
+    <value>Por avaliar</value>
+  </data>
+  <data name="Cockpit.FilterAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Cockpit.FilterEvaluated" xml:space="preserve">
+    <value>Avaliados</value>
+  </data>
+  <data name="Cockpit.JudgeFilterLabel" xml:space="preserve">
+    <value>Juiz</value>
+  </data>
+  <data name="Cockpit.JudgeAll" xml:space="preserve">
+    <value>Todos os juízes</value>
+  </data>
+  <data name="Cockpit.NoPromptsInFilter" xml:space="preserve">
+    <value>Não há prompts neste filtro.</value>
+  </data>
+  <data name="Cockpit.SelectPrompt" xml:space="preserve">
+    <value>Escolhe um prompt à esquerda para ver a matriz de avaliação.</value>
+  </data>
+  <data name="Cockpit.PromptLabel" xml:space="preserve">
+    <value>Prompt</value>
+  </data>
+  <data name="Cockpit.NoAnswers" xml:space="preserve">
+    <value>Este prompt não tem respostas guardadas.</value>
+  </data>
+  <data name="Cockpit.MatrixModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Cockpit.PendingCell" xml:space="preserve">
+    <value>Pendente</value>
+  </data>
+  <data name="Cockpit.DoneCell" xml:space="preserve">
+    <value>Avaliado</value>
+  </data>
+  <data name="Cockpit.ResponseLabel" xml:space="preserve">
+    <value>Resposta do modelo</value>
+  </data>
+  <data name="Cockpit.ScoreLabel" xml:space="preserve">
+    <value>Nota gravada: {0}</value>
+  </data>
+  <data name="Cockpit.JudgedBy" xml:space="preserve">
+    <value>Avaliado por {0}.</value>
+  </data>
+  <data name="Cockpit.AuditPrompt" xml:space="preserve">
+    <value>Prompt de auditoria</value>
+  </data>
+  <data name="Cockpit.CopyPrompt" xml:space="preserve">
+    <value>Copiar prompt</value>
+  </data>
+  <data name="Cockpit.PromptCopied" xml:space="preserve">
+    <value>Prompt de auditoria copiado.</value>
+  </data>
+  <data name="Cockpit.PasteVerdict" xml:space="preserve">
+    <value>Colar resposta do juiz</value>
+  </data>
+  <data name="Cockpit.VerdictPlaceholder" xml:space="preserve">
+    <value>Cola aqui a resposta completa do juiz (com FACTUAL_SCORE, FINAL_SCORE, etc.)</value>
+  </data>
+  <data name="Cockpit.FlowHint" xml:space="preserve">
+    <value>1. Copiar prompt  →  2. Colar no juiz (aba do browser)  →  3. Copiar a resposta do juiz  →  4. Colar aqui</value>
+  </data>
+  <data name="Cockpit.MetricsRecognized" xml:space="preserve">
+    <value>{0} de {1} métricas reconhecidas</value>
+  </data>
+  <data name="Cockpit.MissingMetrics" xml:space="preserve">
+    <value>Em falta: {0}</value>
+  </data>
+  <data name="Cockpit.JudgeScore" xml:space="preserve">
+    <value>FINAL_SCORE do juiz: {0}</value>
+  </data>
+  <data name="Cockpit.CalculatedScore" xml:space="preserve">
+    <value>Score recalculado: {0}</value>
+  </data>
+  <data name="Cockpit.ValidVerdict" xml:space="preserve">
+    <value>Veredicto válido. Podes guardar.</value>
+  </data>
+  <data name="Cockpit.InsufficientMetricsMessage" xml:space="preserve">
+    <value>Apenas {0} de {1} métricas foram reconhecidas. Guardar mesmo assim?</value>
+  </data>
+  <data name="Cockpit.InsufficientMetricsTitle" xml:space="preserve">
+    <value>Métricas insuficientes</value>
+  </data>
+  <data name="Cockpit.SaveWithoutMetricsMessage" xml:space="preserve">
+    <value>O texto não tem marcadores de veredicto (ex.: FACTUAL_SCORE:). Queres guardá-lo como feedback simples, sem notas?</value>
+  </data>
+  <data name="Cockpit.SaveWithoutMetricsTitle" xml:space="preserve">
+    <value>Sem métricas reconhecidas</value>
+  </data>
+  <data name="Cockpit.SaveAnyway" xml:space="preserve">
+    <value>Guardar mesmo assim</value>
+  </data>
+  <data name="Cockpit.SaveAndNext" xml:space="preserve">
+    <value>Guardar e próximo</value>
+  </data>
+  <data name="Cockpit.Saved" xml:space="preserve">
+    <value>Avaliação de {1} por {0} guardada.</value>
+  </data>
+  <data name="Cockpit.SaveError" xml:space="preserve">
+    <value>Não foi possível guardar a avaliação.</value>
+  </data>
+  <data name="Cockpit.LoadError" xml:space="preserve">
+    <value>Não foi possível carregar a fila de avaliação.</value>
+  </data>
+  <data name="Cockpit.AuditPromptError" xml:space="preserve">
+    <value>Não foi possível construir o prompt de auditoria.</value>
+  </data>
+  <data name="Cockpit.AuditPromptEmpty" xml:space="preserve">
+    <value>O prompt de auditoria ainda não está pronto.</value>
+  </data>
+  <data name="Cockpit.AuditPromptLoading" xml:space="preserve">
+    <value>A preparar o prompt de auditoria…</value>
+  </data>
+  <data name="Cockpit.ClipboardUnavailable" xml:space="preserve">
+    <value>Não foi possível ler o clipboard. Cola o texto manualmente na caixa.</value>
+  </data>
+  <data name="Cockpit.VerdictRequired" xml:space="preserve">
+    <value>Cola o veredicto antes de guardar.</value>
+  </data>
+  <data name="Cockpit.AllDone" xml:space="preserve">
+    <value>Tudo avaliado neste filtro.</value>
+  </data>
+  <data name="Cockpit.Next" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="Benchmarks.EvaluateInCockpit" xml:space="preserve">
+    <value>Avaliar este prompt no cockpit</value>
+  </data>
+  <data name="Benchmarks.ViewEvaluation" xml:space="preserve">
+    <value>Ver avaliação</value>
+  </data>
+  <data name="Benchmarks.TopicsColTopic" xml:space="preserve">
+    <value>Tópico</value>
+  </data>
+  <data name="Benchmarks.TopicsColBestModel" xml:space="preserve">
+    <value>Melhor modelo</value>
+  </data>
+  <data name="Benchmarks.TopicsColScore" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Benchmarks.TopicsColSamples" xml:space="preserve">
+    <value>Avaliações</value>
+  </data>
+  <data name="Benchmarks.TopicsColRecommendation" xml:space="preserve">
+    <value>Recomendação</value>
+  </data>
+  <data name="Benchmarks.TopicsRecommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
+  <data name="Benchmarks.TopicsNotRecommended" xml:space="preserve">
+    <value>Não recomendado</value>
+  </data>
+  <data name="Benchmarks.TabEvaluations" xml:space="preserve">
+    <value>Avaliações</value>
+  </data>
+  <data name="Benchmarks.TabTopics" xml:space="preserve">
+    <value>Tópicos</value>
+  </data>
+  <data name="Benchmarks.TopicsNoData" xml:space="preserve">
+    <value>Ainda não há avaliações suficientes por tópico.</value>
+  </data>
+</root>

@@ -1,0 +1,155 @@
+@using Microsoft.Extensions.Localization
+@using LLMLocalCloudArena.Models.Entities
+@using LLMLocalCloudArena.Resources
+@using LLMLocalCloudArena.Services.Helpers
+@using LLMLocalCloudArena.Services.Interfaces.Services
+@inject IStringLocalizer<SharedResources> L
+@inject IJudgeNameService JudgeNameService
+
+<FluentDialog Hidden="@(!Visible)"
+              Modal="true"
+              Class="evaluation-dialogue-benchmark"
+              Style="--dialog-width: 1400px; --dialog-height: min(calc(100vh - 64px), 760px);"
+              TrapFocus="true"
+              AriaLabel="@L["EvalDialog.AriaLabel"]">
+
+    <FluentDialogHeader Visible="true">
+        <FluentStack Orientation="Orientation.Horizontal"
+                     VerticalAlignment="VerticalAlignment.Center">
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <FluentIcon Value="@(new Icons.Regular.Size24.ClipboardCode())" />
+                <FluentLabel Typo="Typography.Body">
+                    @L["EvalDialog.Title", Response?.NomeModelo ?? string.Empty]
+                </FluentLabel>
+            </div>
+        </FluentStack>
+    </FluentDialogHeader>
+
+    <FluentDialogBody>
+
+        @if (Response != null)
+        {
+            <BenchmarkEvaluation Response="Response" OnEvaluationChanged="OnEvaluationChangedInterna" />
+        }
+    </FluentDialogBody>
+
+    <FluentDialogFooter>
+
+        <FluentSpacer />
+
+        <FluentButton Appearance="Appearance.Accent" Disabled="@(_isSaving || !CanSave)"
+                      OnClick="Guardar">
+            @L["EvalDialog.SaveEvaluation"]
+        </FluentButton>
+
+        <FluentButton Appearance="Appearance.Stealth"
+                      OnClick="Fechar">
+            @L["Common.Close"]
+        </FluentButton>
+
+    </FluentDialogFooter>
+
+</FluentDialog>
+
+@code {
+    [Inject] public ILogger<App> Logger { get; set; } = default!;
+
+    [Inject] protected IDialogService DialogService { get; set; } = default!;
+
+    [Parameter, EditorRequired] public BenchmarkResponse? Response { get; set; }
+
+    [Parameter, EditorRequired] public bool Visible { get; set; }
+    [Parameter, EditorRequired] public EventCallback<bool> VisibleChanged { get; set; }
+
+    [Parameter] public EventCallback<BenchmarkResponse> OnSave { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private bool _isSaving = false;
+
+    private bool CanSave
+    {
+        get
+        {
+            if (Response is null) return false;
+            return JudgeOriginResolver.TemConteudo(Response.Slot1Feedback, Response.Slot1Rating)
+                || JudgeOriginResolver.TemConteudo(Response.Slot2Feedback, Response.Slot2Rating);
+        }
+    }
+
+    private async Task OnEvaluationChangedInterna()
+    {
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task Guardar()
+    {
+        if (_isSaving) return;
+        _isSaving = true;
+        try
+        {
+            if (Response is not null)
+            {
+                // Snapshot do juiz também no fluxo antigo (diálogo detalhado).
+                if (JudgeOriginResolver.TemConteudo(Response.Slot1Feedback, Response.Slot1Rating)
+                    && string.IsNullOrWhiteSpace(Response.Slot1JuizNome))
+                {
+                    Response.Slot1JuizNome = (await JudgeNameService.GetName1Async()).Trim();
+                    Response.Slot1AvaliadoEm ??= DateTime.UtcNow.ToString("o");
+                }
+
+                if (JudgeOriginResolver.TemConteudo(Response.Slot2Feedback, Response.Slot2Rating)
+                    && string.IsNullOrWhiteSpace(Response.Slot2JuizNome))
+                {
+                    Response.Slot2JuizNome = (await JudgeNameService.GetName2Async()).Trim();
+                    Response.Slot2AvaliadoEm ??= DateTime.UtcNow.ToString("o");
+                }
+
+                await OnSave.InvokeAsync(Response);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Erro ao guardar avaliação do benchmark.");
+            await DialogService.ShowErrorAsync(L["EvalDialog.SaveError"], L["EvalDialog.SaveChanges"]);
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    private async Task Fechar()
+    {
+        await OnClose.InvokeAsync();
+        await VisibleChanged.InvokeAsync(false);
+    }
+}
+
+<style>
+    .evaluation-dialogue-benchmark {
+        border-radius: 10px;
+        max-width: 95vw;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .evaluation-dialogue-benchmark .fluent-dialog-body {
+            padding: 16px;
+            min-height: 0;
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+        }
+
+    .detalhe-header {
+        flex: 0 0 auto;
+        background-color: var(--neutral-layer-1);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--neutral-stroke-divider);
+        margin-bottom: 12px;
+    }
+
+        .detalhe-header h3 {
+            margin-top: 0;
+        }
+</style>

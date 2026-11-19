@@ -1,0 +1,67 @@
+@page "/edit-prompts"
+@rendermode InteractiveServer
+
+<div class="edit-prompts-main">
+    <div class="prompt-editor-pane prompt-card">
+
+        <PageHeader Title="@L["EditPrompts.PageTitle"]" />
+
+        <div class="prompt-toolbar-row">
+
+            <div class="prompt-selector-field">
+                <span class="prompt-selector-label">@L["EditPrompts.SavedPrompts"]</span>
+
+                <FluentSelect Items="@_promptFiles" TOption="string"
+                              Height="160px"
+                              Width="280px"
+                              Class="prompt-file-select"
+                              SelectedOption="@_selectedPromptFile"
+                              SelectedOptionChanged="OnPromptFileChanged">
+                </FluentSelect>
+            </div>
+
+            <div class="prompt-actions-top-right">
+                <FluentButton Appearance="Appearance.Accent"
+                              Style="border-radius:10px"
+                              IconStart="@(new Icons.Regular.Size16.Save())"
+                              OnClick="OnSave">
+                    @L["EditPrompts.Save"]
+                </FluentButton>
+                <FluentButton Appearance="Appearance.Outline"
+                              Style="border-radius:10px"
+                              IconStart="@(new Icons.Regular.Size16.Dismiss())"
+                              OnClick="OnCancel">
+                    @L["EditPrompts.CancelEdit"]
+                </FluentButton>
+            </div>
+        </div>
+        <hr class="card-divider" />
+
+        @if (_isLoading)
+        {
+            <FluentProgressRing>@L["EditPrompts.LoadingPrompt"]</FluentProgressRing>
+        }
+        else if (!_promptFiles.Any())
+        {
+            <div class="prompt-empty-state">
+                <span>@L["EditPrompts.EmptyState"]</span>
+            </div>
+        }
+        else
+        {
+            <FluentTextArea @bind-Value="EditorContent"
+                            Rows="26"
+                            Resize="TextAreaResize.Vertical"
+                            Style="width: 100%; flex: 1 1 auto; min-height: 0; font-size: 1.05rem;" />
+
+            <div class="prompt-footer-exit">
+                <FluentButton Appearance="Appearance.Lightweight"
+                              Style="border-radius:10px"
+                              IconStart="@(new Icons.Regular.Size16.ArrowExit())"
+                              OnClick="@(() => NavigationManager.NavigateTo("/"))">
+                    @L["EditPrompts.Exit"]
+                </FluentButton>
+            </div>
+        }
+    </div>
+</div>

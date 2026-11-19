@@ -1,0 +1,125 @@
+.edit-prompts-main {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    max-width: 100%;
+    align-items: stretch;
+    padding: 1rem;
+    height: calc(100vh - 80px);
+}
+
+.prompt-card {
+    background-color: var(--neutral-layer-2);
+    border: 1px solid var(--neutral-stroke-rest);
+    border-radius: 12px;
+    padding: 1.5rem !important;
+    box-shadow: var(--elevation-shadow-card-rest, 0 4px 12px rgba(0, 0, 0, 0.15));
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.prompt-editor-pane {
+    flex: 0 0 60%;
+    min-width: 0;
+}
+
+.card-divider {
+    border: 0;
+    border-top: 1px solid var(--neutral-stroke-rest);
+    margin: 1rem 0;
+    flex: 0 0 auto;
+}
+
+.prompt-toolbar-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+}
+
+.prompt-selector-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--neutral-layer-3);
+    border: 1px solid var(--neutral-stroke-rest);
+    border-radius: 10px;
+}
+
+.prompt-selector-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--accent-fill-rest, #2ecc71);
+}
+
+::deep .prompt-selector-field fluent-select.prompt-file-select {
+    --accent-fill-rest: #2ecc71;
+    --neutral-layer-1: var(--neutral-layer-3);
+    border-radius: 8px;
+    font-size: .95rem;
+}
+
+.prompt-actions-top-right {
+    flex: 1;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.prompt-editor-pane fluent-text-area {
+    width: 100% !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.prompt-empty-state {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-foreground-hint);
+    font-size: 1.1rem;
+}
+
+.prompt-footer-exit {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+    .edit-prompts-main {
+        flex-direction: column;
+        gap: 1rem;
+        height: auto;
+    }
+
+    .prompt-editor-pane {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .prompt-toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .prompt-actions-top-right, .prompt-footer-exit {
+        justify-content: flex-end;
+    }
+}

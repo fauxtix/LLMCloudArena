@@ -1,0 +1,734 @@
+@page "/avaliacao"
+@rendermode InteractiveServer
+@using LLMLocalCloudArena.Components.Pages.Components
+
+<PageTitle>@L["Cockpit.PageTitle"]</PageTitle>
+
+<PageHeader Title="@L["Cockpit.PageTitle"]" Subtitle="@L["Cockpit.Intro"]">
+    <Actions>
+        <FluentButton Appearance="Appearance.Outline"
+                      IconStart="@(new Icons.Regular.Size20.ArrowClockwise())"
+                      OnClick="RefreshAsync">
+            @L["Common.Refresh"]
+        </FluentButton>
+    </Actions>
+</PageHeader>
+
+<div class="cockpit-summary">
+    <FluentBadge Appearance="Appearance.Accent">
+        @L["Cockpit.PendingCount", _pendingCount]
+    </FluentBadge>
+    <FluentBadge Appearance="Appearance.Neutral">
+        @L["Cockpit.DoneCount", _doneCount]
+    </FluentBadge>
+    <span class="cockpit-judges">
+        @L["Cockpit.JudgesLabel", _judgeName1, _judgeName2]
+    </span>
+</div>
+
+@if (_isLoading)
+{
+    <div class="cockpit-loading">
+        <FluentProgressRing />
+        <span>@L["Cockpit.Loading"]</span>
+    </div>
+}
+else if (_prompts.Count == 0)
+{
+    <div class="cockpit-empty">
+        <p>@L["Cockpit.NoPrompts"]</p>
+    </div>
+}
+else
+{
+    <div class="cockpit-layout">
+
+        <aside class="cockpit-prompts">
+            <div class="cockpit-filters">
+                <label>
+                    <span>@L["Cockpit.FilterLabel"]</span>
+                    <select value="@_filter" @onchange="OnFilterChanged">
+                        <option value="pending">@L["Cockpit.FilterPending"]</option>
+                        <option value="all">@L["Cockpit.FilterAll"]</option>
+                        <option value="evaluated">@L["Cockpit.FilterEvaluated"]</option>
+                    </select>
+                </label>
+                <label>
+                    <span>@L["Cockpit.JudgeFilterLabel"]</span>
+                    <select value="@_judgeFilter.ToString()" @onchange="OnJudgeFilterChanged">
+                        <option value="0">@L["Cockpit.JudgeAll"]</option>
+                        <option value="1">@_judgeName1</option>
+                        <option value="2">@_judgeName2</option>
+                    </select>
+                </label>
+            </div>
+
+            @if (!PromptsExibidos.Any())
+            {
+                <p class="cockpit-list-empty">@L["Cockpit.NoPromptsInFilter"]</p>
+            }
+
+            @foreach (var prompt in PromptsExibidos)
+            {
+                <button type="button"
+                        class="cockpit-prompt-item @(prompt.Id == _selectedPrompt?.Id ? "selected" : string.Empty)"
+                        @onclick="() => SelectPromptAsync(prompt)">
+                    <div class="cockpit-prompt-head">
+                        <span class="prompt-id">#@prompt.Id</span>
+                        <span class="prompt-date">@prompt.DataCriacaoFormatada</span>
+                        @if (PendingCount(prompt) > 0)
+                        {
+                            <span class="prompt-pending-badge">@PendingCount(prompt)</span>
+                        }
+                        else
+                        {
+                            <span class="prompt-done-badge">✓</span>
+                        }
+                    </div>
+                    <div class="cockpit-prompt-text">@prompt.TextoPrompt</div>
+                </button>
+            }
+        </aside>
+
+        <section class="cockpit-detail">
+            @if (_selectedPrompt is null)
+            {
+                <div class="cockpit-placeholder">
+                    <FluentIcon Value="@(new Icons.Regular.Size32.DocumentSearch())" Color="Color.Neutral" />
+                    <p>@L["Cockpit.SelectPrompt"]</p>
+                </div>
+            }
+            else
+            {
+                <div class="cockpit-prompt-box">
+                    <span class="cockpit-label">@L["Cockpit.PromptLabel"]</span>
+                    <p>@_selectedPrompt.TextoPrompt</p>
+                </div>
+
+                @if (_selectedPrompt.Answers.Count == 0)
+                {
+                    <FluentMessageBar Intent="MessageIntent.Warning" AllowClose="false">
+                        @L["Cockpit.NoAnswers"]
+                    </FluentMessageBar>
+                }
+                else
+                {
+                    <table class="cockpit-matrix">
+                        <thead>
+                            <tr>
+                                <th>@L["Cockpit.MatrixModel"]</th>
+                                <th>@_judgeName1</th>
+                                <th>@_judgeName2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var response in _selectedPrompt.Answers)
+                            {
+                                <tr>
+                                    <td class="matrix-model">@ModelLabel(response)</td>
+                                    <td>
+                                        <button type="button"
+                                                class="@CellClass(response, 1)"
+                                                @onclick="() => SelectCellAsync(response, 1)">
+                                            @CellLabel(response, 1)
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button"
+                                                class="@CellClass(response, 2)"
+                                                @onclick="() => SelectCellAsync(response, 2)">
+                                            @CellLabel(response, 2)
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                @if (_selectedResponse is not null)
+                {
+                    <div class="cockpit-verdict">
+                        <div class="cockpit-verdict-head">
+                            <h3>@ModelLabel(_selectedResponse) · @JudgeFor(_selectedResponse, _selectedSlot)</h3>
+                            @if (HasEvaluation(_selectedResponse, _selectedSlot))
+                            {
+                                <FluentBadge Appearance="Appearance.Accent">@L["Cockpit.DoneCell"]</FluentBadge>
+                            }
+                            else
+                            {
+                                <FluentBadge Appearance="Appearance.Neutral">@L["Cockpit.PendingCell"]</FluentBadge>
+                            }
+                        </div>
+
+                        <details class="cockpit-response" open>
+                            <summary>@L["Cockpit.ResponseLabel"]</summary>
+                            <div class="markdown-body">@((MarkupString)FormatMessage(_selectedResponse.TextoResposta))</div>
+                        </details>
+
+                        @if (HasEvaluation(_selectedResponse, _selectedSlot))
+                        {
+                            <div class="cockpit-done">
+                                <div class="cockpit-done-score">
+                                    @L["Cockpit.ScoreLabel", (ScoreFor(_selectedResponse, _selectedSlot) ?? 0).ToString("F2")]
+                                </div>
+                                <p class="cockpit-judged-by">
+                                    @L["Cockpit.JudgedBy", JudgeFor(_selectedResponse, _selectedSlot)]
+                                </p>
+
+                                @if (!string.IsNullOrWhiteSpace(FeedbackFor(_selectedResponse, _selectedSlot)))
+                                {
+                                    <div class="cockpit-feedback">
+                                        <span class="cockpit-label">@L["Evaluation.FeedbackLabel"]</span>
+                                        <p>@FeedbackFor(_selectedResponse, _selectedSlot)</p>
+                                    </div>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(RecommendationFor(_selectedResponse, _selectedSlot)))
+                                {
+                                    <div class="cockpit-recommendation">
+                                        <span class="cockpit-label">@L["Evaluation.RecommendationLabel"]</span>
+                                        <p>@RecommendationFor(_selectedResponse, _selectedSlot)</p>
+                                    </div>
+                                }
+
+                                <div class="cockpit-metric-grid">
+                                    @foreach (var row in StoredMetricRows)
+                                    {
+                                        <div class="cockpit-metric @(row.Value.HasValue && row.Value.Value <= 2 ? "weak" : string.Empty)">
+                                            <span>@row.Label</span>
+                                            <strong>@(row.Value?.ToString() ?? "—")</strong>
+                                        </div>
+                                    }
+                                </div>
+
+                                @if (HasPendingInFilter)
+                                {
+                                    <FluentButton Appearance="Appearance.Accent"
+                                                  IconStart="@(new Icons.Regular.Size16.ArrowRight())"
+                                                  OnClick="SelectNextPendingAsync">
+                                        @L["Cockpit.Next"]
+                                    </FluentButton>
+                                }
+                                else
+                                {
+                                    <p class="cockpit-all-done">
+                                        <FluentIcon Value="@(new Icons.Regular.Size16.CheckmarkCircle())" Color="Color.Success" />
+                                        @L["Cockpit.AllDone"]
+                                    </p>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="cockpit-pending">
+                                <details class="cockpit-audit">
+                                    <summary>@L["Cockpit.AuditPrompt"]</summary>
+                                    @if (string.IsNullOrWhiteSpace(_auditPrompt))
+                                    {
+                                        <p class="cockpit-audit-loading">
+                                            @(_auditPromptLoading ? L["Cockpit.AuditPromptLoading"] : L["Cockpit.AuditPromptEmpty"])
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <pre>@_auditPrompt</pre>
+                                    }
+                                </details>
+
+                                <div class="cockpit-flow-hint">
+                                    @L["Cockpit.FlowHint"]
+                                </div>
+
+                                <div class="cockpit-actions">
+                                    <FluentButton Appearance="Appearance.Accent"
+                                                  Disabled="@_auditPromptLoading"
+                                                  IconStart="@(new Icons.Regular.Size20.ClipboardCode())"
+                                                  OnClick="CopyAuditPromptAsync">
+                                        @L["Cockpit.CopyPrompt"]
+                                    </FluentButton>
+                                    <FluentButton Appearance="Appearance.Outline"
+                                                  IconStart="@(new Icons.Regular.Size20.ClipboardCode())"
+                                                  OnClick="PasteFromClipboardAsync">
+                                        @L["Cockpit.PasteVerdict"]
+                                    </FluentButton>
+                                </div>
+
+                                <FluentTextArea Value="@_verdictText"
+                                                ValueChanged="@OnVerdictChanged"
+                                                Label="@L["Cockpit.VerdictPlaceholder"]"
+                                                Rows="9"
+                                                Style="width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;" />
+
+                                @if (_parseResult is not null && !string.IsNullOrWhiteSpace(_verdictText))
+                                {
+                                    <div class="cockpit-parse">
+                                        <div class="cockpit-parse-head">
+                                            <strong>@L["Cockpit.MetricsRecognized", _parseResult.Coverage.PresentCount, 12]</strong>
+                                            @if (_parseResult.Coverage.MissingMetrics.Count > 0)
+                                            {
+                                                <span class="cockpit-missing">
+                                                    @L["Cockpit.MissingMetrics", string.Join(", ", _parseResult.Coverage.MissingMetrics)]
+                                                </span>
+                                            }
+                                        </div>
+
+                                        @if (_parseResult.Parsed.FinalScore.HasValue)
+                                        {
+                                            <div class="cockpit-parse-line">
+                                                @L["Cockpit.JudgeScore", _parseResult.Parsed.FinalScore.Value.ToString("F2")]
+                                            </div>
+                                        }
+
+                                        @if (_parseResult.Coverage.Score.HasValue)
+                                        {
+                                            <div class="cockpit-parse-line">
+                                                @L["Cockpit.CalculatedScore", _parseResult.Coverage.Score.Value.ToString("F2")]
+                                            </div>
+                                        }
+
+                                        @if (!string.IsNullOrWhiteSpace(_parseResult.LanguageNote))
+                                        {
+                                            <div class="cockpit-language-note">@_parseResult.LanguageNote</div>
+                                        }
+
+                                        @if (_parseResult.Coverage.HasMinimumForScore)
+                                        {
+                                            <FluentMessageBar Intent="MessageIntent.Success" AllowClose="false">
+                                                @L["Cockpit.ValidVerdict"]
+                                            </FluentMessageBar>
+                                        }
+                                        else
+                                        {
+                                            <FluentMessageBar Intent="MessageIntent.Warning" AllowClose="false">
+                                                @L["Cockpit.InsufficientMetricsMessage", _parseResult.Coverage.PresentCount, 12]
+                                            </FluentMessageBar>
+                                        }
+
+                                        <div class="cockpit-metric-grid">
+                                            @foreach (var row in ParsedMetricRows)
+                                            {
+                                                <div class="cockpit-metric @(row.Value.HasValue && row.Value.Value <= 2 ? "weak" : string.Empty)">
+                                                    <span>@row.Label</span>
+                                                    <strong>@(row.Value?.ToString() ?? "—")</strong>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                <FluentButton Appearance="Appearance.Accent"
+                                              Color="Color.Success"
+                                              Disabled="@_isSaving"
+                                              IconStart="@(new Icons.Regular.Size16.Save())"
+                                              OnClick="SaveAndNextAsync">
+                                    @L["Cockpit.SaveAndNext"]
+                                </FluentButton>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </section>
+    </div>
+}
+
+<style>
+    .cockpit-summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .cockpit-judges {
+        color: var(--neutral-foreground-hint);
+        font-size: 0.9rem;
+    }
+
+    .cockpit-loading,
+    .cockpit-empty,
+    .cockpit-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 48px 16px;
+        color: var(--neutral-foreground-hint);
+        text-align: center;
+    }
+
+    .cockpit-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    .cockpit-prompts {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: calc(100vh - 260px);
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .cockpit-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid var(--neutral-stroke-rest);
+        border-radius: 6px;
+        background: var(--neutral-layer-2);
+    }
+
+    .cockpit-filters label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.8rem;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .cockpit-filters select {
+        padding: 6px 8px;
+        border-radius: 4px;
+        border: 1px solid var(--neutral-stroke-rest);
+        background: var(--neutral-layer-1);
+        color: var(--neutral-foreground-rest);
+    }
+
+    .cockpit-prompt-item {
+        text-align: left;
+        width: 100%;
+        cursor: pointer;
+        border: 1px solid var(--neutral-stroke-rest);
+        border-left: 4px solid transparent;
+        border-radius: 6px;
+        background: var(--neutral-layer-1);
+        color: var(--neutral-foreground-rest);
+        padding: 10px 12px;
+        font: inherit;
+    }
+
+    .cockpit-prompt-item:hover {
+        background: var(--neutral-layer-3);
+    }
+
+    .cockpit-prompt-item.selected {
+        border-left-color: var(--accent-fill-rest);
+        background: var(--neutral-layer-3);
+    }
+
+    .cockpit-prompt-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .prompt-id {
+        font-weight: 700;
+        color: var(--accent-fill-rest);
+    }
+
+    .prompt-date {
+        font-size: 0.72rem;
+        color: var(--neutral-foreground-hint);
+        margin-left: auto;
+    }
+
+    .prompt-pending-badge,
+    .prompt-done-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 1px 7px;
+    }
+
+    .prompt-pending-badge {
+        background: var(--warning);
+        color: #1f1f1f;
+    }
+
+    .prompt-done-badge {
+        background: var(--success);
+        color: #fff;
+    }
+
+    .cockpit-prompt-text {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .cockpit-list-empty {
+        color: var(--neutral-foreground-hint);
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+
+    .cockpit-detail {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .cockpit-all-done {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .cockpit-prompt-box {
+        border: 1px solid var(--neutral-stroke-rest);
+        border-radius: 6px;
+        padding: 12px 14px;
+        background: var(--neutral-layer-2);
+    }
+
+    .cockpit-prompt-box p {
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+        line-height: 1.5;
+    }
+
+    .cockpit-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .cockpit-matrix {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 6px;
+    }
+
+    .cockpit-matrix th {
+        text-align: left;
+        font-size: 0.8rem;
+        color: var(--neutral-foreground-hint);
+        font-weight: 600;
+        padding: 0 6px;
+    }
+
+    .matrix-model {
+        font-size: 0.85rem;
+        padding: 6px;
+        min-width: 180px;
+        word-break: break-word;
+    }
+
+    .matrix-cell {
+        width: 100%;
+        min-width: 110px;
+        padding: 9px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--neutral-stroke-rest);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        background: var(--neutral-layer-1);
+        color: var(--neutral-foreground-rest);
+    }
+
+    .matrix-cell.pending {
+        border-style: dashed;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .matrix-cell.done {
+        border-color: var(--success);
+        background: color-mix(in srgb, var(--success) 14%, transparent);
+    }
+
+    .matrix-cell.selected {
+        outline: 2px solid var(--accent-fill-rest);
+        outline-offset: 1px;
+    }
+
+    .cockpit-verdict {
+        border: 1px solid var(--neutral-stroke-rest);
+        border-radius: 6px;
+        padding: 14px;
+        background: var(--neutral-layer-1);
+    }
+
+    .cockpit-verdict-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .cockpit-verdict-head h3 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .cockpit-response,
+    .cockpit-audit {
+        border: 1px solid var(--neutral-stroke-divider);
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        background: var(--neutral-layer-2);
+    }
+
+    .cockpit-response summary,
+    .cockpit-audit summary {
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--neutral-foreground-hint);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .cockpit-audit-loading {
+        margin: 10px 0 0;
+        font-size: 0.82rem;
+        color: var(--neutral-foreground-hint);
+    }
+
+    .cockpit-audit pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 240px;
+        overflow: auto;
+        margin: 10px 0 0;
+        font-size: 0.78rem;
+        line-height: 1.45;
+    }
+
+    .markdown-body {
+        margin-top: 10px;
+        line-height: 1.55;
+        word-break: break-word;
+    }
+
+    .cockpit-flow-hint {
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        border-left: 3px solid var(--accent-fill-rest);
+        border-radius: 4px;
+        background: var(--neutral-layer-2);
+        color: var(--neutral-foreground-hint);
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .cockpit-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+
+    .cockpit-parse {
+        margin-top: 12px;
+        border: 1px solid var(--neutral-stroke-divider);
+        border-radius: 6px;
+        padding: 12px;
+        background: var(--neutral-layer-2);
+    }
+
+    .cockpit-parse-head {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+    .cockpit-missing {
+        font-size: 0.8rem;
+        color: var(--warning);
+    }
+
+    .cockpit-parse-line {
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+    }
+
+    .cockpit-language-note {
+        font-size: 0.82rem;
+        color: var(--warning);
+        margin-bottom: 8px;
+    }
+
+    .cockpit-metric-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 6px;
+        margin: 12px 0;
+    }
+
+    .cockpit-metric {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 4px;
+        background: var(--neutral-layer-3);
+        font-size: 0.82rem;
+    }
+
+    .cockpit-metric.weak strong {
+        color: var(--error);
+    }
+
+    .cockpit-done-score {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--accent-fill-rest);
+        margin-bottom: 4px;
+    }
+
+    .cockpit-judged-by {
+        margin: 0 0 10px;
+        color: var(--neutral-foreground-hint);
+        font-size: 0.85rem;
+    }
+
+    .cockpit-feedback,
+    .cockpit-recommendation {
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border-radius: 4px;
+        background: var(--neutral-layer-2);
+    }
+
+    .cockpit-feedback p,
+    .cockpit-recommendation p {
+        margin: 4px 0 0;
+        white-space: pre-wrap;
+        line-height: 1.45;
+    }
+
+    @@media (max-width: 900px) {
+        .cockpit-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cockpit-prompts {
+            max-height: 280px;
+        }
+    }
+</style>

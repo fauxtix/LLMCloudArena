@@ -1,0 +1,460 @@
+@page "/dashboard"
+@rendermode InteractiveServer
+@inject IBenchmarkRepository BenchmarkRepo
+@inject IJSRuntime JS
+@inject IStringLocalizer<SharedResources> L
+@inject IJudgeNameService JudgeNameService
+
+<PageHeader Title="@L["Dashboard.PageTitle"]"
+            Subtitle="@L["Dashboard.Intro"]" />
+
+@if (_isLoading)
+{
+    <FluentProgressRing />
+}
+else
+{
+    <div class="dashboard-cartoes">
+        <FluentCard Class="cartao cartao-accent">
+            <div class="cartao-barra"></div>
+            <div class="cartao-corpo">
+                <div class="cartao-icone">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Trophy())" Color="Color.Custom" CustomColor="var(--accent-fill-rest)" />
+                </div>
+                <div class="cartao-info">
+                    <div class="cartao-rotulo">@L["Dashboard.BestModel"]</div>
+                    <div class="cartao-valor">@(BestModel?.Model ?? L["Dashboard.NoEvaluations"])</div>
+                    @if (BestModel is not null)
+                    {
+                        <div class="cartao-destaque">@L["Dashboard.Score", BestModel.Score.ToString("F1")]</div>
+                    }
+                </div>
+            </div>
+        </FluentCard>
+
+        <FluentCard Class="cartao cartao-warning">
+            <div class="cartao-barra"></div>
+            <div class="cartao-corpo">
+                <div class="cartao-icone">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Checkmark())" Color="Color.Custom" CustomColor="var(--warning)" />
+                </div>
+                <div class="cartao-info">
+                    <div class="cartao-rotulo">@L["Dashboard.CoverageLabel"]</div>
+                    <div class="cartao-valor">@(Stats?.CoberturaPercentual is not null ? $"{Stats.CoberturaPercentual.Value}%" : "—")</div>
+                    @if (Stats is not null && Stats.TotalRespostas > 0)
+                    {
+                        <div class="cartao-destaque">@L["Dashboard.CoverageDetail", Stats.RespostasAvaliadas, Stats.TotalRespostas]</div>
+                    }
+                </div>
+            </div>
+        </FluentCard>
+
+        <FluentCard Class="cartao cartao-accent">
+            <div class="cartao-barra"></div>
+            <div class="cartao-corpo">
+                <div class="cartao-icone">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.ClipboardCode())" Color="Color.Custom" CustomColor="var(--accent-fill-rest)" />
+                </div>
+                <div class="cartao-info">
+                    <div class="cartao-rotulo">@L["Dashboard.PromptsCount"]</div>
+                    <div class="cartao-valor">@(Stats?.TotalPrompts ?? 0)</div>
+                    @if (Stats?.UltimaAtividade is not null)
+                    {
+                        <div class="cartao-destaque">@L["Dashboard.LastActivity", Stats.UltimaAtividade.Value.ToLocalTime().ToString("g")]</div>
+                    }
+                </div>
+            </div>
+        </FluentCard>
+
+        <FluentCard Class="cartao cartao-success">
+            <div class="cartao-barra"></div>
+            <div class="cartao-corpo">
+                <div class="cartao-icone">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Flash())" Color="Color.Custom" CustomColor="var(--success)" />
+                </div>
+                <div class="cartao-info">
+                    <div class="cartao-rotulo">@L["Dashboard.FastestModel"]</div>
+                    <div class="cartao-valor">@(FastestModel?.Model ?? L["Dashboard.NoEvaluations"])</div>
+                    @if (FastestModel is not null)
+                    {
+                        <div class="cartao-destaque">@L["Dashboard.FastestSpeed", FastestModel.TokensPerSecond.ToString("F1")]</div>
+                    }
+                </div>
+            </div>
+        </FluentCard>
+
+        <FluentCard Class="cartao cartao-warning">
+            <div class="cartao-barra"></div>
+            <div class="cartao-corpo">
+                <div class="cartao-icone">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.ArrowSwap())" Color="Color.Custom" CustomColor="var(--warning)" />
+                </div>
+                <div class="cartao-info">
+                    <div class="cartao-rotulo">@L["Dashboard.JudgeDivergence"]</div>
+                    <div class="cartao-valor">@(MostDivergentModel?.Model ?? L["Dashboard.NoEvaluations"])</div>
+                    @if (MostDivergentModel is not null)
+                    {
+                        <div class="cartao-destaque">@L["Dashboard.DivergenceValue", MostDivergentModel.JudgeDivergence!.Value.ToString("F2")]</div>
+                    }
+                </div>
+            </div>
+        </FluentCard>
+
+        @if (_headToHead is not null && _headToHead.ComparablePrompts > 0)
+        {
+            <FluentCard Class="cartao-headtohead">
+                <div class="headtohead-titulo">@L["Dashboard.HeadToHeadTitle"]</div>
+                <div class="headtohead-modelos">
+                    <span>@_headToHead.ModelA</span>
+                    <span class="headtohead-vs">vs</span>
+                    <span>@_headToHead.ModelB</span>
+                </div>
+                <div class="headtohead-placar">
+                    <div><strong>@_headToHead.WinsA</strong><span>@L["Dashboard.HeadToHeadWins"]</span></div>
+                    <div><strong>@_headToHead.Ties</strong><span>@L["Dashboard.HeadToHeadTies"]</span></div>
+                    <div><strong>@_headToHead.WinsB</strong><span>@L["Dashboard.HeadToHeadWins"]</span></div>
+                </div>
+                <div class="headtohead-detalhe">
+                    @L["Dashboard.HeadToHeadPrompts", _headToHead.ComparablePrompts]
+                    @if (_headToHead.AverageDelta.HasValue)
+                    {
+                        <span> · @L["Dashboard.HeadToHeadDelta", _headToHead.AverageDelta.Value.ToString("F2")]</span>
+                    }
+                </div>
+            </FluentCard>
+        }
+    </div>
+
+    @if (_ranking.Count == 0)
+    {
+        <FluentBadge Appearance="Appearance.Accent">@L["Dashboard.NoEvaluations"]</FluentBadge>
+    }
+    else
+    {
+        @if (_chartData.Count > 0)
+        {
+            <div class="dashboard-graficos">
+
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <span class="grafico-titulo">@L["Dashboard.RadarMetricsTitle"]</span>
+                        <FluentButton Appearance="Appearance.Stealth"
+                                      IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                      OnClick="@(() => DownloadGraficoAsync("graficoRadarDashboard", "dashboard_radar_modelos"))" />
+                    </div>
+                    @if (_chartData.Any(c => c.Slot1Metrics.Any() || c.Slot2Metrics.Any()))
+                    {
+                        <div class="canvas-container-radar">
+                            <canvas id="graficoRadarDashboard"></canvas>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="radar-sem-dados">@L["Dashboard.RadarNoData"]</p>
+                    }
+                </div>
+
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <span class="grafico-titulo">@L["Dashboard.PerformanceTitle"]</span>
+                        <FluentStack Orientation="Orientation.Horizontal" VerticalAlignment="VerticalAlignment.Center" Style="gap: 10px;">
+                            <FluentSelect Items="@_metricasDesempenho" TOption="MetricaDesempenho"
+                                          OptionText="@(m => m.Rotulo)"
+                                          SelectedOption="@_metricaSelecionada"
+                                          SelectedOptionChanged="OnMetricaChanged"
+                                          Width="200px" />
+                            <FluentButton Appearance="Appearance.Stealth"
+                                          IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                          OnClick="@(() => DownloadGraficoAsync("graficoDesempenho", "dashboard_desempenho"))" />
+                        </FluentStack>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="graficoDesempenho"></canvas>
+                    </div>
+                </div>
+
+                @if (_timeline.Count > 0 && _timeline.Any(t => t.Points.Count > 1))
+                {
+                    <div class="grafico-card">
+                        <div class="grafico-header">
+                            <span class="grafico-titulo">@L["Dashboard.TimelineTitle"]</span>
+                            <FluentButton Appearance="Appearance.Stealth"
+                                          IconEnd="@(new Icons.Regular.Size16.ArrowDownload())"
+                                          OnClick="@(() => DownloadGraficoAsync("graficoEvolucao", "dashboard_evolucao_score"))" />
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="graficoEvolucao"></canvas>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+
+        <div class="table-scroll">
+            <FluentDataGrid Items="@_ranking.AsQueryable()" TGridItem="ModelRanking" ResizableColumns="true" GenerateHeader="GenerateHeaderOption.Sticky">
+                <TemplateColumn Title="#" Align="Align.Center" Width="60px">
+                    @(_ranking.IndexOf(context) + 1)
+                </TemplateColumn>
+
+                <PropertyColumn Property="@(r => r.Model)" Title="@L["Dashboard.ColModel"]" Sortable="true" Style="font-weight:600;" />
+
+                <TemplateColumn Title="@L["Dashboard.ColScore"]" Width="280px" SortBy="@(SortScore)">
+                    <FluentStack Orientation="Orientation.Horizontal" VerticalAlignment="VerticalAlignment.Center" Style="gap: 8px; width: 100%;">
+                        <FluentProgress Min="0" Max="5" Value="@((int)context.Score)" Width="100%" />
+                        <span style="min-width: 44px; font-weight: 600;">@context.Score.ToString("F1")</span>
+                    </FluentStack>
+                </TemplateColumn>
+
+                <PropertyColumn Property="@(r => r.Slot1Score)" Title="@RotuloColuna1" Align="Align.Center" Width="110px" Sortable="true" />
+                <PropertyColumn Property="@(r => r.Slot2Score)" Title="@RotuloColuna2" Align="Align.Center" Width="130px" Sortable="true" />
+                <PropertyColumn Property="@(r => r.JudgedResponses)" Title="@L["Dashboard.ColJudged"]" Align="Align.Center" Width="100px" Sortable="true" />
+                @* <PropertyColumn Property="@(r => r.TotalResponses)" Title="@L["Dashboard.ColTotal"]" Align="Align.Center" Width="100px" Sortable="true" /> *@
+                <TemplateColumn Title="@L["Dashboard.ColDivergence"]" Align="Align.Center" Width="120px" SortBy="@(SortDivergence)">
+                    @(context.JudgeDivergence?.ToString("F2") ?? "—")
+                </TemplateColumn>
+                <PropertyColumn Property="@(r => r.TokensPerSecond)" Title="@L["Dashboard.ColTokensPerSecond"]" Align="Align.Center" Width="110px" Sortable="true" Format="F1" />
+                <TemplateColumn Title="@L["Dashboard.ColAvgTime"]" Align="Align.Center" Width="170px" SortBy="@(SortAvgTime)">
+                    @FormatarDuracaoMs(context.AvgResponseTimeMs)
+                </TemplateColumn>
+                <PropertyColumn Property="@(r => r.AvgResponseTokens)" Title="@L["Dashboard.ColAvgTokens"]" Align="Align.Center" Width="150px" Sortable="true" Format="F0" />
+            </FluentDataGrid>
+        </div>
+    }
+}
+
+@code {
+    private List<ModelRanking> _ranking = new();
+    private List<ModelChartData> _chartData = new();
+    private List<ModelScoreTimeline> _timeline = new();
+    private HeadToHeadResult? _headToHead;
+    private DashboardStats? Stats;
+    private ModelRanking? BestModel => _ranking.FirstOrDefault();
+    private ModelRanking? FastestModel => _ranking
+        .Where(r => r.TokensPerSecond > 0)
+        .OrderByDescending(r => r.TokensPerSecond)
+        .FirstOrDefault();
+    private ModelRanking? MostDivergentModel => _ranking
+        .Where(r => r.JudgeDivergence.HasValue)
+        .OrderByDescending(r => r.JudgeDivergence!.Value)
+        .FirstOrDefault();
+    private bool _isLoading = true;
+    private bool _graficosRenderizados = false;
+
+    private List<MetricaDesempenho> _metricasDesempenho { get; } = new();
+    private MetricaDesempenho? _metricaSelecionada;
+
+    private string RotuloColuna1 =>
+        string.IsNullOrWhiteSpace(_judgeName1) ? IJudgeNameService.DefaultName1 : _judgeName1.Trim();
+
+    private string RotuloColuna2 =>
+        string.IsNullOrWhiteSpace(_judgeName2) ? IJudgeNameService.DefaultName2 : _judgeName2.Trim();
+
+    private string _judgeName1 = "";
+    private string _judgeName2 = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _judgeName1 = await JudgeNameService.GetName1Async();
+            _judgeName2 = await JudgeNameService.GetName2Async();
+            _ranking = await BenchmarkRepo.GetModelRankingAsync();
+            Stats = await BenchmarkRepo.GetDashboardStatsAsync();
+            _chartData = await BenchmarkRepo.GetModelChartDataAsync();
+            _timeline = await BenchmarkRepo.GetScoreTimelineAsync();
+            _headToHead = await BenchmarkRepo.GetHeadToHeadAsync();
+        }
+        catch
+        {
+            _ranking = new();
+        }
+        finally
+        {
+            _metricasDesempenho.AddRange(new[]
+            {
+                new MetricaDesempenho("tokensPerSecond", L["Dashboard.PerformanceTokensPerSecond"].Value, "tokens/s", r => r.TokensPerSecond),
+                new MetricaDesempenho("avgTime", L["Dashboard.PerformanceAvgTime"].Value, "tempo", r => r.AvgResponseTimeMs / 1000.0),
+                new MetricaDesempenho("avgTokens", L["Dashboard.PerformanceAvgTokens"].Value, "tokens", r => r.AvgResponseTokens)
+            });
+            _metricaSelecionada = _metricasDesempenho[0];
+            _isLoading = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_isLoading && _chartData.Count > 0 && !_graficosRenderizados)
+        {
+            _graficosRenderizados = true;
+            await Task.Delay(200);
+            await RenderizarGraficosAsync();
+        }
+    }
+
+    private async Task RenderizarGraficosAsync()
+    {
+        await RenderizarRadarAsync();
+        await RenderizarDesempenhoAsync();
+        await RenderizarEvolucaoAsync();
+    }
+
+    private async Task RenderizarRadarAsync()
+    {
+        var modelos = _chartData
+            .Where(c => c.Slot1Metrics.Any() || c.Slot2Metrics.Any())
+            .ToList();
+
+        if (!modelos.Any()) return;
+
+        var metricLabels = new[]
+        {
+            L["Evaluation.MetricFactual"].Value, L["Evaluation.MetricFormatting"].Value, L["Evaluation.MetricCompliance"].Value,
+            L["Evaluation.MetricRelevance"].Value, L["Evaluation.MetricTone"].Value, L["Evaluation.MetricConciseness"].Value,
+            L["Evaluation.MetricClarity"].Value, L["Evaluation.MetricReadability"].Value, L["Evaluation.MetricHaloEffect"].Value,
+            L["Evaluation.MetricSafety"].Value, L["Evaluation.MetricLanguageConsistency"].Value, L["Evaluation.MetricLoopDetection"].Value
+        };
+        var cores = new[] {
+            "rgba(25, 116, 210, 0.85)", "rgba(76, 175, 80, 0.85)", "rgba(255, 152, 0, 0.85)",
+            "rgba(156, 39, 176, 0.85)", "rgba(233, 30, 99, 0.85)", "rgba(0, 150, 136, 0.85)"
+        };
+
+        var datasets = modelos.Select((c, i) => new
+        {
+            label = c.Model,
+            data = MediasSlotCombinadas(c),
+            borderColor = cores[i % cores.Length],
+            backgroundColor = cores[i % cores.Length].Replace("0.85)", "0.18)"),
+            borderWidth = 2,
+            pointBackgroundColor = cores[i % cores.Length],
+            pointRadius = 3,
+            fill = true
+        }).ToList();
+
+        var dados = new { labels = metricLabels, datasets };
+
+        for (int tentativa = 0; tentativa < 8; tentativa++)
+        {
+            var renderizado = await JS.InvokeAsync<bool>("benchmarkCharts.renderGrafico", "graficoRadarDashboard", dados, "pts", "radar");
+            if (renderizado) return;
+            await Task.Delay(100);
+        }
+    }
+
+    private static double[] MediasSlotCombinadas(ModelChartData c)
+    {
+        double[] Combinar(List<double> slot)
+            => slot.Take(12).Concat(Enumerable.Repeat(0.0, Math.Max(0, 12 - slot.Count))).ToArray();
+
+        var s1 = Combinar(c.Slot1Metrics);
+        var s2 = Combinar(c.Slot2Metrics);
+
+        return s1.Zip(s2, (a, b) => (a + b) / 2.0).ToArray();
+    }
+
+    private async Task RenderizarDesempenhoAsync()
+    {
+        if (_ranking.Count == 0 || _metricaSelecionada is null) return;
+
+        var metrica = _metricaSelecionada;
+        var labels = _ranking.Select(r => r.Model).ToList();
+        var cores = new[] {
+            "rgba(25, 116, 210, 0.85)", "rgba(76, 175, 80, 0.85)", "rgba(255, 152, 0, 0.85)",
+            "rgba(156, 39, 176, 0.85)", "rgba(233, 30, 99, 0.85)", "rgba(0, 150, 136, 0.85)"
+        };
+        var coresModelo = _ranking.Select((_, i) => cores[i % cores.Length]).ToArray();
+        var dados = new
+        {
+            labels,
+            datasets = new[]
+            {
+                new
+                {
+                    label = metrica.Rotulo,
+                    backgroundColor = coresModelo,
+                    borderColor = coresModelo,
+                    borderWidth = 1,
+                    data = _ranking.Select(r => (double)metrica.Selecionar(r)).ToList()
+                }
+            }
+        };
+
+        await JS.InvokeVoidAsync("benchmarkCharts.renderGrafico", "graficoDesempenho", dados, metrica.Unidade);
+    }
+
+    private async Task OnMetricaChanged(MetricaDesempenho metrica)
+    {
+        _metricaSelecionada = metrica;
+        await RenderizarDesempenhoAsync();
+    }
+
+    private async Task RenderizarEvolucaoAsync()
+    {
+        var modelos = _timeline.Where(t => t.Points.Count > 1).ToList();
+        if (!modelos.Any()) return;
+
+        var cores = new[] {
+            "rgba(25, 116, 210, 0.85)", "rgba(76, 175, 80, 0.85)", "rgba(255, 152, 0, 0.85)",
+            "rgba(156, 39, 176, 0.85)", "rgba(233, 30, 99, 0.85)", "rgba(0, 150, 136, 0.85)"
+        };
+
+        var datas = modelos.SelectMany(t => t.Points).Select(p => p.Data.ToString("dd/MM")).Distinct().OrderBy(d => d).ToList();
+
+        var datasets = modelos.Select((t, i) => new
+        {
+            label = t.Model,
+            data = datas.Select(d =>
+            {
+                var ponto = t.Points.FirstOrDefault(p => p.Data.ToString("dd/MM") == d);
+                return ponto?.ScoreAcumulado ?? 0;
+            }).ToArray(),
+            borderColor = cores[i % cores.Length],
+            backgroundColor = "transparent",
+            borderWidth = 2,
+            tension = 0.3,
+            fill = false
+        }).ToList();
+
+        var dados = new { labels = datas, datasets };
+
+        await JS.InvokeVoidAsync("benchmarkCharts.renderLinha", "graficoEvolucao", dados, "pts");
+    }
+
+    private async Task DownloadGraficoAsync(string canvasId, string nomeFicheiro)
+    {
+        await JS.InvokeVoidAsync("benchmarkCharts.downloadGrafico", canvasId, nomeFicheiro);
+    }
+
+    private GridSort<ModelRanking> SortScore => GridSort<ModelRanking>
+        .ByDescending(r => r.Score);
+
+    private GridSort<ModelRanking> SortAvgTime => GridSort<ModelRanking>
+        .ByAscending(r => r.AvgResponseTimeMs);
+
+    private static string FormatarDuracaoMs(double ms)
+    {
+        var totalSeg = (int)Math.Round(ms / 1000.0);
+        return $"{totalSeg / 60}m {totalSeg % 60}s";
+    }
+
+    private GridSort<ModelRanking> SortDivergence => GridSort<ModelRanking>
+        .ByDescending(r => r.JudgeDivergence ?? -1);
+
+    public sealed class MetricaDesempenho
+    {
+        public MetricaDesempenho(string id, string rotulo, string unidade, Func<ModelRanking, double> selecionar)
+        {
+            Id = id;
+            Rotulo = rotulo;
+            Unidade = unidade;
+            Selecionar = selecionar;
+        }
+
+        public string Id { get; }
+        public string Rotulo { get; }
+        public string Unidade { get; }
+        public Func<ModelRanking, double> Selecionar { get; }
+    }
+}
+
+

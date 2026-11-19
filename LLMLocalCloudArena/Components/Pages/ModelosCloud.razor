@@ -1,0 +1,189 @@
+@page "/modelos-cloud"
+@rendermode InteractiveServer
+@inject IOpenRouterCatalogService CatalogService
+@inject IGeminiCatalogService GeminiCatalogService
+@inject IStringLocalizer<SharedResources> L
+
+<PageTitle>@L["Modelos.PageTitle"]</PageTitle>
+
+<PageHeader Title="@L["Modelos.CloudAvailable"]"
+            Subtitle="@L["Modelos.Intro"]" />
+
+<div style="margin-top: 15px;">
+    <FluentTabs ActiveTabId="@_tabAtiva" ActiveTabIdChanged="OnTabChanged">
+
+        <FluentTab Id="tab-openrouter">
+            <Header>
+                <FluentIcon Value="@(new Icons.Regular.Size16.Globe())" Style="margin-right: 6px;" />
+                <span>@L["Modelos.TabOpenRouter"]</span>
+            </Header>
+            <Content>
+                @if (_isLoading)
+                {
+                    <FluentProgressRing />
+                }
+                else if (_models is null || !_models.Any())
+                {
+                    <FluentBadge Appearance="Appearance.Accent">@L["Modelos.NoModelsFound"]</FluentBadge>
+                }
+                else
+                {
+                    <FluentSearch @bind-Value="_search" Placeholder="@L["Modelos.SearchPlaceholder"]" Style="margin-bottom: 10px; width: 100%;" />
+                    <div class="table-scroll">
+                        <FluentDataGrid Items="@FilteredModels.AsQueryable()" TGridItem="OpenRouterCatalogModel" ResizableColumns="true" MultiLine="true" Style="width: 100%;">
+                            <PropertyColumn Property="@(m => m.Nome)" Title="@L["Modelos.ColName"]" Sortable="true" Style="color:steelblue; font-weight:700;" />
+                            <TemplateColumn Title="@L["Modelos.ColContext"]" Width="120px">
+                                @(context.ContextLength.HasValue ? $"{context.ContextLength.Value / 1000}K" : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColReleaseDate"]" Width="110px">
+                                @(context.ReleaseDate.HasValue ? context.ReleaseDate.Value.ToString("yyyy-MM") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColIntelligence"]" Width="100px">
+                                @(context.IntelligenceIndex.HasValue ? context.IntelligenceIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColCoding"]" Width="90px">
+                                @(context.CodingIndex.HasValue ? context.CodingIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColAgentic"]" Width="90px">
+                                @(context.AgenticIndex.HasValue ? context.AgenticIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColDescription"]">
+                                <div class="model-desc">
+                                    @(string.IsNullOrWhiteSpace(context.Descricao) ? L["Modelos.NotAvailable"] : context.Descricao)
+                                </div>
+                            </TemplateColumn>
+                        </FluentDataGrid>
+                    </div>
+                }
+            </Content>
+        </FluentTab>
+
+        <FluentTab Id="tab-gemini">
+            <Header>
+                <FluentIcon Value="@(new Icons.Regular.Size16.Sparkle())" Style="margin-right: 6px;" />
+                <span>@L["Modelos.TabGemini"]</span>
+            </Header>
+            <Content>
+                @if (_geminiErro)
+                {
+                    <FluentBadge Appearance="Appearance.Accent">@L["Modelos.GeminiLoadError"]</FluentBadge>
+                }
+                else if (_geminiLoading || _geminiModels is null)
+                {
+                    <FluentProgressRing />
+                }
+                else if (!_geminiModels.Any())
+                {
+                    <FluentBadge Appearance="Appearance.Accent">@L["Modelos.NoModelsFound"]</FluentBadge>
+                }
+                else
+                {
+                    <FluentSearch @bind-Value="_searchGemini" Placeholder="@L["Modelos.SearchPlaceholder"]" Style="margin-bottom: 10px; width: 100%;" />
+                    <div class="table-scroll">
+                        <FluentDataGrid Items="@FilteredGemini.AsQueryable()" TGridItem="GeminiCatalogModel" ResizableColumns="true" MultiLine="true" Style="width: 100%;">
+                            <PropertyColumn Property="@(m => m.DisplayName)" Title="@L["Modelos.ColName"]" Sortable="true" Width="220px" Style="color:steelblue; font-weight:700;" />
+                            <PropertyColumn Property="@(m => m.Id)" Title="@L["Modelos.ColId"]" Sortable="true" Width="320px" />
+                            <TemplateColumn Title="@L["Modelos.ColVersion"]" Width="190px">
+                                @(string.IsNullOrWhiteSpace(context.Version) ? L["Modelos.NotAvailable"] : context.Version)
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColContext"]" Width="110px">
+                                @(context.ContextLength > 0 ? $"{context.ContextLength / 1000}K" : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColReleaseDate"]" Width="110px">
+                                @(context.ReleaseDate.HasValue ? context.ReleaseDate.Value.ToString("yyyy-MM") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColIntelligence"]" Width="100px">
+                                @(context.IntelligenceIndex.HasValue ? context.IntelligenceIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColCoding"]" Width="90px">
+                                @(context.CodingIndex.HasValue ? context.CodingIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColAgentic"]" Width="90px">
+                                @(context.AgenticIndex.HasValue ? context.AgenticIndex.Value.ToString("0.0") : L["Modelos.NotAvailable"])
+                            </TemplateColumn>
+                            <TemplateColumn Title="@L["Modelos.ColDescription"]">
+                                <div class="model-desc">
+                                    @(string.IsNullOrWhiteSpace(context.Descricao) ? L["Modelos.NotAvailable"] : context.Descricao)
+                                </div>
+                            </TemplateColumn>
+                        </FluentDataGrid>
+                    </div>
+                }
+            </Content>
+        </FluentTab>
+
+    </FluentTabs>
+</div>
+
+@code {
+    private List<OpenRouterCatalogModel>? _models;
+    private bool _isLoading = true;
+    private string _search = "";
+
+    private List<GeminiCatalogModel>? _geminiModels;
+    private bool _geminiLoading;
+    private bool _geminiErro;
+    private string _searchGemini = "";
+
+    private string _tabAtiva = "tab-openrouter";
+
+    private IEnumerable<OpenRouterCatalogModel> FilteredModels =>
+        _models?.Where(m => string.IsNullOrWhiteSpace(_search) ||
+            m.Nome.Contains(_search, StringComparison.OrdinalIgnoreCase) ||
+            m.Id.Contains(_search, StringComparison.OrdinalIgnoreCase) ||
+            m.Descricao.Contains(_search, StringComparison.OrdinalIgnoreCase))
+        ?? Enumerable.Empty<OpenRouterCatalogModel>();
+
+    private IEnumerable<GeminiCatalogModel> FilteredGemini =>
+        _geminiModels?.Where(m => string.IsNullOrWhiteSpace(_searchGemini) ||
+            m.DisplayName.Contains(_searchGemini, StringComparison.OrdinalIgnoreCase) ||
+            m.Id.Contains(_searchGemini, StringComparison.OrdinalIgnoreCase) ||
+            m.Version.Contains(_searchGemini, StringComparison.OrdinalIgnoreCase) ||
+            m.Descricao.Contains(_searchGemini, StringComparison.OrdinalIgnoreCase))
+        ?? Enumerable.Empty<GeminiCatalogModel>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _models = await CatalogService.GetFreeModelsAsync(); }
+        catch (Exception) { _models = new(); }
+        finally { _isLoading = false; }
+    }
+
+    private async Task OnTabChanged(string tabId)
+    {
+        _tabAtiva = tabId;
+
+        // O catálogo Gemini só é pedido na primeira vez que a tab é aberta (é uma listagem, sem sondagens).
+        if (tabId == "tab-gemini" && _geminiModels is null && !_geminiLoading)
+            await CarregarModelosGeminiAsync();
+    }
+
+    private async Task CarregarModelosGeminiAsync()
+    {
+        _geminiLoading = true;
+        _geminiErro = false;
+        try
+        {
+            var gemini = await GeminiCatalogService.GetChatModelsAsync();
+
+            // A descrição, a data de lançamento e os índices (Artificial Analysis) não existem na API da
+            // Google: vêm do catálogo do OpenRouter, onde os Gemini aparecem como "google/<id>". Se o
+            // OpenRouter falhar, mostramos na mesma a lista Gemini, só sem esses valores extra.
+            List<OpenRouterCatalogModel>? catalogoOpenRouter = null;
+            try { catalogoOpenRouter = await CatalogService.GetAllModelsAsync(); }
+            catch (Exception) { catalogoOpenRouter = null; }
+
+            _geminiModels = catalogoOpenRouter is null
+                ? gemini.ToList()
+                : GeminiModelInfoEnricher.Enriquecer(gemini, catalogoOpenRouter).ToList();
+        }
+        catch (Exception)
+        {
+            _geminiErro = true;
+        }
+        finally
+        {
+            _geminiLoading = false;
+        }
+    }
+}

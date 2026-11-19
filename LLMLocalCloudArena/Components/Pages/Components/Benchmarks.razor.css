@@ -1,0 +1,309 @@
+.analise-container-horizontal {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 40px);
+    overflow: hidden;
+}
+
+.pagina-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: var(--neutral-layer-1);
+    flex: 0 0 auto;
+}
+
+.painel-esquerdo-scroll {
+    height: 100%;
+    overflow-y: auto;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: var(--neutral-layer-2);
+    border-right: 1px solid var(--neutral-stroke-rest);
+}
+
+.painel-direito-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.detalhe-header {
+    flex: 0 0 auto;
+    background-color: var(--neutral-layer-1);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--neutral-stroke-divider);
+    margin-bottom: 12px;
+}
+
+.conteudo-respostas-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.lista-cards-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-prompt-item {
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    padding: 12px;
+    border: 1px solid var(--neutral-stroke-rest);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card-prompt-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-shadow-card-hover);
+}
+
+.card-selecionado {
+    border-left: 4px solid var(--accent-fill-rest) !important;
+    background-color: var(--neutral-layer-3) !important;
+}
+
+.card-prompt-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.prompt-id-badge {
+    font-weight: bold;
+    color: var(--accent-fill-rest);
+}
+
+.prompt-data {
+    font-size: 11px;
+    color: var(--neutral-foreground-hint);
+}
+
+.prompt-texto-curto {
+    margin: 4px 0 10px 0;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-prompt-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.placeholder-direito {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70%;
+    color: var(--neutral-foreground-hint);
+}
+
+.cartoes-respostas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.cartao-resposta {
+    background: var(--neutral-layer-1);
+    border: 1px solid var(--neutral-stroke-rest);
+    border-radius: 4px;
+    padding: 16px;
+}
+
+.cartao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--neutral-stroke-divider);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.modelo-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modelo-info h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 9px;
+    padding: 4px 10px;
+    background: var(--neutral-fill-secondary);
+    border: 1px solid var(--neutral-stroke-rest);
+}
+
+.metricas-tags {
+    display: flex;
+    font-size: 14px;
+    gap: 6px;
+}
+
+.detalhe-header h3 {
+    margin-top: 0;
+}
+
+.recommendation-box {
+    background-color: rgba(255, 183, 77, 0.12);
+    border: 1px solid rgba(209, 158, 0, 0.45);
+    border-left: 4px solid #d19e00;
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.recommendation-box-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #d19e00;
+    margin-bottom: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.recommendation-box-header:focus-visible {
+    outline: 1px solid var(--accent-fill-rest, #0078d4);
+    outline-offset: 2px;
+}
+
+.recommendation-box.open .recommendation-box-header {
+    margin-bottom: 6px;
+}
+
+.recommendation-box-chevron {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+.recommendation-box-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--neutral-foreground-rest);
+    white-space: pre-wrap;
+}
+
+.prompt-collapse-box .recommendation-box-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.resposta-collapse-box {
+    background-color: var(--neutral-layer-2);
+    border: 1px solid var(--neutral-stroke-rest);
+    border-left: 4px solid var(--accent-fill-rest);
+}
+
+.resposta-collapse-box .recommendation-box-header {
+    color: var(--neutral-foreground-hint);
+    transition: color 0.1s ease;
+}
+
+.resposta-collapse-box:hover .recommendation-box-header,
+.resposta-collapse-box.open .recommendation-box-header {
+    color: var(--accent-fill-rest);
+}
+
+.cartao-corpo {
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.texto-resposta-raw {
+    word-break: break-word;
+    max-width: 850px;
+}
+
+.separator-line {
+    width: 100%;
+    height: 1px;
+    margin: 10px 0 5px 0;
+    background-color: #d1d1d1;
+}
+
+.avaliacao-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.rating-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 120px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: var(--neutral-fill-secondary);
+    border: 1px solid var(--neutral-stroke-rest);
+}
+
+.rating-box strong {
+    margin-left: auto;
+    color: var(--accent-fill-rest);
+}
+
+.rating-box.judge-label-muted {
+    opacity: 0.55;
+    font-style: italic;
+    border-style: dashed;
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.benchmarks-splitter {
+    height: calc(100vh - 120px);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .benchmarks-splitter {
+        height: calc(100dvh - 130px);
+    }
+
+    .cartao-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .metricas-tags {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .avaliacao-footer {
+        flex-wrap: wrap;
+    }
+
+    .card-prompt-footer {
+        gap: 8px;
+    }
+}

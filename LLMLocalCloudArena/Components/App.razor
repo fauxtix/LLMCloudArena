@@ -1,0 +1,42 @@
+@using System.Globalization
+@using LLMLocalCloudArena.Components.Pages.Components
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["css/app.css"]" />
+    <link rel="stylesheet" href="@Assets["LLMLocalCloudArena.styles.css"]" />
+    <link rel="stylesheet" href="_content/Microsoft.FluentUI.AspNetCore.Components/css/fluentui.css" />
+    <ImportMap />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes />
+    <ReconnectModal />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="@Assets["js/graficos.js"]"></script>
+    <script src="@Assets["js/viewport.js"]"></script>
+    <script src="@Assets["js/clipboard.js"]"></script>
+    <script src="@Assets["js/scroll.js"]"></script>
+    <script src="@Assets["js/markdown-anchors.js"]"></script>
+    <script src="@Assets["js/chat.js"]"></script>
+    <script src="@Assets["js/conversations.js"]"></script>
+
+    <script src="@Assets["js/excel.js"]"></script>
+
+    <script src="@Assets["js/vendor/jspdf.min.js"]"></script>
+    <script src="@Assets["js/vendor/jspdf.plugin.autotable.min.js"]"></script>
+    <script src="@Assets["js/pdf.js"]"></script>
+
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
+
+@code { }

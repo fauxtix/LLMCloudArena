@@ -1,0 +1,697 @@
+@page "/settings-test"
+@using System.Globalization
+@using LLMLocalCloudArena.Services.Helpers
+@using LLMLocalCloudArena.Services.Implementations.Services
+@rendermode InteractiveServer
+@inject ISettingsRepository SettingsRepository
+@inject IOpenRouterCatalogService OpenRouterCatalogService
+@inject IGeminiCatalogService GeminiCatalogService
+@inject IToastService ToastService
+@inject IDialogService DialogService
+@inject IStringLocalizer<SharedResources> L
+
+<div class="settings-container">
+    <div class="settings-header">
+        <FluentStack Orientation="Orientation.Horizontal" Style="gap: 10px; align-items: center;">
+            <FluentIcon Value="@(new Icons.Regular.Size24.Settings())" Color="Color.Accent" />
+            <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-page-title">@L["Settings.Title"]</FluentLabel>
+        </FluentStack>
+        <FluentButton Appearance="Appearance.Accent"
+                      OnClick="SaveSettings"
+                      Disabled="@_saving"
+                      IconStart="@(new Icons.Regular.Size16.Save())">
+            @(_saving ? L["Settings.Saving"] : L["Common.Save"])
+        </FluentButton>
+    </div>
+
+    @if (_judgesLoading)
+    {
+        <div class="settings-loading">
+            <FluentProgressRing />
+            <FluentLabel Style="color: var(--neutral-foreground-hint);">@L["Settings.JudgeModelsLoading"]</FluentLabel>
+        </div>
+    }
+    else
+    {
+        <div class="settings-layout">
+            @* ── Menu lateral: uma secção de cada vez, agrupada pelos títulos dos cards ── *@
+            <nav class="settings-menu" aria-label="@L["Settings.Title"]">
+                <button type="button"
+                        class="settings-menu-item@(_seccaoAtiva == SecaoAtiva.ModeloJuiz ? " active" : "")"
+                        @onclick="() => SelecionarSecao(SecaoAtiva.ModeloJuiz)">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Bot())" Color="Color.Accent" />
+                    <span>@L["Settings.OpenRouterModelLabel"]</span>
+                </button>
+                <button type="button"
+                        class="settings-menu-item@(_seccaoAtiva == SecaoAtiva.ChavesApi ? " active" : "")"
+                        @onclick="() => SelecionarSecao(SecaoAtiva.ChavesApi)">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Key())" Color="Color.Accent" />
+                    <span>@L["Settings.JudgesSectionTitle"]</span>
+                </button>
+                <button type="button"
+                        class="settings-menu-item@(_seccaoAtiva == SecaoAtiva.Providers ? " active" : "")"
+                        @onclick="() => SelecionarSecao(SecaoAtiva.Providers)">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.CloudFlow())" Color="Color.Accent" />
+                    <span>@L["Settings.ChatProvidersTitle"]</span>
+                </button>
+                <button type="button"
+                        class="settings-menu-item@(_seccaoAtiva == SecaoAtiva.Gemini ? " active" : "")"
+                        @onclick="() => SelecionarSecao(SecaoAtiva.Gemini)">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.BrainCircuit())" Color="Color.Accent" />
+                    <span>Gemini</span>
+                </button>
+                <button type="button"
+                        class="settings-menu-item@(_seccaoAtiva == SecaoAtiva.JuizesExternos ? " active" : "")"
+                        @onclick="() => SelecionarSecao(SecaoAtiva.JuizesExternos)">
+                    <FluentIcon Value="@(new Icons.Regular.Size20.Person())" Color="Color.Accent" />
+                    <span>@L["Settings.JudgesExternalTitle"]</span>
+                </button>
+            </nav>
+
+            <div class="settings-content">
+            @switch (_seccaoAtiva)
+            {
+                case SecaoAtiva.ModeloJuiz:
+
+                <FluentCard Class="settings-card">
+                    <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; align-items: center; margin-bottom: 12px;">
+                        <FluentIcon Value="@(new Icons.Regular.Size20.Bot())" Color="Color.Accent" />
+                        <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-card-title">@L["Settings.OpenRouterModelLabel"]</FluentLabel>
+                    </FluentStack>
+
+                    @if (_catalogLoading)
+                    {
+                        <FluentStack Orientation="Orientation.Horizontal" Style="gap: 10px; align-items: center;">
+                            <FluentProgressRing />
+                            <FluentLabel Style="color: var(--neutral-foreground-hint);">@L["Settings.JudgeModelsLoading"]</FluentLabel>
+                        </FluentStack>
+                    }
+                    else
+                    {
+                        <FluentStack Orientation="Orientation.Vertical" Style="gap: 8px;">
+                            <FluentSearch Width="100%"
+                                          Placeholder="@L["Settings.JudgeModelsSearchPlaceholder"]"
+                                          @bind-Value="_searchFiltro" />
+
+                            @if (_catalogError && _catalogModels.Count == 0)
+                            {
+                                <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px;">
+                                    @L["Settings.JudgeModelsLoadError"]
+                                </FluentLabel>
+                            }
+
+                            <div class="judge-model-list">
+                                @foreach (var modelo in ModelosExibidos)
+                                {
+                                    var selecionado = string.Equals(modelo.Id, _judgeOpenRouterModel, StringComparison.OrdinalIgnoreCase);
+                                    <label class="judge-model-row">
+                                        <input type="radio"
+                                               name="judge-openrouter-model"
+                                               value="@modelo.Id"
+                                               checked="@selecionado"
+                                               @onchange="() => SelecionarModelo(modelo.Id)" />
+                                        <span class="judge-model-info">
+                                            <span class="judge-model-name">@modelo.Nome</span>
+                                            <span class="judge-model-id">@modelo.Id</span>
+                                        </span>
+                                        <span class="judge-model-badges">
+                                            @if (modelo.EhRouter)
+                                            {
+                                                <span class="judge-model-badge router">@L["Settings.JudgeModelsRouterBadge"]</span>
+                                            }
+                                            else
+                                            {
+                                                @if (modelo.ContextLength.HasValue)
+                                                {
+                                                    <span class="judge-model-badge">@($"~{FormatarContexto(modelo.ContextLength.Value)}")</span>
+                                                }
+                                                <span class="judge-model-badge free">@L["Settings.JudgeModelsFreeBadge"]</span>
+                                            }
+                                        </span>
+                                    </label>
+                                }
+                                @if (!ModelosExibidos.Any())
+                                {
+                                    <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px; padding: 8px;">
+                                        @L["Settings.JudgeModelsNoResults"]
+                                    </FluentLabel>
+                                }
+                            </div>
+                        </FluentStack>
+                    }
+                </FluentCard>
+                    break;
+
+                case SecaoAtiva.ChavesApi:
+                <FluentCard Class="settings-card">
+                    <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; align-items: center; margin-bottom: 12px;">
+                        <FluentIcon Value="@(new Icons.Regular.Size20.Key())" Color="Color.Accent" />
+                        <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-card-title">@L["Settings.JudgesSectionTitle"]</FluentLabel>
+                    </FluentStack>
+
+                    <FluentStack Orientation="Orientation.Vertical" Style="gap: 12px;">
+                        <FluentTextField Style="width: 100%"
+                                         Label="@L["Settings.GeminiKeyLabel"]"
+                                         @bind-Value="_geminiKey" />
+                        <FluentTextField Style="width: 100%"
+                                         Label="@L["Settings.OpenRouterKeyLabel"]"
+                                         @bind-Value="_openRouterKey" />
+                    </FluentStack>
+
+                    </FluentCard>
+                    break;
+
+                case SecaoAtiva.Providers:
+                <FluentCard Class="settings-card">
+                    <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; align-items: center; margin-bottom: 12px;">
+                        <FluentIcon Value="@(new Icons.Regular.Size20.CloudFlow())" Color="Color.Accent" />
+                        <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-card-title">@L["Settings.ChatProvidersTitle"]</FluentLabel>
+                    </FluentStack>
+
+                    <FluentStack Orientation="Orientation.Vertical" Style="gap: 8px;">
+                        <label class="provider-row">
+                            <span class="provider-icon router">
+                                <FluentIcon Value="@(new Icons.Regular.Size16.Globe())" />
+                            </span>
+                            <span class="provider-info">
+                                <span class="provider-name">OpenRouter</span>
+                                <span class="provider-detail">@L["Settings.OpenRouterRowLabel", _judgeOpenRouterModel]</span>
+                            </span>
+                            <span class="judge-model-badge router">@L["Settings.OpenRouterModelBadge"]</span>
+                        </label>
+
+                        <label class="provider-row">
+                            <span class="provider-icon gemini">
+                                <FluentIcon Value="@(new Icons.Regular.Size16.Star())" />
+                            </span>
+                            <span class="provider-info">
+                                <span class="provider-name">Gemini</span>
+                                <span class="provider-detail">@L["Settings.GeminiRowLabel", _geminiModel]</span>
+                            </span>
+                            <span class="judge-model-badge">@L["Settings.GeminiModelBadge"]</span>
+                        </label>
+
+                        <FluentDivider Style="margin: 6px 0;" />
+
+                        <FluentStack Orientation="Orientation.Vertical" Style="gap: 4px;">
+                            <FluentSwitch @bind-Value="_enableReasoning">
+                                @L["Settings.EnableReasoningLabel"]
+                            </FluentSwitch>
+                            <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px;">
+                                @L["Settings.EnableReasoningHelper"]
+                            </FluentLabel>
+                        </FluentStack>
+                    </FluentStack>
+                </FluentCard>
+                    break;
+
+                case SecaoAtiva.Gemini:
+                <FluentCard Class="settings-card">
+                    <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; align-items: center; margin-bottom: 12px;">
+                        <FluentIcon Value="@(new Icons.Regular.Size20.BrainCircuit())" Color="Color.Accent" />
+                        <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-card-title">Gemini</FluentLabel>
+                    </FluentStack>
+
+                    <FluentStack Orientation="Orientation.Vertical" Style="gap: 12px;">
+                        <FluentTextField Style="width: 100%"
+                                         Label="@L["Settings.GeminiModelPlaceholder"]"
+                                         @bind-Value="_geminiModel" />
+
+                        @* Lista de modelos Gemini verificados na hora na API (sem listas hard-coded) *@
+                        <FluentStack Orientation="Orientation.Vertical" Style="gap: 8px;">
+                            <FluentLabel Typo="Typography.H6" Weight="FontWeight.Bold">@L["Settings.GeminiModelsLabel"]</FluentLabel>
+                            <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px;">
+                                @L["Settings.GeminiModelsHelper"]
+                            </FluentLabel>
+
+                            @if (_geminiModelsLoading)
+                            {
+                                <FluentStack Orientation="Orientation.Horizontal" Style="gap: 10px; align-items: center;">
+                                    <FluentProgressRing />
+                                    <FluentLabel Style="color: var(--neutral-foreground-hint);">@L["Settings.GeminiModelsLoading"]</FluentLabel>
+                                </FluentStack>
+                            }
+                            else
+                            {
+                                <div class="judge-model-list">
+                                    @foreach (var modelo in _geminiModelsLista)
+                                    {
+                                        var selecionado = string.Equals(modelo.Id, _geminiModel?.Trim(), StringComparison.OrdinalIgnoreCase);
+                                        <label class="judge-model-row">
+                                            <input type="radio"
+                                                   name="gemini-chat-model"
+                                                   value="@modelo.Id"
+                                                   checked="@selecionado"
+                                                   @onchange="() => SelecionarModeloGemini(modelo.Id)" />
+                                            <span class="judge-model-info">
+                                                <span class="judge-model-id">@modelo.Id</span>
+                                            </span>
+                                            <span class="judge-model-badges">
+                                                @if (modelo.Disponivel is bool disponivel)
+                                                {
+                                                    <span class="judge-model-badge @(disponivel ? "free" : "unavailable")">
+                                                        @(disponivel ? L["Settings.GeminiModelsVerifiedBadge"] : L["Settings.GeminiModelsUnavailableBadge"])
+                                                    </span>
+                                                }
+                                            </span>
+                                        </label>
+                                    }
+
+                                    @if (_geminiModelsErro)
+                                    {
+                                        <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px; padding: 8px;">
+                                            @MensagemErroModelosGemini
+                                        </FluentLabel>
+                                    }
+                                </div>
+
+                                <FluentStack Orientation="Orientation.Horizontal">
+                                    <FluentButton Appearance="Appearance.Outline"
+                                                  Disabled="@_geminiModelsRefreshing"
+                                                  OnClick="AtualizarModelosGeminiAsync">
+                                        @(_geminiModelsRefreshing ? L["Settings.GeminiModelsRefreshing"] : L["Settings.GeminiModelsRefresh"])
+                                    </FluentButton>
+                                </FluentStack>
+                            }
+                        </FluentStack>
+
+                        <FluentStack Orientation="Orientation.Vertical" Style="gap: 4px;">
+                            <FluentSwitch @bind-Value="_geminiOnlyFlash">
+                                @L["Settings.GeminiOnlyFlashLabel"]
+                            </FluentSwitch>
+                            <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px;">
+                                @L["Settings.GeminiOnlyFlashHelper"]
+                            </FluentLabel>
+                        </FluentStack>
+                    </FluentStack>
+                </FluentCard>
+                    break;
+
+                case SecaoAtiva.JuizesExternos:
+                <FluentCard Class="settings-card">
+                    <FluentStack Orientation="Orientation.Horizontal" Style="gap: 8px; align-items: center; margin-bottom: 8px;">
+                        <FluentIcon Value="@(new Icons.Regular.Size20.Person())" Color="Color.Accent" />
+                        <FluentLabel Typo="Typography.H5" Weight="FontWeight.Bold" Class="settings-card-title">@L["Settings.JudgesExternalTitle"]</FluentLabel>
+                    </FluentStack>
+                    <FluentLabel Style="color: var(--neutral-foreground-hint); font-size: 12px; margin-bottom: 12px; display: block;">
+                        @L["Settings.JudgesExternalHelper"]
+                    </FluentLabel>
+
+                    <FluentStack Orientation="Orientation.Vertical" Style="gap: 12px;">
+                        <FluentTextField @bind-Value="_judgeName1"
+                                         Width="100%"
+                                         Label="@L["Settings.JudgeName1Label"]"
+                                         Placeholder="@L["Settings.JudgeName1Placeholder"]" />
+                        <FluentTextField @bind-Value="_judgeName2"
+                                         Width="100%"
+                                         Label="@L["Settings.JudgeName2Label"]"
+                                         Placeholder="@L["Settings.JudgeName2Placeholder"]" />
+                    </FluentStack>
+                </FluentCard>
+                    break;
+            }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const string ModeloRouterFree = "openrouter/free";
+
+    /// <summary>Secções do menu lateral, pelos títulos dos cards.</summary>
+    private enum SecaoAtiva
+    {
+        ModeloJuiz,
+        ChavesApi,
+        Providers,
+        Gemini,
+        JuizesExternos
+    }
+
+    private SecaoAtiva _seccaoAtiva = SecaoAtiva.ModeloJuiz;
+
+    private void SelecionarSecao(SecaoAtiva secao) => _seccaoAtiva = secao;
+
+    private string _geminiKey = "";
+    private string _openRouterKey = "";
+    private string _geminiModel = "";
+    private bool _saving = false;
+
+    private bool _judgesLoading = true;
+    private string _judgeOpenRouterModel = "";
+    private bool _enableReasoning;
+    private bool _geminiOnlyFlash;
+
+    private bool _catalogLoading = true;
+    private bool _catalogError;
+    private List<OpenRouterCatalogModel> _catalogModels = new();
+    private List<ModeloJuiz> _modelosLista = new();
+    private string _searchFiltro = "";
+    private string _judgeName1 = "";
+    private string _judgeName2 = "";
+
+    private List<ModeloGemini> _geminiModelsLista = new();
+    private bool _geminiModelsLoading = true;
+    private bool _geminiModelsRefreshing;
+    private bool _geminiModelsErro;
+    private bool _geminiModelsErroChave;
+
+    private sealed record ModeloJuiz(string Id, string Nome, long? ContextLength, bool EhRouter = false);
+
+    /// <summary>Modelo Gemini e estado: <c>null</c> = ainda não sondado; <c>true</c> = responde; <c>false</c> = já não existe.</summary>
+    private sealed record ModeloGemini(string Id, bool? Disponivel);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadJudgesAsync();
+
+        var keys = await SettingsRepository.GetValuesAsync(new[]
+        {
+            "ApiKeys:Gemini", "ApiKeys:OpenRouter",
+            "Chat:GeminiModel",
+            "Chat:Slot1.Provider", "Chat:Slot1.Model",
+            "Chat:Slot2.Provider", "Chat:Slot2.Model"
+        });
+
+        _geminiKey = keys.GetValueOrDefault("ApiKeys:Gemini") ?? "";
+        _openRouterKey = keys.GetValueOrDefault("ApiKeys:OpenRouter") ?? "";
+
+        var geminiModel = keys.GetValueOrDefault("Chat:GeminiModel");
+        if (string.IsNullOrWhiteSpace(geminiModel))
+        {
+            if (string.Equals(keys.GetValueOrDefault("Chat:Slot1.Provider"), "Gemini", StringComparison.OrdinalIgnoreCase))
+                geminiModel = keys.GetValueOrDefault("Chat:Slot1.Model");
+            else if (string.Equals(keys.GetValueOrDefault("Chat:Slot2.Provider"), "Gemini", StringComparison.OrdinalIgnoreCase))
+                geminiModel = keys.GetValueOrDefault("Chat:Slot2.Model");
+        }
+        _geminiModel = string.IsNullOrWhiteSpace(geminiModel) ? "" : geminiModel;
+
+        await CarregarModelosGeminiAsync();
+    }
+
+    private async Task LoadJudgesAsync()
+    {
+        try
+        {
+            var valores = await SettingsRepository.GetValuesAsync(new[]
+            {
+                "ApiKeys:Gemini",
+                "ApiKeys:OpenRouter",
+                "AutomatedJudge:OpenRouterModel",
+                "Chat:EnableReasoning",
+                "Chat:GeminiOnlyFlash",
+                "Judge:Name1",
+                "Judge:Name2"
+            });
+
+            _geminiKey = valores.GetValueOrDefault("ApiKeys:Gemini") ?? string.Empty;
+            _openRouterKey = valores.GetValueOrDefault("ApiKeys:OpenRouter") ?? string.Empty;
+            _judgeOpenRouterModel = valores.GetValueOrDefault("AutomatedJudge:OpenRouterModel") ?? string.Empty;
+            _judgeName1 = valores.GetValueOrDefault("Judge:Name1") ?? string.Empty;
+            _judgeName2 = valores.GetValueOrDefault("Judge:Name2") ?? string.Empty;
+            _enableReasoning = valores.TryGetValue("Chat:EnableReasoning", out var raz)
+                && bool.TryParse(raz, out var razAtivo)
+                && razAtivo;
+            _geminiOnlyFlash = valores.TryGetValue("Chat:GeminiOnlyFlash", out var of)
+                && bool.TryParse(of, out var ofAtivo)
+                && ofAtivo;
+        }
+        catch
+        {
+        }
+
+        if (string.IsNullOrWhiteSpace(_judgeOpenRouterModel))
+            _judgeOpenRouterModel = ModeloRouterFree;
+
+        _judgesLoading = false;
+        StateHasChanged();
+
+        await CarregarCatalogoAsync();
+        MontarLista();
+        StateHasChanged();
+    }
+
+    private async Task CarregarCatalogoAsync()
+    {
+        _catalogLoading = true;
+        _catalogError = false;
+        try
+        {
+            _catalogModels = await OpenRouterCatalogService.GetFreeModelsAsync();
+        }
+        catch
+        {
+            _catalogError = true;
+            _catalogModels = new();
+        }
+        finally
+        {
+            _catalogLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void MontarLista()
+    {
+        var lista = new List<ModeloJuiz>
+        {
+            new(ModeloRouterFree, L["Settings.JudgeModelsRouterAuto"], null, EhRouter: true)
+        };
+
+        lista.AddRange(_catalogModels.Select(m =>
+            new ModeloJuiz(m.Id, string.IsNullOrWhiteSpace(m.Nome) ? m.Id : m.Nome, m.ContextLength)));
+
+        if (!string.IsNullOrWhiteSpace(_judgeOpenRouterModel) &&
+            !string.Equals(_judgeOpenRouterModel, ModeloRouterFree, StringComparison.OrdinalIgnoreCase) &&
+            !_catalogModels.Any(m => string.Equals(m.Id, _judgeOpenRouterModel, StringComparison.OrdinalIgnoreCase)))
+        {
+            lista.Add(new ModeloJuiz(_judgeOpenRouterModel, _judgeOpenRouterModel, null));
+        }
+
+        _modelosLista = lista;
+    }
+
+    private IEnumerable<ModeloJuiz> ModelosExibidos
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(_searchFiltro))
+                return _modelosLista;
+
+            var filtro = _searchFiltro.Trim();
+            return _modelosLista.Where(m =>
+                m.Id.Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
+                m.Nome.Contains(filtro, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    private void SelecionarModelo(string id)
+    {
+        _judgeOpenRouterModel = id;
+    }
+
+    private async Task CarregarModelosGeminiAsync()
+    {
+        _geminiModelsLoading = true;
+        try
+        {
+            // Carregamento rápido: só o catálogo (sem sondagens reais). A confirmação é explícita,
+            // no botão "Atualizar lista".
+            await MontarModelosGeminiAsync(null);
+        }
+        finally
+        {
+            _geminiModelsLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task AtualizarModelosGeminiAsync()
+    {
+        _geminiModelsRefreshing = true;
+        try
+        {
+            var verificados = await GeminiCatalogService.RefreshChatFallbackModelsAsync();
+            await MontarModelosGeminiAsync(verificados);
+            ToastService.ShowSuccess(L["Settings.GeminiModelsRefreshed"]);
+        }
+        catch (Exception ex)
+        {
+            _geminiModelsErro = true;
+            _geminiModelsErroChave = ex is ChaveApiGeminiEmFaltaException;
+            ToastService.ShowError($"{MensagemErroModelosGemini} {ex.Message}");
+        }
+        finally
+        {
+            _geminiModelsRefreshing = false;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Monta a lista a partir dos modelos Flash do catálogo. Com <paramref name="verificados"/> a <c>null</c>
+    /// a lista é só a do catálogo (sem sondagens); caso contrário, marca cada modelo como verificado ou
+    /// indisponível. Sem modelo gravado, arranca com o primeiro da lista; se o modelo gravado não constar,
+    /// acrescenta-o. Nenhum modelo é hard-coded: tudo vem de <see cref="IGeminiCatalogService"/>.
+    /// </summary>
+    private async Task MontarModelosGeminiAsync(IReadOnlyCollection<string>? verificados)
+    {
+        try
+        {
+            _geminiModelsErro = false;
+            _geminiModelsErroChave = false;
+
+            var candidatos = await GeminiCatalogService.GetChatCandidateModelsAsync();
+
+            var lista = candidatos
+                .Select(id => new ModeloGemini(
+                    id,
+                    verificados is null ? null : verificados.Contains(id, StringComparer.OrdinalIgnoreCase)))
+                .ToList();
+
+            var gravado = _geminiModel?.Trim();
+            if (string.IsNullOrWhiteSpace(gravado) && lista.Count > 0)
+            {
+                gravado = lista[0].Id;
+                _geminiModel = gravado;
+            }
+
+            if (!string.IsNullOrWhiteSpace(gravado) &&
+                !lista.Any(m => string.Equals(m.Id, gravado, StringComparison.OrdinalIgnoreCase)))
+            {
+                var estado = verificados is null
+                    ? (bool?)null
+                    : await GeminiCatalogService.ModeloRespondeAsync(gravado);
+                lista.Add(new ModeloGemini(gravado, estado));
+            }
+
+            _geminiModelsLista = lista;
+        }
+        catch (Exception ex)
+        {
+            _geminiModelsErro = true;
+            _geminiModelsErroChave = ex is ChaveApiGeminiEmFaltaException;
+        }
+    }
+
+    private void SelecionarModeloGemini(string id)
+    {
+        _geminiModel = id;
+    }
+
+    /// <summary>
+    /// Mensagem de erro correta: "sem chave" só quando é mesmo isso; caso contrário, falha de ligação/tempo.
+    /// </summary>
+    private string MensagemErroModelosGemini => _geminiModelsErroChave
+        ? L["Settings.GeminiModelsErrorNoKey"]
+        : L["Settings.GeminiModelsErrorConnection"];
+
+    private static string FormatarContexto(long ctx) =>
+        ctx >= 100_000 ? $"~{ctx / 1_000}K"
+        : ctx >= 1_000 ? $"~{Math.Round(ctx / 1_000d, 1):0.#}K"
+        : ctx.ToString(CultureInfo.InvariantCulture);
+
+    private async Task SaveSettings()
+    {
+        _saving = true;
+        try
+        {
+            var nome1Vazio = string.IsNullOrWhiteSpace(_judgeName1);
+            var nome2Vazio = string.IsNullOrWhiteSpace(_judgeName2);
+
+            if (nome1Vazio || nome2Vazio)
+            {
+                var confirmacao = await DialogService.ShowConfirmationAsync(
+                    message: L["Settings.JudgeNamesMissingMessage", JudgeNameService.DefaultName1, JudgeNameService.DefaultName2].Value,
+                    L["Settings.JudgeNamesMissingContinue"].Value,
+                    L["Common.Cancel"].Value,
+                    L["Settings.JudgeNamesMissingTitle"].Value);
+
+                if (confirmacao == null) return;
+
+                var resultado = await confirmacao.Result;
+                if (resultado == null || resultado.Cancelled)
+                {
+                    ToastService.ShowWarning(L["Settings.JudgeNamesAborted"]);
+                    return;
+                }
+
+                if (nome1Vazio) _judgeName1 = JudgeNameService.DefaultName1;
+                if (nome2Vazio) _judgeName2 = JudgeNameService.DefaultName2;
+            }
+
+            var nome1Suspeito = JudgeConflictDetector.EhSuspeito(_judgeName1);
+            var nome2Suspeito = JudgeConflictDetector.EhSuspeito(_judgeName2);
+
+            if (nome1Suspeito || nome2Suspeito)
+            {
+                var nomeSuspeito = nome1Suspeito ? _judgeName1.Trim() : _judgeName2.Trim();
+
+                var confirmacaoConflito = await DialogService.ShowConfirmationAsync(
+                    message: L["Settings.JudgeConflictMessage", nomeSuspeito].Value,
+                    L["Settings.JudgeConflictContinue"].Value,
+                    L["Common.Cancel"].Value,
+                    L["Settings.JudgeConflictTitle"].Value);
+
+                if (confirmacaoConflito == null) return;
+
+                var resultadoConflito = await confirmacaoConflito.Result;
+                if (resultadoConflito == null || resultadoConflito.Cancelled)
+                {
+                    ToastService.ShowWarning(L["Settings.JudgeConflictAborted"]);
+                    return;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(_geminiKey))
+                await SettingsRepository.SetValueAsync("ApiKeys:Gemini", _geminiKey.Trim());
+            else
+                await SettingsRepository.DeleteValueAsync("ApiKeys:Gemini");
+
+            if (!string.IsNullOrWhiteSpace(_openRouterKey))
+                await SettingsRepository.SetValueAsync("ApiKeys:OpenRouter", _openRouterKey.Trim());
+            else
+                await SettingsRepository.DeleteValueAsync("ApiKeys:OpenRouter");
+
+            if (!string.IsNullOrWhiteSpace(_judgeOpenRouterModel))
+                await SettingsRepository.SetValueAsync("AutomatedJudge:OpenRouterModel", _judgeOpenRouterModel.Trim());
+            else
+                await SettingsRepository.DeleteValueAsync("AutomatedJudge:OpenRouterModel");
+
+            await SettingsRepository.SetValueAsync("Chat:EnableReasoning", _enableReasoning ? "true" : "false");
+            await SettingsRepository.SetValueAsync("Chat:GeminiOnlyFlash", _geminiOnlyFlash ? "true" : "false");
+
+            if (!string.IsNullOrWhiteSpace(_geminiModel))
+            {
+                await SettingsRepository.SetValueAsync("Chat:GeminiModel", _geminiModel.Trim());
+                await SettingsRepository.SetValueAsync("Chat:Slot2.Provider", "Gemini");
+                await SettingsRepository.SetValueAsync("Chat:Slot2.Model", _geminiModel.Trim());
+            }
+            else
+            {
+                await SettingsRepository.DeleteValueAsync("Chat:GeminiModel");
+            }
+
+            var openRouterModel = string.IsNullOrWhiteSpace(_judgeOpenRouterModel) ? ModeloRouterFree : _judgeOpenRouterModel;
+            await SettingsRepository.SetValueAsync("Chat:Slot1.Provider", "OpenRouter");
+            await SettingsRepository.SetValueAsync("Chat:Slot1.Model", openRouterModel);
+
+            if (!string.IsNullOrWhiteSpace(_judgeName1))
+                await SettingsRepository.SetValueAsync("Judge:Name1", _judgeName1.Trim());
+            else
+                await SettingsRepository.DeleteValueAsync("Judge:Name1");
+
+            if (!string.IsNullOrWhiteSpace(_judgeName2))
+                await SettingsRepository.SetValueAsync("Judge:Name2", _judgeName2.Trim());
+            else
+                await SettingsRepository.DeleteValueAsync("Judge:Name2");
+
+            ToastService.ShowSuccess(L["Settings.SavedGeneric"]);
+        }
+        catch (Exception ex)
+        {
+            ToastService.ShowError($"{L["Settings.JudgesSaveError"]} {ex.Message}");
+        }
+        finally { _saving = false; }
+    }
+}

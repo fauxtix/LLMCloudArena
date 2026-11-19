@@ -1,0 +1,55 @@
+name: 🐛 Bug
+description: Algo não funciona como está documentado
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relatório. Este é um laboratório pessoal: issues são bem-vindos,
+        mas não há garantia de suporte. Inclui passos para reproduzir.
+        **Nunca cole chaves de API** (nem a base `cloud_arena.db`).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão ou commit
+      description: Saída de `git rev-parse --short HEAD`
+      placeholder: ex. a1b2c3d
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Chat
+        - Avaliação / cockpit
+        - Benchmarks / Qualidade e Métricas
+        - Dashboard
+        - Catálogo de modelos
+        - Definições
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abrir ...
+        2. Enviar ...
+        3. Ver ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack trace
+      description: Copie da página **Logs** da app (sem chaves de API).
+    validations:
+      required: false

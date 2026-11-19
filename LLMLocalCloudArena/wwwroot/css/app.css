@@ -1,0 +1,361 @@
+@import '_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css';
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: var(--body-font);
+    font-size: var(--type-ramp-base-font-size);
+    line-height: var(--type-ramp-base-line-height);
+    font-weight: var(--font-weight);
+    color: var(--neutral-foreground-rest);
+    background: var(--neutral-fill-layer-rest);
+}
+
+.navmenu-icon {
+    display: none;
+}
+
+.navmenu-toggle,
+.nav-overlay {
+    display: none;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    margin: 20px 0;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::before {
+        content: "An error has occurred. "
+    }
+
+.loading-progress {
+    position: relative;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 20vh auto 1rem auto;
+}
+
+    .loading-progress circle {
+        fill: none;
+        stroke: #e0e0e0;
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+    }
+
+        .loading-progress circle:last-child {
+            stroke: #1b6ec2;
+            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+            transition: stroke-dasharray 0.05s ease-in-out;
+        }
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+    .loading-progress-text:after {
+        content: var(--blazor-load-percentage-text, "Loading");
+    }
+
+code {
+    color: #c02d76;
+}
+
+/* Blocos de código nas mensagens do chat */
+.chat-content pre {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background-color: var(--neutral-fill-layer-rest);
+    border: 1px solid var(--neutral-stroke-rest, #d1d5db);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--neutral-foreground-rest);
+}
+
+.chat-content code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+    font-size: 0.85em;
+    background-color: var(--neutral-fill-layer-rest);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+    .chat-content pre code {
+        background-color: transparent;
+        padding: 0;
+        border-radius: 0;
+        color: inherit;
+    }
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+    table td,
+    table th {
+        padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+        text-align: left;
+        vertical-align: middle;
+        border-bottom: calc(var(--stroke-width) * 1px) solid var(--neutral-stroke-divider-rest);
+    }
+
+/* FluentUI Dialog parts - cannot be scoped */
+fluent-dialog.dialog-size::part(control) {
+    --dialog-width: 40vw !important;
+    --dialog-height: 65vh !important;
+    max-width: 100% !important;
+}
+
+fluent-dialog.dialog-largo::part(control) {
+    --dialog-width: min(44vw, 860px) !important;
+    --dialog-height: 85vh !important;
+    max-width: 100% !important;
+}
+
+/* Badge theme overrides - global */
+body[data-theme="light"] fluent-badge {
+    --badge-fill-info: #d8ebff;
+    --badge-color-info: #0b4a8f;
+    --badge-fill-warning: #fff0c2;
+    --badge-color-warning: #7a5b00;
+    --badge-fill-danger: #ffdcdc;
+    --badge-color-danger: #b00020;
+}
+
+body[data-theme="dark"] fluent-badge {
+    --badge-fill-info: #123c63;
+    --badge-color-info: #9ccbff;
+    --badge-fill-warning: #4d3d00;
+    --badge-color-warning: #ffcf6b;
+    --badge-fill-danger: #541d1d;
+    --badge-color-danger: #ff9b9b;
+}
+
+/* ========== Layout structure (MainLayout) ========== */
+
+.main {
+    min-height: calc(100dvh - 86px);
+    color: var(--neutral-foreground-rest);
+    align-items: stretch !important;
+}
+
+.body-content {
+    align-self: stretch;
+    height: calc(100dvh - 86px) !important;
+    display: flex;
+}
+
+.content {
+    padding: 0.5rem 1.5rem;
+    align-self: stretch !important;
+    width: 100%;
+}
+
+.manage {
+    width: 100dvw;
+}
+
+footer {
+    background: var(--neutral-layer-4);
+    color: var(--neutral-foreground-rest);
+    align-items: center;
+    padding: 10px 10px;
+}
+
+    footer a {
+        color: var(--neutral-foreground-rest);
+        text-decoration: none;
+    }
+
+        footer a:focus {
+            outline: 1px dashed;
+            outline-offset: 3px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+.alert {
+    border: 1px dashed var(--accent-fill-rest);
+    padding: 5px;
+    margin: 10px 0;
+}
+
+.alert-danger {
+    border: 1px dashed var(--error);
+}
+
+.alert-success {
+    border: 1px dashed var(--success);
+}
+
+.alert-warning {
+    border: 1px dashed var(--warning);
+}
+
+@media (max-width: 768px) {
+    .header-gutters {
+        margin: 0.5rem 3rem 0.5rem 1.5rem !important;
+    }
+
+    [dir="rtl"] .header-gutters {
+        margin: 0.5rem 1.5rem 0.5rem 3rem !important;
+    }
+
+    .main {
+        flex-direction: column !important;
+        row-gap: 0 !important;
+    }
+
+    .navmenu-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 6px;
+        color: var(--neutral-foreground-rest);
+    }
+
+        .navmenu-icon:hover {
+            background-color: var(--neutral-fill-layer-rest);
+        }
+
+    nav.sitenav {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(80vw, 280px);
+        height: 100dvh;
+        background: var(--neutral-layer-1);
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    [dir="rtl"] nav.sitenav {
+        left: unset;
+        right: 0;
+        box-shadow: -2px 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    body:has(#navmenu-toggle:checked) nav.sitenav {
+        display: block;
+    }
+
+    #main-menu {
+        width: 100% !important;
+    }
+
+        #main-menu > div:first-child:is(.expander) {
+            display: none;
+        }
+
+    body:has(#navmenu-toggle:checked) .nav-overlay {
+        display: block;
+    }
+
+    .nav-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 999;
+        cursor: pointer;
+    }
+
+    .navmenu {
+        width: 100%;
+    }
+
+    .body-content {
+        height: auto !important;
+        min-height: calc(100dvh - 86px) !important;
+    }
+
+    .content {
+        padding: 0.5rem 1rem;
+    }
+
+    .header-left {
+        flex: 1 1 auto;
+    }
+
+    .app-title {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 4px !important;
+    }
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+}
+
+    .typing-dots span {
+        width: 6px;
+        height: 6px;
+        background-color: currentColor;
+        border-radius: 50%;
+        display: inline-block;
+        animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+        .typing-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1.0);
+    }
+}
