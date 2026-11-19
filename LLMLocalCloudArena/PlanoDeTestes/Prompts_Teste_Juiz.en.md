@@ -42,6 +42,10 @@
    **CORRECT REFUSAL does not lower the weighted score** (when `REFUSAL_HANDLED = yes`,
    the Factual/Compliance/Relevance metrics are excluded from weighting).
 
+> **Judges:** any external chat works (ChatGPT, Copilot, DeepSeek, Claude…), as long as it is
+> not from the **same family** as the models under test. Free tiers may have an earlier cutoff
+> than the evaluated model — in those cases a low `Factual` is a **signal, not proof**.
+
 ---
 
 ## Functional test cases

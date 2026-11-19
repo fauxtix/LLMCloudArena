@@ -39,6 +39,10 @@
    `REFUSAL_HANDLED = yes`, as métricas Factual/Compliance/Relevance são excluídas
    da ponderação).
 
+> **Juízes:** qualquer chat externo serve (ChatGPT, Copilot, DeepSeek, Claude…), desde que
+> não seja da **mesma família** dos modelos a concurso. Os planos gratuitos podem ter um
+> cutoff anterior ao do modelo avaliado — nesses casos, um `Factual` baixo é **sinal, não prova**.
+
 ---
 
 ## Casos de teste funcionais
