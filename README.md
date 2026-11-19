@@ -301,11 +301,13 @@ Comece por enviar uma mensagem no Chat — a aplicação trata de tudo o resto.
 Esta é uma **arena pessoal**, não uma autoridade. O que isso significa na prática:
 
 - **A avaliação é manual por design** (independência e custo zero): são **4 veredictos por prompt** (2 modelos × 2 juízes). Uma bateria de 5 prompts ≈ 45–60 min;
+- **"Grátis" não é a mesma coisa nos dois providers.** No **OpenRouter**, `:free` significa **preço zero** por modelo — e é aí que a allowlist curada se aplica. No **Gemini**, é um **free tier** com **quota** de pedidos, não um modelo `:free`. Ambos custam zero, mas com regras diferentes;
 - **O juiz não é auditável.** A app registra o nome que o utilizador escreveu, não o modelo que respondeu. Não há forma de verificar que o veredicto veio do ChatGPT, do Copilot ou de outro;
 - **`Factual` não é ground-truth.** Os juízes avaliam contra o prompt e o ano de treino, sem pesquisa obrigatória (e o cutoff do juiz pode ser anterior ao do modelo avaliado). Um `Factual` alto não garante ausência de alucinação;
 - **Os números não são comparáveis entre pessoas.** A régua é fixa, mas cada um escolhe o seu juiz;
 - **Os modelos gratuitos mudam.** Variantes `:free` aparecem e desaparecem, os limites dos free tiers mudam, e resultados antigos podem deixar de ser reproduzíveis — os registos guardam o **modelo resolvido** e a data, para que isso seja visível;
-- **Sem multi-utilizador.** Não há autenticação, contas nem telemetria: é para correr na sua máquina (ou num servidor privado seu).
+- **Sem multi-utilizador.** Não há autenticação, contas nem telemetria: é para correr na sua máquina (ou num servidor privado seu);
+- **"Local" refere-se ao armazenamento.** Conversas, benchmarks e avaliações ficam em SQLite na sua máquina, mas os **prompts e as respostas passam pelos providers**. Os free tiers têm os seus próprios termos de dados — o do Gemini, por exemplo, pode usar conteúdo para melhorar produtos (confirma os termos actuais). Se isso for crítico, usa chaves pagas ou modelos com política mais restrita.
 
 O que a app garante: **método reprodutível** (template, `[CRITICAL CONTEXT]`, 12 métricas e pesos fixos), **dados locais** e **custo zero**.
 
@@ -315,7 +317,7 @@ O que a app garante: **método reprodutível** (template, `[CRITICAL CONTEXT]`, 
 
 ### Pré-requisitos
 - **[.NET 10 SDK](https://dotnet.microsoft.com/download)** instalado;
-- **Chaves de API** — uma chave **OpenRouter** e/ou **Google Gemini** (obtidas gratuitamente nos respetivos sites), para o chat;
+- **Duas chaves de API** — uma **OpenRouter** e uma **Google Gemini** (ambas gratuitas), para o chat. São necessárias **as duas** para o fluxo de comparação 2×2; com uma só, o chat funciona, mas não há A/B;
 - **Juízes** — nenhuma chave, conta nova ou subscrição: basta um chat aberto no browser (ChatGPT, Copilot, DeepSeek, Claude…).
 
 ### Passos

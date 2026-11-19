@@ -6,6 +6,8 @@
 
 Goal of this guide: define a **repeatable** workflow to answer the question *"which is the best model for each type of task?"* — and decide which models are worth keeping as go-to choices. This application is **cloud-only** (OpenRouter and Google Gemini), so every candidate is a model accessed via API, and everything (chats, benchmarks and evaluations) is stored **locally** in SQLite.
 
+> **A note on "free" and "local":** *local* refers to **storage** — prompts and responses travel through the providers, and free tiers have their own data terms. On OpenRouter, `:free` means **zero price**; on Gemini, it is a **free quota** (*free tier*), not a `:free` model.
+
 ## Index
 
 - [1. What the application measures](#what-the-application-measures)

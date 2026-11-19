@@ -301,11 +301,13 @@ Start by sending a message in the Chat — the app handles everything else.
 This is a **personal arena**, not an authority. In practice:
 
 - **Evaluation is manual by design** (independence and zero cost): **4 verdicts per prompt** (2 models × 2 judges). A batch of 5 prompts ≈ 45–60 min;
+- **"Free" does not mean the same thing on both providers.** On **OpenRouter**, `:free` means **zero price** per model — and that is where the curated allowlist applies. On **Gemini**, it is a **free tier** with a **request quota**, not a `:free` model. Both cost zero, but under different rules;
 - **The judge is not auditable.** The app records the name the user typed, not the model that answered. There is no way to verify that the verdict came from ChatGPT, Copilot or anyone else;
 - **`Factual` is not ground truth.** Judges score against the prompt and the training year, with no mandatory research (and the judge's cutoff may predate the evaluated model's). A high `Factual` does not guarantee the absence of hallucination;
 - **Numbers are not comparable between people.** The yardstick is fixed, but each person chooses their judge;
 - **Free models change.** `:free` variants appear and disappear, free-tier limits change, and older results may no longer be reproducible — records keep the **resolved model** and the date so this stays visible;
-- **No multi-user.** There is no authentication, no accounts and no telemetry: it is meant to run on your machine (or a private server of yours).
+- **No multi-user.** There is no authentication, no accounts and no telemetry: it is meant to run on your machine (or a private server of yours);
+- **"Local" refers to storage.** Chats, benchmarks and evaluations are stored in SQLite on your machine, but **prompts and responses travel through the providers**. Free tiers have their own data terms — Gemini's, for example, may use content to improve products (check the current terms). If that matters, use paid keys or models with stricter policies.
 
 What the app does guarantee: **a reproducible method** (template, `[CRITICAL CONTEXT]`, fixed 12 metrics and weights), **local data** and **zero cost**.
 
@@ -315,7 +317,7 @@ What the app does guarantee: **a reproducible method** (template, `[CRITICAL CON
 
 ### Prerequisites
 - **[.NET 10 SDK](https://dotnet.microsoft.com/download)** installed;
-- **API keys** — an **OpenRouter** and/or **Google Gemini** key (obtained free of charge from their respective websites), for the chat;
+- **Two API keys** — one **OpenRouter** and one **Google Gemini** (both free), for the chat. You need **both** for the 2×2 comparison flow; with only one, the chat works but there is no A/B;
 - **Judges** — no key, new account or subscription: just a chat open in the browser (ChatGPT, Copilot, DeepSeek, Claude…).
 
 ### Steps

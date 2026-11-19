@@ -6,6 +6,8 @@
 
 Objetivo deste guia: definir um fluxo **repetível** para responder à pergunta *"qual o melhor modelo para cada tipo de tarefa?"* — e decidir que modelos vale a pena manter como preferidos para o dia-a-dia. Esta aplicação é **cloud-only** (OpenRouter e Google Gemini), pelo que todos os candidatos são modelos acedidos por API, e tudo (chats, benchmarks e avaliações) fica guardado **localmente** em SQLite.
 
+> **Nota sobre "grátis" e "local":** *local* refere-se ao **armazenamento** — os prompts e as respostas passam pelos providers, e os free tiers têm os seus próprios termos de dados. No OpenRouter, `:free` significa **preço zero**; no Gemini, é uma **quota gratuita** (*free tier*), não um modelo `:free`.
+
 ## Índice
 
 - [1. O que a aplicação mede](#o-que-a-aplicacao-mede)
