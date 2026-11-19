@@ -363,13 +363,10 @@ MigrationBackup/
 FodyWeavers.xsd
 
 # SQLite runtime database (contém dados locais/chaves de API — não versionar)
-LLMLocalCloudArena/cloud_arena.db
-LLMLocalCloudArena/cloud_arena.db-shm
-LLMLocalCloudArena/cloud_arena.db-wal
-# Cópias datadas da base SQLite (também podem conter chaves de API)
-LLMLocalCloudArena/cloud_arena-*.db
-LLMLocalCloudArena/cloud_arena-*.db-shm
-LLMLocalCloudArena/cloud_arena-*.db-wal
+# Padrão genérico: cobre qualquer pasta e cópias datadas (cloud_arena-*.db*)
+cloud_arena*.db
+cloud_arena*.db-shm
+cloud_arena*.db-wal
 
 # Ponto de retoma de implementação (rascunho local — não versionar)
 Docs/backup.md

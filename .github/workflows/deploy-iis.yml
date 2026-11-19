@@ -1,8 +1,8 @@
 name: Deploy IIS
 
+# Deploy manual: este workflow corre num self-hosted runner pessoal.
+# Não deve disparar em cada push (o repo é público e o runner não está sempre ativo).
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 jobs:
