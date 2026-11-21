@@ -371,17 +371,24 @@ Os pesos das 12 métricas de avaliação são configuráveis em `appsettings.jso
 
 ### Base de dados
 
-![Fluxo de dados locais — conversas e benchmarks, SQLite, exportação Excel/PDF e backup](LLMLocalCloudArena/wwwroot/images/features/pt/dados-locais.jpg)
+<img width="1536" height="1024" alt="Fluxo e Estrutura da Base de Dados SQLite" src="https://github.com/user-attachments/assets/8a6a79f3-c99e-42eb-a803-3aa032460aa9" />
 
 A base de dados SQLite (`cloud_arena.db`) é criada automaticamente no primeiro arranque e **não é versionada** (consta do `.gitignore` por conter chaves de API). O schema é inicializado pelo `DatabaseSchemaInitializer` com 6 tabelas: `Prompts`, `Respostas`, `Conversas`, `ConversaMensagens`, `Configuracoes` e `Logs`. A tabela `Respostas` inclui colunas adicionais para o modelo resolvido (`ModeloResolvido`), origem dos juízes (`Slot1Origem`, `Slot2Origem`), **snapshot do nome do juiz** (`Slot1JuizNome`, `Slot2JuizNome`), **data/hora da avaliação** (`Slot1AvaliadoEm`, `Slot2AvaliadoEm`), estado de recusa (`Slot1RefusalHandled`, `Slot2RefusalHandled`) e as 24 notas de métricas (12 × 2 slots).
 
 ### Testes
+
+<img width="1536" height="1024" alt="Infográfico do Fluxo de Testes  NET" src="https://github.com/user-attachments/assets/e14bb658-39a0-43e6-96d5-d321314aae44" />
+
 ```bash
 dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 ```
 A suite de testes inclui unit tests de lógica pura (ScoreCalculator, EvaluationParser, PromptThemeClassifier, JudgeLanguageGuard, EvaluationCockpitService, TrainingYearResolver, etc.), testes de modelos e integration tests SQLite (incluindo o snapshot do juiz).
 
 ### CI/CD e Deploy (IIS)
+
+<img width="1536" height="1024" alt="Pipeline CI_CD Automatizado para IIS-1" src="https://github.com/user-attachments/assets/d1fc9f30-3622-4609-a407-a6d85e32edf6" />
+
+<img width="1536" height="1024" alt="Fluxo CI_CD para Deploy no IIS" src="https://github.com/user-attachments/assets/1c1e51b2-f732-4f94-ba55-e07fa532980e" />
 
 O repositório inclui dois workflows GitHub Actions:
 
