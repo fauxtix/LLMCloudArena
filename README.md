@@ -388,7 +388,10 @@ A suite de testes inclui unit tests de lógica pura (ScoreCalculator, Evaluation
 
 <img width="1536" height="1024" alt="Pipeline CI_CD Automatizado para IIS-1" src="https://github.com/user-attachments/assets/d1fc9f30-3622-4609-a407-a6d85e32edf6" />
 
+---
 <img width="1536" height="1024" alt="Fluxo CI_CD para Deploy no IIS" src="https://github.com/user-attachments/assets/1c1e51b2-f732-4f94-ba55-e07fa532980e" />
+
+---
 
 O repositório inclui dois workflows GitHub Actions:
 
