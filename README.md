@@ -60,6 +60,8 @@ Mesmo método, dois mundos: o **Ollama Arena** mede o que corre no seu hardware;
 
 ## ⚡ Laboratório de Benchmarking (Testes de Desempenho)
 
+<img width="1408" height="768" alt="Benchmarking" src="https://github.com/user-attachments/assets/2942bafa-6acd-4a72-9d1f-76725e91e6e6" />
+
 ![Fluxo de benchmarking — prompt único, envio aos modelos, medição de métricas e armazenamento local](LLMLocalCloudArena/Screenshots/Benchmarking.png)
 
 Transforme cada conversa num teste científico. Sempre que envia uma mensagem, a aplicação mede automaticamente o comportamento do modelo em tempo real. O prompt é deduplicado na base de dados (UPSERT por texto único) — cada prompt aparece apenas uma vez, com todas as respostas de vários modelos agrupadas.
