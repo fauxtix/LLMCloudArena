@@ -184,11 +184,13 @@ Apesar de o foco principal ser o benchmark de respostas, a interface de chat tam
 - **Benchmarks automáticos** — cada resposta do chat é também guardada como registo de benchmark para avaliação posterior;
 - **Badge de temperatura** — cada mensagem mostra a temperatura utilizada (ex.: `• Temperature 0.42`); o valor é agora gravado corretamente na BD junto com o prompt;
 
+<img width="1408" height="768" alt="EdicaoPrompts" src="https://github.com/user-attachments/assets/509bc656-69db-469c-8644-1b446301fc4c" />
+
 ![Comparação A/B no chat — mesmo prompt, Gemini e OpenRouter, lado a lado](LLMLocalCloudArena/wwwroot/images/features/pt/comparacao.jpg)
 
 ## 📂 Catálogo de Modelos OpenRouter
 
-![Fluxo do catálogo de modelos — catálogo OpenRouter, filtro de gratuitos, índices e escolha do modelo](LLMLocalCloudArena/wwwroot/images/features/pt/catalogo.jpg)
+<img width="1376" height="768" alt="CatalogoModelos" src="https://github.com/user-attachments/assets/314b270c-12c6-4614-90e2-33e6f95191a1" />
 
 O painel **Modelos Cloud** permite explorar o catálogo completo de modelos disponíveis no OpenRouter:
 
@@ -203,7 +205,7 @@ O painel **Modelos Cloud** permite explorar o catálogo completo de modelos disp
 
 ## 📝 Gestão e Edição de Prompts
 
-![Gestão de prompts — abrir ficheiros, editor integrado, gravar/cancelar e aplicação imediata](LLMLocalCloudArena/wwwroot/images/features/pt/prompts.jpg)
+<img width="1408" height="768" alt="EdicaoPrompts" src="https://github.com/user-attachments/assets/eb50d42f-d60c-422e-8c71-91e005f45e97" />
 
 Ajuste o "carácter" e as diretrizes do seu assistente de IA sem sair da aplicação:
 
@@ -215,7 +217,7 @@ Ajuste o "carácter" e as diretrizes do seu assistente de IA sem sair da aplica�
 
 ## 📋 Plano de Testes
 
-![Plano de testes — 15 casos, prompt e tema esperado, verificação manual e visor PT/EN](LLMLocalCloudArena/wwwroot/images/features/pt/plano-testes.jpg)
+<img width="1408" height="768" alt="TestesValidacao" src="https://github.com/user-attachments/assets/4eee3249-a8f5-47a5-9ede-fcce3eedabcc" />
 
 Uma ferramenta prática para validar o comportamento dos modelos com **prompts de exemplo prontos a usar** — importa saber não só *quão bem* os modelos respondem, mas também como se comportam em situações exigentes:
 
@@ -227,7 +229,7 @@ Uma ferramenta prática para validar o comportamento dos modelos com **prompts d
 
 ## 🧪 Comparar Modelos
 
-![Metodologia — 5 passos para comparar modelos de forma reprodutível](LLMLocalCloudArena/wwwroot/images/features/pt/metodologia.jpg)
+<img width="1408" height="768" alt="ComparacaoModelos" src="https://github.com/user-attachments/assets/753f6166-ce09-4940-819e-535787f13a6e" />
 
 O botão **Comparar** (cabeçalho) abre o guia **`/comparar-modelos`** — uma página **apenas de leitura** com a metodologia para transformar o laboratório num método de comparação reprodutível:
 
@@ -243,7 +245,7 @@ Como no **Plano de Testes**, o conteúdo é apenas de leitura e é renderizado e
 
 ## 📊 Logs de Sistema
 
-![Logs de sistema — Serilog em SQLite, filtros, pesquisa, detalhe de exceções e eliminação seletiva](LLMLocalCloudArena/wwwroot/images/features/pt/logs.jpg)
+<img width="1408" height="768" alt="LogsSistema" src="https://github.com/user-attachments/assets/02862af3-a4ee-474d-8b28-468ab7e289ce" />
 
 O painel **Logs de Sistema** permite monitorizar a atividade interna da aplicação:
 
@@ -257,9 +259,13 @@ O painel **Logs de Sistema** permite monitorizar a atividade interna da aplicaç
 
 ## 🧭 Experiência do Utilizador
 
+<img width="1408" height="768" alt="FluxoOperacional_NavegacaoExprienciaUserpng" src="https://github.com/user-attachments/assets/d8efcf2f-112f-4613-b678-bd7e92e7a6b9" />
+
 A navegação é simples. No menu lateral encontra todas as secções da aplicação: **Chat** (com **Comparar**), **Avaliação** (cockpit de veredictos), **Benchmarks** (resultados), **Qualidade e Métricas** (prompts e respostas), **Dashboard**, **Modelos Cloud**, **Prompts**, **Logs** e **Definições**.
 
 ### 🧭 Mapa do menu: principal vs alternativo
+
+<img width="1376" height="768" alt="FluxoOperacional_MenuEstruturaAlternativo" src="https://github.com/user-attachments/assets/7b9f4b43-f148-4be8-968a-1e6a12c24fff" />
 
 | Menu | Rota | Papel | Quando usar |
 |---|---|---|---|
@@ -290,6 +296,7 @@ No cabeçalho, o botão **README** abre este documento num diálogo (carregado d
 
   As escolhas ficam gravadas na tabela `Configuracoes` (SQLite).
 
+
 ![Configuração — chaves API, providers, modelo Gemini, nomes dos juízes e gravação em SQLite](LLMLocalCloudArena/wwwroot/images/features/pt/configuracao.jpg)
 
 Comece por enviar uma mensagem no Chat — a aplicação trata de tudo o resto.
@@ -297,6 +304,8 @@ Comece por enviar uma mensagem no Chat — a aplicação trata de tudo o resto.
 ---
 
 ## ⚠️ Limites e honestidade
+
+<img width="1376" height="768" alt="LimitesGarantias" src="https://github.com/user-attachments/assets/e1777f6d-229b-49a3-9798-14d9dfc5b20d" />
 
 Esta é uma **arena pessoal**, não uma autoridade. O que isso significa na prática:
 
@@ -314,6 +323,8 @@ O que a app garante: **método reprodutível** (template, `[CRITICAL CONTEXT]`, 
 ---
 
 ## 🚀 Como executar e testar
+
+<img width="1376" height="768" alt="ExecutarTestar" src="https://github.com/user-attachments/assets/b11d128e-78b3-4e45-8c82-529a6287d820" />
 
 ### Pré-requisitos
 - **[.NET 10 SDK](https://dotnet.microsoft.com/download)** instalado;
