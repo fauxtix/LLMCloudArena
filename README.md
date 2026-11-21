@@ -184,8 +184,6 @@ Apesar de o foco principal ser o benchmark de respostas, a interface de chat tam
 - **Benchmarks automáticos** — cada resposta do chat é também guardada como registo de benchmark para avaliação posterior;
 - **Badge de temperatura** — cada mensagem mostra a temperatura utilizada (ex.: `• Temperature 0.42`); o valor é agora gravado corretamente na BD junto com o prompt;
 
-<img width="1408" height="768" alt="EdicaoPrompts" src="https://github.com/user-attachments/assets/509bc656-69db-469c-8644-1b446301fc4c" />
-
 ![Comparação A/B no chat — mesmo prompt, Gemini e OpenRouter, lado a lado](LLMLocalCloudArena/wwwroot/images/features/pt/comparacao.jpg)
 
 ## 📂 Catálogo de Modelos OpenRouter
