@@ -21,6 +21,8 @@ O juiz é **o chat que já tem aberto**: ChatGPT, Copilot, DeepSeek, Claude, Qwe
 
 A aplicação é mais do que um simples chat: é um **laboratório com método fixo** — 12 métricas ponderadas, contexto justo (ano de treino do modelo avaliado), classificação de tema e guarda de língua. Os nomes dos juízes são apenas **etiquetas de interface**: a app não chama, não verifica e não sabe qual foi o modelo real que julgou.
 
+> **📊 Apresentação:** [Descarregar o PowerPoint (24 slides)](LLMLocalCloudArena/Screenshots/LLM_Cloud_Arena_Apresentacao.pptx) — visão geral do projeto na ordem deste README.
+
 ---
 
 ## 🎯 Motivação, Filosofia e Engenharia de Seleção
