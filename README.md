@@ -62,8 +62,6 @@ Mesmo método, dois mundos: o **Ollama Arena** mede o que corre no seu hardware;
 
 <img width="1408" height="768" alt="Benchmarking" src="https://github.com/user-attachments/assets/2942bafa-6acd-4a72-9d1f-76725e91e6e6" />
 
-![Fluxo de benchmarking — prompt único, envio aos modelos, medição de métricas e armazenamento local](LLMLocalCloudArena/Screenshots/Benchmarking.png)
-
 Transforme cada conversa num teste científico. Sempre que envia uma mensagem, a aplicação mede automaticamente o comportamento do modelo em tempo real. O prompt é deduplicado na base de dados (UPSERT por texto único) — cada prompt aparece apenas uma vez, com todas as respostas de vários modelos agrupadas.
 
 | Métrica | O que mede |
@@ -91,7 +89,7 @@ Com estes dados recolhidos automaticamente, pode:
 
 ## ⚖️ Avaliação por Dois Juízes Externos (cockpit)
 
-![Fluxo de avaliação — copiar prompt, juiz externo, colar veredicto, parse de 12 métricas e guardar](LLMLocalCloudArena/wwwroot/images/features/pt/avaliacao.jpg)
+<img width="1408" height="768" alt="Avaliacao" src="https://github.com/user-attachments/assets/10885e9d-0030-4fc7-bcbc-0ee9ca348cd1" />
 
 A avaliação é manual, mas assistida. Os juízes são **dois chats externos à sua escolha** — qualquer serviço onde consiga colar um prompt no browser serve: ChatGPT, Copilot, DeepSeek, Claude, Qwen, Grok… Nas Definições indica-se apenas o **nome** de cada um: a aplicação não chama, não verifica e não sabe qual é o modelo real que respondeu. Os defaults `ChatGPT` e `Grok` são apenas exemplos.
 
@@ -124,7 +122,7 @@ O fluxo normal usa **uma aba do browser por juiz** e produz **quatro veredictos 
 
 ### 📊 As 12 métricas de qualidade (escala 1–5)
 
-![As 12 métricas de qualidade e respetivos pesos](LLMLocalCloudArena/wwwroot/images/features/pt/metricas.jpg)
+<img width="1376" height="768" alt="MetricasQualidade" src="https://github.com/user-attachments/assets/4fb39580-4775-4442-a04e-0f1618c4fa91" />
 
 Cada juiz avalia a resposta em **12 critérios independentes** (1 = mau … 5 = excelente), mais a nota **Global**:
 
@@ -149,7 +147,7 @@ A nota **Global** pondera as 12 métricas (a **Factual** tem o peso mais alto, 2
 
 ## 📈 Dashboard
 
-![Fluxo do dashboard — benchmarks e avaliações agregados em radar, ranking, confronto e evolução](LLMLocalCloudArena/wwwroot/images/features/pt/dashboard.jpg)
+<img width="1376" height="768" alt="FluxoDashboard" src="https://github.com/user-attachments/assets/c926268e-ac7c-44b5-bb04-3a4c551236cb" />
 
 O painel **Dashboard** consolida tudo o que os juízes avaliaram num único ecrã:
 
@@ -162,7 +160,7 @@ O painel **Dashboard** consolida tudo o que os juízes avaliaram num único ecr�
 
 ## 💬 Interface de Chat
 
-![Fluxo do chat — utilizador, prompt, providers, resposta em streaming, benchmark e armazenamento local](LLMLocalCloudArena/wwwroot/images/features/pt/chat.jpg)
+<img width="1376" height="768" alt="InterfaceChat" src="https://github.com/user-attachments/assets/0ea146d6-5753-4169-85a7-8d4c3e2057b5" />
 
 Apesar de o foco principal ser o benchmark de respostas, a interface de chat também funciona como um **chat "normal" de uso diário**: basta conversar e obter respostas de qualidade de modelos cloud (OpenRouter e Gemini), sem qualquer configuração de avaliação — o benchmark é opcional e inicia-se apenas quando o utilizador clica em **"Copiar prompt"**.
 
