@@ -18,6 +18,10 @@
     <None Remove="PlanoDeTestes\Prompts_Teste_Juiz.en.md" />
     <None Remove="ComoCompararModelos\Guia_Como_Comparar_Modelos.md" />
     <None Remove="ComoCompararModelos\Guia_Como_Comparar_Modelos.en.md" />
+    <None Remove="Docs\Guia_Utilizador.md" />
+    <None Remove="Docs\Guia_Utilizador.en.md" />
+    <None Remove="Docs\FAQ.md" />
+    <None Remove="Docs\FAQ.en.md" />
   </ItemGroup>
 
   <ItemGroup>
@@ -37,6 +41,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="ComoCompararModelos\Guia_Como_Comparar_Modelos.en.md">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Docs\Guia_Utilizador.md">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Docs\Guia_Utilizador.en.md">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Docs\FAQ.md">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Docs\FAQ.en.md">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

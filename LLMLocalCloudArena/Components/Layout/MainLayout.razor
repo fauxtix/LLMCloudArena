@@ -28,6 +28,14 @@
                         <span class="header-btn-label">@L["Header.Readme"]</span>
                     </FluentButton>
                     <FluentButton Appearance="Appearance.Stealth"
+                                  OnClick="@(() => NavigationManager.NavigateTo("/ajuda"))"
+                                  Title="@L["Help.Title"]"
+                                  aria-label="@L["Help.Title"]"
+                                  Class="header-btn"
+                                  IconStart="@(new Icons.Regular.Size20.QuestionCircle())">
+                        <span class="header-btn-label">@L["Header.Help"]</span>
+                    </FluentButton>
+                    <FluentButton Appearance="Appearance.Stealth"
                                   OnClick="@(() => NavigationManager.NavigateTo("/plano-de-testes"))"
                                   Title="@L["TestPlan"]"
                                   aria-label="@L["TestPlan"]"

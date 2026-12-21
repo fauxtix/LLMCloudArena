@@ -26,6 +26,7 @@ Documentação técnica de referência da aplicação. Para a visão de produto 
 | `/edit-prompts` | `EditPromptFiles.razor` | Editor dos ficheiros `.txt`/`.md` da pasta `Prompts/`. |
 | `/system-logs` | `SystemLogs.razor` | Visualização/filtro/pesquisa/limpeza dos logs Serilog guardados em SQLite. |
 | `/settings-test` | `SettingsTest.razor` | Definições: modelo OpenRouter, chaves Gemini/OpenRouter, providers, modelo Gemini, nomes dos juízes externos. |
+| `/ajuda` | `Ajuda.razor` | **Guia do Utilizador** e **FAQ** integrados (Markdown localizado PT/EN, só leitura). |
 | `/comparar-modelos` | `ComoCompararModelos.razor` | Guia de metodologia (Markdown localizado, só leitura). |
 | `/plano-de-testes` | `TestPlan.razor` | Plano de testes com 15 casos (Markdown localizado, só leitura). |
 | 404 | `NotFound.razor` | Página de rota inexistente. |
@@ -116,8 +117,10 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 ### Editar Prompts (`/edit-prompts`)
 - Editor dos `.txt`/`.md` de `Prompts/`; gravar/cancelar; efeito na utilização seguinte.
 
-### Páginas de leitura (`/comparar-modelos`, `/plano-de-testes`)
+### Páginas de leitura (`/ajuda`, `/comparar-modelos`, `/plano-de-testes`)
 - Markdown localizado (PT/EN) renderizado por `MarkdownRenderer`; apenas leitura.
+- **Ajuda** (`/ajuda`, botão no cabeçalho): separadores **Guia do Utilizador** e **FAQ**, carregados de `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` via `PromptFilesService`.
+- Tooltips contextuais no Dashboard (Cobertura, Divergência entre juízes) e na comparação do Chat (TTFT).
 
 ### Logs (`/system-logs`) e Definições (`/settings-test`)
 - Logs: filtros por nível, pesquisa, detalhe com exceção, eliminação seletiva.

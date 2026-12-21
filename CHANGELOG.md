@@ -4,6 +4,11 @@ Todas as mudanças relevantes neste repositório. Formato inspirado em [Keep a C
 
 ## [Não lançado]
 
+### Interface
+- Nova página `/ajuda` com separadores **Guia do Utilizador** e **FAQ** (Markdown localizado PT/EN) e botão **Ajuda** no cabeçalho.
+- Tooltips contextuais para **Cobertura**, **Divergência entre juízes** (Dashboard) e **TTFT** (comparação no Chat).
+- Documentos `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` incluídos no output da aplicação.
+
 ### Documentação
 - `Docs/CasosDeUso.md` + `.en.md`: personas, 12 user stories com critérios de aceitação, 5 use cases e diagrama Mermaid.
 - `Docs/Guia_Utilizador.md` + `.en.md`: tutorial do zero à primeira comparação, apoio, boas práticas e problemas comuns.

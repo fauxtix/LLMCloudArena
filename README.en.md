@@ -307,7 +307,7 @@ Navigation is simple. The side menu shows every section of the app: **Chat** (wi
 - The **“Compare”** button in Chat is the normal path for A/B: it resends the prompt to the other slot and shows both answers side by side.
 - **Quality & Metrics** is no longer the normal place to evaluate; it is for consultation/comparison.
 
-In the header, the **README** button opens this document in a dialog (loaded from GitHub) and the **Test Plan** (`/plano-de-testes`) and **Compare** (`/comparar-modelos`) buttons open the two methodology guides. When you open the app, a **welcome page** (`/`) is displayed with a localized hero image (PT or EN). If you navigate to a non-existent route, a 404 page is shown.
+In the header, the **README** button opens this document in a dialog (loaded from GitHub) and the **Help** (`/ajuda`, User Guide + FAQ), **Test Plan** (`/plano-de-testes`) and **Compare** (`/comparar-modelos`) buttons open the usage and methodology guides. When you open the app, a **welcome page** (`/`) is displayed with a localized hero image (PT or EN). If you navigate to a non-existent route, a 404 page is shown.
 
 - **Fully responsive**: the interface adapts automatically to any screen size. On phones (≤768px), the side menu becomes a slide-in drawer opened from the hamburger icon in the header; dialogs, data tables, the chat and the benchmark panel splitter adjust to ensure a great experience on any device.
 - **Chat**: open the Chat, type your message in the text box and press <kbd>Enter</kbd> or the send button. Responses appear in real time and each one shows how long it took and the **temperature** used. Use the **History** slide-in panel (right edge) to resume previous conversations — it has two tabs: **Benchmarks** (paginated grid of past results, with search that filters on <kbd>Enter</kbd>) and **Conversations** (list of saved conversations, with JSON export/import). Use **New Chat** to start over.
@@ -440,9 +440,9 @@ The project documentation lives in Markdown — read it in the repository or, af
 | [`LLMLocalCloudArena/Docs/schema.sql`](LLMLocalCloudArena/Docs/schema.sql) | Reference DDL for the **6 tables** created at startup |
 | [`LLMLocalCloudArena/Docs/Guia_Apresentacao.md`](LLMLocalCloudArena/Docs/Guia_Apresentacao.md) | How to regenerate the `LLM_Cloud_Arena_Apresentacao.pptx` deck from `Screenshots/` |
 | [`LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1`](LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1) | PowerShell script that rebuilds the deck (Windows + PowerPoint 2016+) |
-| [`LLMLocalCloudArena/Docs/Guia_Utilizador.en.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.en.md) | User guide: from zero to first comparison, support, best practices and common problems (PT: [`Guia_Utilizador.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.md)) |
+| [`LLMLocalCloudArena/Docs/Guia_Utilizador.en.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.en.md) | User guide (also visible in the app at `/ajuda`); PT: [`Guia_Utilizador.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.md) |
 | [`LLMLocalCloudArena/Docs/CasosDeUso.en.md`](LLMLocalCloudArena/Docs/CasosDeUso.en.md) | Personas, user stories with acceptance criteria and use cases (PT: [`CasosDeUso.md`](LLMLocalCloudArena/Docs/CasosDeUso.md)) |
-| [`LLMLocalCloudArena/Docs/FAQ.en.md`](LLMLocalCloudArena/Docs/FAQ.en.md) | Frequently asked questions (PT: [`FAQ.md`](LLMLocalCloudArena/Docs/FAQ.md)) |
+| [`LLMLocalCloudArena/Docs/FAQ.en.md`](LLMLocalCloudArena/Docs/FAQ.en.md) | Frequently asked questions (also visible in the app at `/ajuda`); PT: [`FAQ.md`](LLMLocalCloudArena/Docs/FAQ.md) |
 | [`LLMLocalCloudArena/Docs/Glossario.en.md`](LLMLocalCloudArena/Docs/Glossario.en.md) | Glossary of app and method terms (PT: [`Glossario.md`](LLMLocalCloudArena/Docs/Glossario.md)) |
 | [`LLMLocalCloudArena/Docs/Paridade_OllamaArena.md`](LLMLocalCloudArena/Docs/Paridade_OllamaArena.md) | What is shared, exclusive and deliberately different vs. the twin repo |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute, run locally, tests and conventions |

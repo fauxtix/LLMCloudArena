@@ -1113,6 +1113,36 @@
   <data name="Header.Readme" xml:space="preserve">
     <value>README</value>
   </data>
+  <data name="Header.Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Help.PageTitle" xml:space="preserve">
+    <value>Help — User Guide and FAQ</value>
+  </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Help.TabGuide" xml:space="preserve">
+    <value>User Guide</value>
+  </data>
+  <data name="Help.TabFaq" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="Help.EmptyState" xml:space="preserve">
+    <value>No help files found in the Docs folder.</value>
+  </data>
+  <data name="Help.LoadError" xml:space="preserve">
+    <value>Error loading the help page.</value>
+  </data>
+  <data name="Tooltip.Coverage" xml:space="preserve">
+    <value>Percentage of responses evaluated by at least one judge.</value>
+  </data>
+  <data name="Tooltip.JudgeDivergence" xml:space="preserve">
+    <value>Model where the two judges disagree the most (difference between scores).</value>
+  </data>
+  <data name="Tooltip.Ttft" xml:space="preserve">
+    <value>Time to first token: interval between sending the request and the first chunk of the response.</value>
+  </data>
   <data name="Readme.AriaLabel" xml:space="preserve">
     <value>README</value>
   </data>

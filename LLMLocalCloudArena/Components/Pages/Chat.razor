@@ -128,7 +128,7 @@
                                 <div class="comparison-provider">@L["Comparison.ConfiguredModel", side.ConfiguredModel]</div>
                             }
                             <div class="comparison-metrics">
-                                <span>@L["Comparison.Ttft", FormatComparisonTtft(side.TimeToFirstChunkMs)]</span>
+                                <span title="@L["Tooltip.Ttft"]">@L["Comparison.Ttft", FormatComparisonTtft(side.TimeToFirstChunkMs)]</span>
                                 <span>@L["Comparison.TotalTime", FormatComparisonTime(side.ElapsedMs)]</span>
                                 <span>@L["Comparison.Tokens", side.Tokens]</span>
                                 <span>@L["Comparison.TokensPerSecond", side.TokensPerSecond.ToString("F1")]</span>

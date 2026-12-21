@@ -39,7 +39,7 @@ else
                     <FluentIcon Value="@(new Icons.Regular.Size20.Checkmark())" Color="Color.Custom" CustomColor="var(--warning)" />
                 </div>
                 <div class="cartao-info">
-                    <div class="cartao-rotulo">@L["Dashboard.CoverageLabel"]</div>
+                    <div class="cartao-rotulo" title="@L["Tooltip.Coverage"]">@L["Dashboard.CoverageLabel"]</div>
                     <div class="cartao-valor">@(Stats?.CoberturaPercentual is not null ? $"{Stats.CoberturaPercentual.Value}%" : "—")</div>
                     @if (Stats is not null && Stats.TotalRespostas > 0)
                     {
@@ -90,7 +90,7 @@ else
                     <FluentIcon Value="@(new Icons.Regular.Size20.ArrowSwap())" Color="Color.Custom" CustomColor="var(--warning)" />
                 </div>
                 <div class="cartao-info">
-                    <div class="cartao-rotulo">@L["Dashboard.JudgeDivergence"]</div>
+                    <div class="cartao-rotulo" title="@L["Tooltip.JudgeDivergence"]">@L["Dashboard.JudgeDivergence"]</div>
                     <div class="cartao-valor">@(MostDivergentModel?.Model ?? L["Dashboard.NoEvaluations"])</div>
                     @if (MostDivergentModel is not null)
                     {
