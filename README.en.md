@@ -69,7 +69,7 @@ Details in [`Docs/Arquitetura.md`](LLMLocalCloudArena/Docs/Arquitetura.md) and [
 
 Because the question is different. Existing arenas answer *"which model is best overall?"*; this one answers **"which model costs me nothing and works with the judge I already have?"**.
 
-| | **LLM Cloud Arena** | LMArena | Ollama Arena (same author) |
+| | **LLM Cloud Arena** | LMArena | Ollama Arena (sibling project) |
 |---|---|---|---|
 | **Contestants** | **Free** approved models (OpenRouter `:free` + Gemini free tier) | Models from all providers | **Local** models (Ollama) |
 | **Who judges** | Two external chats of your choice, open in the browser | Crowd votes | Same method, applied to local models |
@@ -79,7 +79,7 @@ Because the question is different. Existing arenas answer *"which model is best 
 Same method, two worlds: **Ollama Arena** measures what runs on your hardware; this one measures what **needs no hardware at all**.
 
 ### 🌍 Ecosystem: the two twin repositories
-**[OllamaArena](https://github.com/fauxtix/OllamaArena)** and **LLM Cloud Arena** share the same author and the same **data-driven engineering** philosophy, but they are not a fork of one another — they are two parallel laboratories with the same evaluation method:
+**[OllamaArena](https://github.com/fauxtix/OllamaArena)** and **LLM Cloud Arena** were born from the same **data-driven engineering** philosophy, but they are not a fork of one another — they are two parallel laboratories with the same evaluation method:
 
 | | **Ollama Arena** | **LLM Cloud Arena** (this repo) |
 |---|---|---|
@@ -416,7 +416,7 @@ The test suite includes pure logic unit tests (ScoreCalculator, EvaluationParser
 
 The repository includes two GitHub Actions workflows:
 
-> **Note on IIS deploy:** `deploy-iis.yml` is **manual (`workflow_dispatch`)** and runs on a **self-hosted runner registered only on the author's machine**. On other machines, ignore the workflow and run locally with `dotnet watch run` — no token or credential is needed.
+> **Note on IIS deploy:** `deploy-iis.yml` is **manual (`workflow_dispatch`)** and runs on a **self-hosted runner registered only on my machine**. On other machines, ignore the workflow and run locally with `dotnet watch run` — no token or credential is needed.
 
 - **`build.yml`** — automated build + test (ubuntu, .NET 10) on push/PR to `main`/`master`;
 - **`deploy-iis.yml`** — auto-deploy to a local IIS instance via a **self-hosted runner**:

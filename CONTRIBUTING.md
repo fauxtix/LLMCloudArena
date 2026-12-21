@@ -53,7 +53,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screensh
 ## CI/CD
 
 - `build.yml`: restore + build Release + testes em push/PR para `main`/`master`.
-- `deploy-iis.yml`: **manual** (`workflow_dispatch`) e só funciona num self-hosted runner registado na máquina do autor. Não é necessário para contribuir.
+- `deploy-iis.yml`: **manual** (`workflow_dispatch`) e só funciona num self-hosted runner registado na minha máquina. Não é necessário para contribuir.
 
 ## Segurança
 

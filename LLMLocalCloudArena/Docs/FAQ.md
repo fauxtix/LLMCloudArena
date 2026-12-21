@@ -97,7 +97,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 Ver [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 
 ### O deploy em IIS é automático em cada commit?
-Não. `build.yml` corre em push/PR; `deploy-iis.yml` é **manual** (`workflow_dispatch`) e só funciona num **self-hosted runner** registado na máquina do autor. Noutras máquinas, corre localmente com `dotnet watch run`.
+Não. `build.yml` corre em push/PR; `deploy-iis.yml` é **manual** (`workflow_dispatch`) e só funciona num **self-hosted runner** registado na minha máquina. Noutras máquinas, corre localmente com `dotnet watch run`.
 
 ### Onde encontro a documentação técnica?
 Ver a tabela **Documentação técnica** no [`README.md`](../../README.md): `Funcionalidades.md`, `Arquitetura.md`, `schema.sql`, `Guia_Apresentacao.md`, entre outros.

@@ -2,7 +2,7 @@
 
 Este documento mapeia o que é **comum**, **exclusivo de cada lado** e **deliberadamente diferente** entre o **LLM Cloud Arena** (este repo) e o **OllamaArena** (`fauxtix/OllamaArena`).
 
-> Os dois projetos não são um fork um do outro: partilham autor, filosofia de engenharia orientada a dados e o método de avaliação (12 métricas, pesos, `[CRITICAL CONTEXT]`, guarda de língua, `ScoreCalculator`), mas aplicam-no a mundos diferentes — modelos cloud gratuitos vs. modelos locais via Ollama.
+> Os dois projetos não são um fork um do outro: partilham a filosofia de engenharia orientada a dados e o método de avaliação (12 métricas, pesos, `[CRITICAL CONTEXT]`, guarda de língua, `ScoreCalculator`), mas aplicam-no a mundos diferentes — modelos cloud gratuitos vs. modelos locais via Ollama.
 
 ## 1. Comparação de alto nível
 

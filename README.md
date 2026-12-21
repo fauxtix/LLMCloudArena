@@ -69,7 +69,7 @@ Detalhes em [`Docs/Arquitetura.md`](LLMLocalCloudArena/Docs/Arquitetura.md) e [`
 
 Porque a pergunta é diferente. As arenas existentes respondem a *"qual é o melhor modelo em geral?"*; esta responde a **"qual é o melhor modelo que não me custa nada, com o juiz que eu já tenho?"**.
 
-| | **LLM Cloud Arena** | LMArena | Ollama Arena (do mesmo autor) |
+| | **LLM Cloud Arena** | LMArena | Ollama Arena (projeto irmão) |
 |---|---|---|---|
 | **Concorrentes** | Modelos **gratuitos** aprovados (OpenRouter `:free` + Gemini free tier) | Modelos de todos os providers | Modelos **locais** (Ollama) |
 | **Quem julga** | Dois chats externos à sua escolha, abertos no browser | Votos da multidão | Método semelhante, aplicado a modelos locais |
@@ -79,7 +79,7 @@ Porque a pergunta é diferente. As arenas existentes respondem a *"qual é o mel
 Mesmo método, dois mundos: o **Ollama Arena** mede o que corre no seu hardware; este mede o que **não precisa de hardware nenhum**.
 
 ### 🌍 Ecossistema: os dois repositórios gémeos
-O **[OllamaArena](https://github.com/fauxtix/OllamaArena)** e o **LLM Cloud Arena** partilham o mesmo autor e a mesma filosofia de **engenharia orientada a dados**, mas não são um fork um do outro — são dois laboratórios paralelos com o mesmo método de avaliação:
+O **[OllamaArena](https://github.com/fauxtix/OllamaArena)** e o **LLM Cloud Arena** nasceram da mesma filosofia de **engenharia orientada a dados**, mas não são um fork um do outro — são dois laboratórios paralelos com o mesmo método de avaliação:
 
 | | **Ollama Arena** | **LLM Cloud Arena** (este repo) |
 |---|---|---|
@@ -435,7 +435,7 @@ A suite de testes inclui unit tests de lógica pura (ScoreCalculator, Evaluation
 
 O repositório inclui dois workflows GitHub Actions:
 
-> **Nota sobre deploy em IIS:** o `deploy-iis.yml` é **manual (`workflow_dispatch`)** e corre num **self-hosted runner registado apenas na máquina do autor**. Noutras máquinas, ignore o workflow e corra localmente com `dotnet watch run` — não é necessário qualquer token ou credencial.
+> **Nota sobre deploy em IIS:** o `deploy-iis.yml` é **manual (`workflow_dispatch`)** e corre num **self-hosted runner registado apenas na minha máquina**. Noutras máquinas, ignore o workflow e corra localmente com `dotnet watch run` — não é necessário qualquer token ou credencial.
 
 - **`build.yml`** — build + test automatizado (ubuntu, .NET 10) em push/PR para `main`/`master`;
 - **`deploy-iis.yml`** — deploy auto para um IIS local via **self-hosted runner**:

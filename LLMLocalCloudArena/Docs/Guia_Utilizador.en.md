@@ -82,6 +82,6 @@ Excellence threshold used in badges: **≥ 4.0/5**.
 | Verdict not recognised | Pasted text without markers | Paste the full reply; or save as plain feedback |
 | `:free` model disappeared | No longer available on OpenRouter | Pick another from the allowlist |
 | Metric shows n/d | Old record without a measured value | Normal for legacy data |
-| IIS deploy | Manual workflow on author's self-hosted runner | Run locally with `dotnet watch run` |
+| IIS deploy | Manual workflow on a local self-hosted runner | Run locally with `dotnet watch run` |
 
 More answers in [`FAQ.en.md`](./FAQ.en.md).

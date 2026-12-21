@@ -79,4 +79,4 @@ Browser (Blazor Server / FluentUI)
 | Deploy | Local / IIS com self-hosted runner | Cloud free tier / IIS com self-hosted runner |
 | Documentos | `Docs/Funcionalidades.md`, `Guia_Apresentacao.md`, `schema.sql`, guias de comparação e plano de testes | Equivalentes em `LLMLocalCloudArena/Docs/` e `ComoCompararModelos/` / `PlanoDeTestes/` |
 
-Ambos partilham o mesmo autor e a mesma filosofia de **engenharia orientada a dados** — não são um fork um do outro, mas dois laboratórios paralelos (local vs. cloud) com o mesmo método de avaliação.
+Ambos partilham a mesma filosofia de **engenharia orientada a dados** — não são um fork um do outro, mas dois laboratórios paralelos (local vs. cloud) com o mesmo método de avaliação.

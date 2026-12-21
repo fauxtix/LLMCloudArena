@@ -76,7 +76,7 @@ Schema em [`schema.sql`](./schema.sql): 6 tabelas — `Prompts`, `Respostas`, `C
 ## 6. Deploy (IIS) e CI/CD
 
 - `.github/workflows/build.yml` — `dotnet restore/build --configuration Release` + `dotnet test` em push/PR para `main`/`master`.
-- `.github/workflows/deploy-iis.yml` — **manual (`workflow_dispatch`)**, corre num **self-hosted runner** registado na máquina do autor. Noutras máquinas basta `dotnet watch run`; o workflow pode ser ignorado. Publica em `C:\inetpub\wwwroot\LLMLocalCloudArena` (porta 4550 por defeito), preserva `cloud_arena.db*` e `appsettings.Local.json`, valida/repara `web.config` e faz smoke test HTTP.
+- `.github/workflows/deploy-iis.yml` — **manual (`workflow_dispatch`)**, corre num **self-hosted runner** registado na minha máquina. Noutras máquinas basta `dotnet watch run`; o workflow pode ser ignorado. Publica em `C:\inetpub\wwwroot\LLMLocalCloudArena` (porta 4550 por defeito), preserva `cloud_arena.db*` e `appsettings.Local.json`, valida/repara `web.config` e faz smoke test HTTP.
 
 ## 7. Testes
 

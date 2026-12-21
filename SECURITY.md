@@ -1,7 +1,7 @@
 # Política de Segurança
 
 Este repositório é um **laboratório pessoal auto-hospedado**. Não existe um serviço público
-alojado pelos autores: cada utilizador corre a sua própria instância. Ainda assim, o projeto
+alojado por mim: cada utilizador corre a sua própria instância. Ainda assim, o projeto
 lida com credenciais de terceiros, pelo que estas regras se aplicam.
 
 ## Credenciais

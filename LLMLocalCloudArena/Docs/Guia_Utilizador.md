@@ -82,6 +82,6 @@ Limiar de excelência usado nos badges: **≥ 4,0/5**.
 | Veredicto não reconhecido | Texto colado sem marcadores | Colar a resposta completa; ou guardar como feedback simples |
 | Modelo `:free` desapareceu | Deixou de estar disponível no OpenRouter | Escolher outro da allowlist |
 | Métrica aparece como n/d | Registo antigo sem valor cronometrado | Normal em dados antigos |
-| Deploy IIS | Workflow manual e self-hosted runner do autor | Correr localmente com `dotnet watch run` |
+| Deploy IIS | Workflow manual e self-hosted runner local | Correr localmente com `dotnet watch run` |
 
 Mais respostas no [`FAQ.md`](./FAQ.md).
