@@ -119,7 +119,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 
 ### Páginas de leitura (`/ajuda`, `/comparar-modelos`, `/plano-de-testes`)
 - Markdown localizado (PT/EN) renderizado por `MarkdownRenderer`; apenas leitura.
-- **Ajuda** (`/ajuda`, botão no cabeçalho): separadores **Guia do Utilizador** e **FAQ**, carregados de `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` via `PromptFilesService`.
+- **Ajuda** (`/ajuda`, botão no cabeçalho): separadores **Guia do Utilizador** e **FAQ**, carregados de `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` via `PromptFilesService`; links relativos reescritos (FAQ/Guia trocam de separador via `?tab=faq`/`?tab=guide`; restantes documentos abrem no GitHub em novo separador).
 - Tooltips contextuais no Dashboard (Cobertura, Divergência entre juízes) e na comparação do Chat (TTFT).
 
 ### Logs (`/system-logs`) e Definições (`/settings-test`)

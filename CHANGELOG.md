@@ -6,6 +6,7 @@ Todas as mudanças relevantes neste repositório. Formato inspirado em [Keep a C
 
 ### Interface
 - Nova página `/ajuda` com separadores **Guia do Utilizador** e **FAQ** (Markdown localizado PT/EN) e botão **Ajuda** no cabeçalho.
+- Links relativos na página `/ajuda`: **FAQ** ↔ **Guia do Utilizador** alternam o separador na própria app (`?tab=faq` / `?tab=guide`); restantes documentos abrem no GitHub em novo separador.
 - Tooltips contextuais para **Cobertura**, **Divergência entre juízes** (Dashboard) e **TTFT** (comparação no Chat).
 - Documentos `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` incluídos no output da aplicação.
 

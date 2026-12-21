@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Net;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -13,6 +15,10 @@ public partial class Ajuda
     private const string DocsFolder = "Docs";
     private const string GuideFileBase = "Guia_Utilizador";
     private const string FaqFileBase = "FAQ";
+    private const string DocsRepositoryPath = "LLMLocalCloudArena/Docs/";
+    private const string RepositoryBlobBaseUrl = "https://github.com/fauxtix/LLMCloudArena/blob/master/";
+
+    private static readonly Regex HrefRegex = new("href=\"(?<href>[^\"]*)\"", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     [Inject] protected ILogger<Ajuda> Logger { get; set; } = default!;
     [Inject] protected IDialogService DialogService { get; set; } = default!;
@@ -30,6 +36,8 @@ public partial class Ajuda
 
     protected override async Task OnInitializedAsync()
     {
+        _activeTab = GetRequestedTab() ?? "guide";
+
         try
         {
             _isLoading = true;
@@ -49,6 +57,34 @@ public partial class Ajuda
         }
     }
 
+    protected override void OnParametersSet()
+    {
+        var tab = GetRequestedTab();
+        if (tab is not null) _activeTab = tab;
+    }
+
+    private string? GetRequestedTab()
+    {
+        if (!Uri.TryCreate(NavigationManager.Uri, UriKind.Absolute, out var uri)) return null;
+
+        var query = uri.Query.TrimStart('?');
+        foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = pair.Split('=', 2);
+            if (!string.Equals(Uri.UnescapeDataString(parts[0]), "tab", StringComparison.OrdinalIgnoreCase)) continue;
+
+            var value = parts.Length > 1 ? Uri.UnescapeDataString(parts[1]).ToLowerInvariant() : string.Empty;
+            return value switch
+            {
+                "faq" => "faq",
+                "guide" or "guia" => "guide",
+                _ => null
+            };
+        }
+
+        return null;
+    }
+
     private async Task LoadDocumentAsync(string baseName, IReadOnlyCollection<string> ficheiros, Action<string> assign)
     {
         var fileName = ResolveFileName(baseName, ficheiros);
@@ -61,7 +97,7 @@ public partial class Ajuda
         try
         {
             var content = await PromptFilesService.GetPromptFileContentAsync(fileName, DocsFolder);
-            assign(content is null ? string.Empty : MarkdownRenderer.Render(content));
+            assign(content is null ? string.Empty : RewriteLinks(MarkdownRenderer.Render(content)));
         }
         catch (Exception ex)
         {
@@ -85,10 +121,90 @@ public partial class Ajuda
         return candidatos.FirstOrDefault(c => ficheiros.Contains(c, StringComparer.OrdinalIgnoreCase));
     }
 
+    /// <summary>
+    /// Reescreve os links Markdown para funcionarem dentro da página /ajuda:
+    /// FAQ e Guia do Utilizador alternam o separador na própria app;
+    /// restantes documentos relativos abrem no repositório GitHub (novo separador).
+    /// </summary>
+    internal static string RewriteLinks(string html)
+    {
+        if (string.IsNullOrEmpty(html)) return html;
+
+        return HrefRegex.Replace(html, match =>
+        {
+            var rawHref = match.Groups["href"].Value;
+            var href = WebUtility.HtmlDecode(rawHref).Trim();
+
+            if (string.IsNullOrWhiteSpace(href) ||
+                href.StartsWith('#') ||
+                href.StartsWith('/') ||
+                href.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase) ||
+                href.StartsWith("tel:", StringComparison.OrdinalIgnoreCase))
+            {
+                return match.Value;
+            }
+
+            if (Uri.TryCreate(href, UriKind.Absolute, out _))
+            {
+                return $"href=\"{rawHref}\" target=\"_blank\" rel=\"noopener noreferrer\"";
+            }
+
+            var hashIndex = href.IndexOf('#');
+            var pathPart = hashIndex >= 0 ? href[..hashIndex] : href;
+            var anchor = hashIndex >= 0 ? href[hashIndex..] : string.Empty;
+
+            if (string.IsNullOrWhiteSpace(pathPart) ||
+                !pathPart.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+            {
+                return match.Value;
+            }
+
+            var fileName = Path.GetFileName(pathPart);
+            if (IsDocFile(fileName, FaqFileBase))
+            {
+                return "href=\"/ajuda?tab=faq\"";
+            }
+
+            if (IsDocFile(fileName, GuideFileBase))
+            {
+                return "href=\"/ajuda?tab=guide\"";
+            }
+
+            var resolvedPath = NormalizeRepoPath(DocsRepositoryPath + pathPart);
+            var url = RepositoryBlobBaseUrl + resolvedPath + anchor;
+            return $"href=\"{WebUtility.HtmlEncode(url)}\" target=\"_blank\" rel=\"noopener noreferrer\"";
+        });
+    }
+
+    private static bool IsDocFile(string fileName, string baseName)
+    {
+        return fileName.Equals($"{baseName}.md", StringComparison.OrdinalIgnoreCase) ||
+               fileName.Equals($"{baseName}.en.md", StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal static string NormalizeRepoPath(string path)
+    {
+        var parts = new List<string>();
+        foreach (var segment in path.Replace('\\', '/').Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (segment == ".") continue;
+            if (segment == "..")
+            {
+                if (parts.Count > 0) parts.RemoveAt(parts.Count - 1);
+                continue;
+            }
+
+            parts.Add(segment);
+        }
+
+        return string.Join('/', parts);
+    }
+
     private void SelectTab(string tab)
     {
         if (_activeTab == tab) return;
         _activeTab = tab;
+        NavigationManager.NavigateTo($"/ajuda?tab={tab}", replace: true);
         _ = ScrollToTopAsync();
     }
 
