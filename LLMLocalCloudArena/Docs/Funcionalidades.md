@@ -84,3 +84,60 @@ Schema em [`schema.sql`](./schema.sql): 6 tabelas — `Prompts`, `Respostas`, `C
 ```powershell
 dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 ```
+
+## 8. Detalhe funcional por página
+
+### Chat (`/chat`)
+- Streaming SSE com Markdig; cada resposta mostra modelo, tempo, tokens, tokens/s, temperatura e reasoning (bloco colapsável quando ativo).
+- **Repetir no outro slot** e **Comparar**: reenviam o último prompt ao outro provider num contexto novo; a comparação mostra as duas respostas lado a lado com acesso à avaliação.
+- **Novo Chat**, **Cancelar**, barra de contexto (reserva de 25% + recorte progressivo), aviso de língua/ mistura de idiomas, **Histórico** com separadores **Conversas** e **Benchmarks**.
+- Persistência automática: conversa + mensagens + benchmark; UPSERT do prompt por `TextoPrompt`.
+
+### Avaliação (`/avaliacao`)
+- Matriz 2×2 (modelos × juízes) e fila de veredictos pendentes.
+- **Copiar prompt** gera o prompt de auditoria com `[CRITICAL CONTEXT]`, tema, tópico e língua esperada.
+- Colagem do veredicto: `EvaluationParser` extrai 12 notas, Global, feedback e `RECOMMENDATION`; `JudgeLanguageGuard` ajusta Consistência Idiomática; aviso de métricas em falta; guarda com snapshot do nome do juiz, origem e data/hora.
+- Drafts persistem no browser (`localStorage`/JS interop).
+
+### Benchmarks (`/benchmark-evaluations`)
+- Separador **Avaliações** (grelha com pesquisa/filtros Todos/Por Avaliar/Avaliados) e separador **Tópicos** (`TopicInsightService`, badge ≥ 4,0/5).
+- Exportação Excel (uma worksheet por juiz), PDF por modelo, imagem de gráficos/radares; eliminação seletiva; análise local em diálogo inline (`LocalAnalysisService`).
+
+### Qualidade e Métricas (`/benchmarks`)
+- Vista por pergunta com respostas de todos os modelos, gráficos de desempenho (cartas `excel.js`, `pdf.js`, `graficos.js` em `wwwroot/js`) e radares por slot (escala 0–5).
+- Edição manual detalhada do veredicto e comparação lado a lado.
+
+### Dashboard (`/dashboard`)
+- 5 cartões de resumo (Melhor Modelo, Cobertura, Total de Prompts, Mais rápido, Maior divergência), confronto direto, radar combinado, desempenho por modelo, evolução do score e tabela classificativa ordenável.
+
+### Modelos Cloud (`/modelos-cloud`)
+- Grelha filtrada por catálogo atual + pricing zero + allowlist; índices Artificial Analysis; pesquisa por nome; tratamento 403 "agentic" com avanço para o próximo modelo.
+
+### Editar Prompts (`/edit-prompts`)
+- Editor dos `.txt`/`.md` de `Prompts/`; gravar/cancelar; efeito na utilização seguinte.
+
+### Páginas de leitura (`/comparar-modelos`, `/plano-de-testes`)
+- Markdown localizado (PT/EN) renderizado por `MarkdownRenderer`; apenas leitura.
+
+### Logs (`/system-logs`) e Definições (`/settings-test`)
+- Logs: filtros por nível, pesquisa, detalhe com exceção, eliminação seletiva.
+- Definições: chaves (mostradas apenas como definida/removida), modelo OpenRouter (radio buttons da allowlist + `openrouter/free`), modelo Gemini e toggle `Usar apenas 'gemini-flash-latest'`, nomes dos juízes externos; gravação em `Configuracoes`.
+
+## 9. Persistência no browser e JS interop (`wwwroot/js/`)
+
+| Ficheiro | Uso |
+|---|---|
+| `chat.js` / `conversations.js` | Estado de chat/conversas e drafts do cockpit no `localStorage` (ex.: chave `ollama_history` herdada do gémeo) |
+| `clipboard.js` | Copiar prompt de auditoria para o clipboard |
+| `scroll.js` / `viewport.js` | Scroll automático e adaptação a viewports |
+| `excel.js` / `pdf.js` / `graficos.js` | Descarregamento de exports e imagens de gráficos |
+| `markdown-anchors.js` | Navegação por âncoras em Markdown |
+
+Os dados principais (conversas, benchmarks, avaliações, configurações, logs) ficam em SQLite; o browser guarda apenas estado de UI/drafts.
+
+## 10. Documentação relacionada
+
+- [`Arquitetura.md`](./Arquitetura.md), [`schema.sql`](./schema.sql), [`Guia_Apresentacao.md`](./Guia_Apresentacao.md)
+- [`Guia_Utilizador.md`](./Guia_Utilizador.md) + `.en.md`, [`CasosDeUso.md`](./CasosDeUso.md) + `.en.md`, [`FAQ.md`](./FAQ.md) + `.en.md`, [`Glossario.md`](./Glossario.md) + `.en.md`
+- [`Paridade_OllamaArena.md`](./Paridade_OllamaArena.md) — relação com o repositório gémeo
+- [`CONTRIBUTING.md`](../../CONTRIBUTING.md), [`CHANGELOG.md`](../../CHANGELOG.md), [`SECURITY.md`](../../SECURITY.md)

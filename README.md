@@ -79,7 +79,7 @@ Porque a pergunta é diferente. As arenas existentes respondem a *"qual é o mel
 Mesmo método, dois mundos: o **Ollama Arena** mede o que corre no seu hardware; este mede o que **não precisa de hardware nenhum**.
 
 ### 🌍 Ecossistema: os dois repositórios gémeos
-O **OllamaArena** (`fauxtix/OllamaArena`) e o **LLM Cloud Arena** partilham o mesmo autor e a mesma filosofia de **engenharia orientada a dados**, mas não são um fork um do outro — são dois laboratórios paralelos com o mesmo método de avaliação:
+O **[OllamaArena](https://github.com/fauxtix/OllamaArena)** e o **LLM Cloud Arena** partilham o mesmo autor e a mesma filosofia de **engenharia orientada a dados**, mas não são um fork um do outro — são dois laboratórios paralelos com o mesmo método de avaliação:
 
 | | **Ollama Arena** | **LLM Cloud Arena** (este repo) |
 |---|---|---|
@@ -459,6 +459,13 @@ A documentação do projeto está em Markdown — pode consultá-la no repositó
 | [`LLMLocalCloudArena/Docs/schema.sql`](LLMLocalCloudArena/Docs/schema.sql) | DDL de referência das **6 tabelas** que o runtime cria no arranque |
 | [`LLMLocalCloudArena/Docs/Guia_Apresentacao.md`](LLMLocalCloudArena/Docs/Guia_Apresentacao.md) | Como regenerar a apresentação `LLM_Cloud_Arena_Apresentacao.pptx` a partir de `Screenshots/` |
 | [`LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1`](LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1) | Script PowerShell que reconstrói o deck (Windows + PowerPoint 2016+) |
+| [`LLMLocalCloudArena/Docs/Guia_Utilizador.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.md) | Guia do utilizador: do zero à primeira comparação, apoio, boas práticas e problemas comuns (EN: [`Guia_Utilizador.en.md`](LLMLocalCloudArena/Docs/Guia_Utilizador.en.md)) |
+| [`LLMLocalCloudArena/Docs/CasosDeUso.md`](LLMLocalCloudArena/Docs/CasosDeUso.md) | Personas, user stories com critérios de aceitação e use cases (EN: [`CasosDeUso.en.md`](LLMLocalCloudArena/Docs/CasosDeUso.en.md)) |
+| [`LLMLocalCloudArena/Docs/FAQ.md`](LLMLocalCloudArena/Docs/FAQ.md) | Perguntas frequentes (EN: [`FAQ.en.md`](LLMLocalCloudArena/Docs/FAQ.en.md)) |
+| [`LLMLocalCloudArena/Docs/Glossario.md`](LLMLocalCloudArena/Docs/Glossario.md) | Glossário de termos da app e do método (EN: [`Glossario.en.md`](LLMLocalCloudArena/Docs/Glossario.en.md)) |
+| [`LLMLocalCloudArena/Docs/Paridade_OllamaArena.md`](LLMLocalCloudArena/Docs/Paridade_OllamaArena.md) | O que é comum, exclusivo e deliberadamente diferente face ao repo gémeo |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir, correr localmente, testes e convenções |
+| [`CHANGELOG.md`](CHANGELOG.md) | Histórico de mudanças do repositório |
 | [`LLMLocalCloudArena/ComoCompararModelos/Guia_Como_Comparar_Modelos.md`](LLMLocalCloudArena/ComoCompararModelos/Guia_Como_Comparar_Modelos.md) | Guia "como comparar modelos" (também em inglês e legível na app em `/comparar-modelos`) |
 | [`LLMLocalCloudArena/PlanoDeTestes/Prompts_Teste_Juiz.md`](LLMLocalCloudArena/PlanoDeTestes/Prompts_Teste_Juiz.md) | Plano de testes com 15 casos (também em inglês e legível em `/plano-de-testes`) |
 | [`README.en.md`](README.en.md) | Versão inglesa deste README |
