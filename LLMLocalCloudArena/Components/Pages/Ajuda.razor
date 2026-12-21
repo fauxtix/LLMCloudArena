@@ -2,6 +2,7 @@
 @using Microsoft.Extensions.Localization
 @using Microsoft.FluentUI.AspNetCore.Components
 @using LLMLocalCloudArena.Resources
+@implements IAsyncDisposable
 @rendermode InteractiveServer
 
 <PageTitle>@L["Help.PageTitle"]</PageTitle>
@@ -51,7 +52,7 @@
         }
         else
         {
-            <div class="testplan-markdown" @ref="_markdownContainer">
+            <div class="testplan-markdown ajuda-markdown" @ref="_markdownContainer">
                 @((MarkupString)_activeHtml)
             </div>
         }

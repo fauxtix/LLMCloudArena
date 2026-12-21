@@ -119,7 +119,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 
 ### Páginas de leitura (`/ajuda`, `/comparar-modelos`, `/plano-de-testes`)
 - Markdown localizado (PT/EN) renderizado por `MarkdownRenderer`; apenas leitura.
-- **Ajuda** (`/ajuda`, botão no cabeçalho): separadores **Guia do Utilizador** e **FAQ**, carregados de `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` via `PromptFilesService`; links relativos reescritos (FAQ/Guia trocam de separador via `?tab=faq`/`?tab=guide`; restantes documentos abrem no GitHub em novo separador).
+- **Ajuda** (`/ajuda`, botão no cabeçalho): separadores **Guia do Utilizador** e **FAQ**, carregados de `Docs/Guia_Utilizador*.md` e `Docs/FAQ*.md` via `PromptFilesService`; links relativos reescritos (FAQ/Guia trocam de separador via `?tab=faq`/`?tab=guide`, com interceção client-side para troca imediata; restantes documentos abrem no GitHub em novo separador).
 - Tooltips contextuais no Dashboard (Cobertura, Divergência entre juízes) e na comparação do Chat (TTFT).
 
 ### Logs (`/system-logs`) e Definições (`/settings-test`)
@@ -135,6 +135,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 | `scroll.js` / `viewport.js` | Scroll automático e adaptação a viewports |
 | `excel.js` / `pdf.js` / `graficos.js` | Descarregamento de exports e imagens de gráficos |
 | `markdown-anchors.js` | Navegação por âncoras em Markdown |
+| `ajuda.js` | Interceção dos links FAQ/Guia dentro de `/ajuda` (troca de separador sem recarregar) |
 
 Os dados principais (conversas, benchmarks, avaliações, configurações, logs) ficam em SQLite; o browser guarda apenas estado de UI/drafts.
 

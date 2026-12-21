@@ -31,6 +31,7 @@ public partial class Ajuda
     private string _activeTab = "guide";
     private bool _isLoading = true;
     private ElementReference _markdownContainer;
+    private DotNetObjectReference<Ajuda>? _dotNetRef;
 
     private string _activeHtml => _activeTab == "faq" ? _renderedFaqHtml : _renderedGuideHtml;
 
@@ -63,6 +64,45 @@ public partial class Ajuda
         if (tab is not null) _activeTab = tab;
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        try
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("ajudaInterop.register", _dotNetRef);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogDebug(ex, "Não foi possível registar a interceção de links da ajuda.");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("ajudaInterop.unregister");
+        }
+        catch (Exception)
+        {
+            // A ligação JS pode já estar terminada durante o dispose do circuito.
+        }
+
+        _dotNetRef?.Dispose();
+    }
+
+    [JSInvokable]
+    public void SelectTabFromJs(string tab)
+    {
+        var normalized = NormalizeTab(tab);
+        if (normalized is null) return;
+
+        SelectTab(normalized);
+        StateHasChanged();
+    }
+
     private string? GetRequestedTab()
     {
         if (!Uri.TryCreate(NavigationManager.Uri, UriKind.Absolute, out var uri)) return null;
@@ -73,16 +113,21 @@ public partial class Ajuda
             var parts = pair.Split('=', 2);
             if (!string.Equals(Uri.UnescapeDataString(parts[0]), "tab", StringComparison.OrdinalIgnoreCase)) continue;
 
-            var value = parts.Length > 1 ? Uri.UnescapeDataString(parts[1]).ToLowerInvariant() : string.Empty;
-            return value switch
-            {
-                "faq" => "faq",
-                "guide" or "guia" => "guide",
-                _ => null
-            };
+            var value = parts.Length > 1 ? Uri.UnescapeDataString(parts[1]) : string.Empty;
+            return NormalizeTab(value);
         }
 
         return null;
+    }
+
+    private static string? NormalizeTab(string? value)
+    {
+        return value?.Trim().ToLowerInvariant() switch
+        {
+            "faq" => "faq",
+            "guide" or "guia" => "guide",
+            _ => null
+        };
     }
 
     private async Task LoadDocumentAsync(string baseName, IReadOnlyCollection<string> ficheiros, Action<string> assign)
