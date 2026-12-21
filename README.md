@@ -21,7 +21,14 @@ O juiz é **o chat que já tem aberto**: ChatGPT, Copilot, DeepSeek, Claude, Qwe
 
 A aplicação é mais do que um simples chat: é um **laboratório com método fixo** — 12 métricas ponderadas, contexto justo (ano de treino do modelo avaliado), classificação de tema e guarda de língua. Os nomes dos juízes são apenas **etiquetas de interface**: a app não chama, não verifica e não sabe qual foi o modelo real que julgou.
 
-> **📊 Apresentação:** [Descarregar o PowerPoint (24 slides)](LLMLocalCloudArena/Screenshots/LLM_Cloud_Arena_Apresentacao.pptx) — visão geral do projeto na ordem deste README.
+### 📸 Screenshots e apresentação
+A pasta **`LLMLocalCloudArena/Screenshots/`** guarda as capturas de ecrã e diagramas usados na apresentação **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9, template azul-escuro com acento Fluent), que organiza as imagens na ordem deste README. Os PNGs em bruto são a fonte das slides (não versionados — ver `.gitignore`); o `.pptx` é o artefacto versionado. Para regenerar a apresentação depois de atualizar as capturas, corre:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screenshots\gerar_apresentacao.ps1"
+```
+
+Requer **Windows com PowerPoint 2016+** (automação COM). Detalhes em [`Docs/Guia_Apresentacao.md`](LLMLocalCloudArena/Docs/Guia_Apresentacao.md). O processo é adaptado do repositório gémeo [`fauxtix/OllamaArena`](https://github.com/fauxtix/OllamaArena).
 
 ---
 
@@ -47,6 +54,17 @@ O projeto demonstra como integrar e alternar entre múltiplos providers cloud de
 - **Fallback automático:** No OpenRouter, um 404 faz fallback único para `openrouter/free`; no Gemini, erros transitórios ciclam por modelos alternativos;
 - **Temperature Inteligente:** O `ChatMeasureTemperature` é um analisador lexical bilingue (PT/EN) com mais de 300 termos ponderados que recomenda automaticamente a temperatura ideal (0.10–0.90) com base na intenção do prompt.
 
+### 🎓 3. Guia Prático de Engenharia Cloud (O Bónus para Devs)
+Para quem faz o *clone* do repositório, este projeto funciona também como ferramenta pedagógica — o equivalente cloud do "Guia Prático de Engenharia Ollama" do repo gémeo:
+- **Streaming SSE e parsing de chunks:** consumo de respostas em tempo real de dois providers diferentes (OpenRouter e Gemini) com métricas de TTFT, tokens/s e tempo total;
+- **Fallbacks em cascata por provider:** 404 → `openrouter/free` (OpenRouter); ciclo por modelos alternativos em 404/429/503 (Gemini); 403 "agentic" → próximo modelo; 400 com "reasoning"/"thinking" → repetição automática com reasoning desativado;
+- **Gestão de contexto:** barra de contexto, reserva de 25% para a resposta e recorte progressivo das mensagens mais antigas (`ContextWindowResolver`);
+- **Avaliação assistida por clipboard:** geração do prompt de auditoria, parser das 12 notas (`EvaluationParser`), validação de métricas em falta e recálculo do score (`ScoreCalculator`);
+- **Análise e exportação 100% locais:** `LocalAnalysisService`, `TopicInsightService`, exportação Excel (uma worksheet por juiz) e PDF;
+- **Pipeline CI/CD para IIS:** build + testes em GitHub Actions e deploy com self-hosted runner, preservação da BD e smoke test HTTP.
+
+Detalhes em [`Docs/Arquitetura.md`](LLMLocalCloudArena/Docs/Arquitetura.md) e [`Docs/Funcionalidades.md`](LLMLocalCloudArena/Docs/Funcionalidades.md).
+
 ## 🥊 Porque mais outra arena?
 
 Porque a pergunta é diferente. As arenas existentes respondem a *"qual é o melhor modelo em geral?"*; esta responde a **"qual é o melhor modelo que não me custa nada, com o juiz que eu já tenho?"**.
@@ -59,6 +77,19 @@ Porque a pergunta é diferente. As arenas existentes respondem a *"qual é o mel
 | **Dados** | SQLite local, exportável | Servidor | Local |
 
 Mesmo método, dois mundos: o **Ollama Arena** mede o que corre no seu hardware; este mede o que **não precisa de hardware nenhum**.
+
+### 🌍 Ecossistema: os dois repositórios gémeos
+O **OllamaArena** (`fauxtix/OllamaArena`) e o **LLM Cloud Arena** partilham o mesmo autor e a mesma filosofia de **engenharia orientada a dados**, mas não são um fork um do outro — são dois laboratórios paralelos com o mesmo método de avaliação:
+
+| | **Ollama Arena** | **LLM Cloud Arena** (este repo) |
+|---|---|---|
+| **Modelos** | Ollama local (`localhost:11434`) | OpenRouter `:free` + Gemini free tier |
+| **Juízes** | Gemini e OpenRouter por API (automáticos, temperatura 0) | Chats externos à sua escolha, colados manualmente no cockpit |
+| **Metodologia** | 12 métricas, pesos, `[CRITICAL CONTEXT]`, guarda de língua | Os mesmos conceitos + classificação de tema/tópico e cockpit assistido |
+| **Desempenho** | T/s, tempo de resposta, tempo de carregamento, tokens | T/s, tempo de resposta, **TTFT**, tokens |
+| **Documentação** | `Docs/`, guias de comparação e plano de testes | Equivalentes em [`LLMLocalCloudArena/Docs/`](LLMLocalCloudArena/Docs/), [`ComoCompararModelos/`](LLMLocalCloudArena/ComoCompararModelos/) e [`PlanoDeTestes/`](LLMLocalCloudArena/PlanoDeTestes/) |
+
+O que é **conceptual e deliberadamente comum**: as 12 métricas, o `[CRITICAL CONTEXT]` com o ano de treino, o `ScoreCalculator`, o `JudgeLanguageGuard` e o guia "Como Comparar Modelos". O que **diverge**: a camada de providers (local vs. cloud) e o modo de julgamento (API automática vs. clipboard assistido).
 
 ## ⚡ Laboratório de Benchmarking (Testes de Desempenho)
 
@@ -320,6 +351,13 @@ Esta é uma **arena pessoal**, não uma autoridade. O que isso significa na prá
 
 O que a app garante: **método reprodutível** (template, `[CRITICAL CONTEXT]`, 12 métricas e pesos fixos), **dados locais** e **custo zero**.
 
+### 🔐 Segurança e privacidade
+- **Chaves de API** ficam na base de dados SQLite local (`Configuracoes`) ou fora do repositório (`appsettings.Local.json`, user-secrets); `cloud_arena.db*` e `appsettings.Local.json` estão no `.gitignore`;
+- **Sem telemetria, contas ou multi-utilizador** — a app corre na sua máquina/servidor privado;
+- **Os juízes externos não são chamados por API**: a app apenas gera o prompt de auditoria para copiar e faz o parse do texto colado;
+- **O que sai para a nuvem:** apenas os prompts/respostas enviados aos providers de chat (OpenRouter e Gemini), sujeitos aos termos e políticas de dados de cada um;
+- **Nenhum segredo é mostrado em claro** nas Definições (as chaves aparecem apenas como definida/removida).
+
 ---
 
 ## 🚀 Como executar e testar
@@ -397,6 +435,8 @@ A suite de testes inclui unit tests de lógica pura (ScoreCalculator, Evaluation
 
 O repositório inclui dois workflows GitHub Actions:
 
+> **Nota sobre deploy em IIS:** o `deploy-iis.yml` é **manual (`workflow_dispatch`)** e corre num **self-hosted runner registado apenas na máquina do autor**. Noutras máquinas, ignore o workflow e corra localmente com `dotnet watch run` — não é necessário qualquer token ou credencial.
+
 - **`build.yml`** — build + test automatizado (ubuntu, .NET 10) em push/PR para `main`/`master`;
 - **`deploy-iis.yml`** — deploy auto para um IIS local via **self-hosted runner**:
   - Publica a app (`dotnet publish`) e copia para `C:\inetpub\wwwroot\LLMLocalCloudArena` (porta padrão: **4550**);
@@ -405,6 +445,25 @@ O repositório inclui dois workflows GitHub Actions:
   - **Valida e auto-repara o `web.config`** após cópia (corrige corrupção 500.19);
   - Escreve `Security.EnableHttpsRedirection=false` no `appsettings.Local.json` do servidor;
   - Executa um **smoke test** HTTP (espera 200) no `http://localhost:<port>`.
+
+---
+
+## 📚 Documentação técnica
+
+A documentação do projeto está em Markdown — pode consultá-la no repositório ou, após um clone, diretamente no explorador de ficheiros:
+
+| Ficheiro | Conteúdo |
+|---|---|
+| [`LLMLocalCloudArena/Docs/Funcionalidades.md`](LLMLocalCloudArena/Docs/Funcionalidades.md) | Documentação técnica completa (stack, páginas, serviços, helpers, BD, configuração, deploy, testes) |
+| [`LLMLocalCloudArena/Docs/Arquitetura.md`](LLMLocalCloudArena/Docs/Arquitetura.md) | Arquitetura e fluxos (dual-slot, SSE, fallbacks, avaliação, análise local) e relação com o OllamaArena |
+| [`LLMLocalCloudArena/Docs/schema.sql`](LLMLocalCloudArena/Docs/schema.sql) | DDL de referência das **6 tabelas** que o runtime cria no arranque |
+| [`LLMLocalCloudArena/Docs/Guia_Apresentacao.md`](LLMLocalCloudArena/Docs/Guia_Apresentacao.md) | Como regenerar a apresentação `LLM_Cloud_Arena_Apresentacao.pptx` a partir de `Screenshots/` |
+| [`LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1`](LLMLocalCloudArena/Screenshots/gerar_apresentacao.ps1) | Script PowerShell que reconstrói o deck (Windows + PowerPoint 2016+) |
+| [`LLMLocalCloudArena/ComoCompararModelos/Guia_Como_Comparar_Modelos.md`](LLMLocalCloudArena/ComoCompararModelos/Guia_Como_Comparar_Modelos.md) | Guia "como comparar modelos" (também em inglês e legível na app em `/comparar-modelos`) |
+| [`LLMLocalCloudArena/PlanoDeTestes/Prompts_Teste_Juiz.md`](LLMLocalCloudArena/PlanoDeTestes/Prompts_Teste_Juiz.md) | Plano de testes com 15 casos (também em inglês e legível em `/plano-de-testes`) |
+| [`README.en.md`](README.en.md) | Versão inglesa deste README |
+| [`SECURITY.md`](SECURITY.md) | Política de segurança e reporte de vulnerabilidades |
+| [`Docs/` (repo gémeo OllamaArena)](https://github.com/fauxtix/OllamaArena) | Documentação equivalente da versão local (mesmo método, outro mundo) |
 
 ---
 
