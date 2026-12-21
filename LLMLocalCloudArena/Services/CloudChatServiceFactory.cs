@@ -83,14 +83,14 @@ public sealed class CloudChatServiceFactory : ICloudChatService
                 if (line.Contains("reason", StringComparison.OrdinalIgnoreCase) ||
                     line.Contains("thought", StringComparison.OrdinalIgnoreCase))
                 {
-                    _logger.LogInformation("[OpenRouter] Linha com reasoning/thought: {Line}", TruncateForLog(line));
+                    _logger.LogDebug("[OpenRouter] Linha com reasoning/thought: {Line}", TruncateForLog(line));
                 }
 
                 var chunk = ChatChunkParser.ParseOpenRouterChunk(line);
                 if (chunk is not null)
                 {
                     if (!string.IsNullOrWhiteSpace(chunk.Reasoning))
-                        _logger.LogInformation("[OpenRouter] Reasoning capturado: {Length} chars", chunk.Reasoning.Length);
+                        _logger.LogDebug("[OpenRouter] Reasoning capturado: {Length} chars", chunk.Reasoning.Length);
                     if (!string.IsNullOrEmpty(chunk.Text))
                     {
                         if (!anyText)
@@ -226,14 +226,14 @@ public sealed class CloudChatServiceFactory : ICloudChatService
                 if (line.Contains("reason", StringComparison.OrdinalIgnoreCase) ||
                     line.Contains("thought", StringComparison.OrdinalIgnoreCase))
                 {
-                    _logger.LogInformation("[Gemini] Linha com reasoning/thought: {Line}", TruncateForLog(line));
+                    _logger.LogDebug("[Gemini] Linha com reasoning/thought: {Line}", TruncateForLog(line));
                 }
 
                 var chunk = ChatChunkParser.ParseGeminiChunk(line);
                 if (chunk is not null)
                 {
                     if (!string.IsNullOrWhiteSpace(chunk.Reasoning))
-                        _logger.LogInformation("[Gemini] Reasoning capturado: {Length} chars", chunk.Reasoning.Length);
+                        _logger.LogDebug("[Gemini] Reasoning capturado: {Length} chars", chunk.Reasoning.Length);
                     if (!string.IsNullOrEmpty(chunk.Text))
                     {
                         if (!anyText)

@@ -126,7 +126,7 @@ With this data collected automatically, you can:
 
 Evaluation is manual but assisted. The judges are **two external chats of your choice** — any service where you can paste a prompt in a browser works: ChatGPT, Copilot, DeepSeek, Claude, Qwen, Grok… Settings only store the **name** of each judge: the app does not call, verify or know which model actually answered. The `ChatGPT` and `Grok` defaults are just examples.
 
-**Independence rule:** do not use a judge from the same **family** as the models under test. Today the contestants are Gemini and the approved free OpenRouter models (Gemma, Nemotron, MiniMax, GLM), so the chats above are independent. Note: **Copilot is GPT** underneath — safe today, but not if a GPT model joins the allowlist; and a **DeepSeek** judge stops being independent if a DeepSeek model enters the contest.
+**Independence rule:** do not use a judge from the same **family** as the models under test. Today the contestants are Gemini and the approved free OpenRouter models (Gemma, Nemotron, GLM), so the chats above are independent. Note: **Copilot is GPT** underneath — safe today, but not if a GPT model joins the allowlist; and a **DeepSeek** judge stops being independent if a DeepSeek model enters the contest.
 
 | Judge (free tier) | Family | Typical free-plan limits |
 |---|---|---|

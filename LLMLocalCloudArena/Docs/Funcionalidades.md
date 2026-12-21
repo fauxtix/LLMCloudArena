@@ -89,7 +89,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 ## 8. Detalhe funcional por página
 
 ### Chat (`/chat`)
-- Streaming SSE com Markdig; cada resposta mostra modelo, tempo, tokens, tokens/s, temperatura e reasoning (bloco colapsável quando ativo).
+- Streaming SSE com Markdig; cada resposta mostra modelo, tempo, tokens, tokens/s, temperatura e reasoning (bloco colapsável quando ativo). Chunks sem alteração visual não disparam re-render e o scroll é limitado (~20 atualizações/s).
 - **Repetir no outro slot** e **Comparar**: reenviam o último prompt ao outro provider num contexto novo; a comparação mostra as duas respostas lado a lado com acesso à avaliação.
 - **Novo Chat**, **Cancelar**, barra de contexto (reserva de 25% + recorte progressivo), aviso de língua/ mistura de idiomas, **Histórico** com separadores **Conversas** e **Benchmarks**.
 - Persistência automática: conversa + mensagens + benchmark; UPSERT do prompt por `TextoPrompt` (cria se não existir; chamadas repetidas não alteram `Descricao` nem `Temperatura`).

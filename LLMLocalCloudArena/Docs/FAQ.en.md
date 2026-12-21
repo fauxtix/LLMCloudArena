@@ -28,7 +28,7 @@ No. Names like `ChatGPT`, `Grok`, etc. are **UI labels**. The app generates the 
 Because evaluation is manual by design in this project. The origin indicates where the stored verdict came from; there is no automatic call to judges.
 
 ### What independence rule should I follow?
-Do not use a model from the same family as the contestants as judge. Today's contestants are Gemini and OpenRouter free models (Gemma, Nemotron, MiniMax, GLM); Copilot is GPT underneath (safe while no GPT competes); a DeepSeek judge stops being independent if a DeepSeek enters.
+Do not use a model from the same family as the contestants as judge. Today's contestants are Gemini and OpenRouter free models (Gemma, Nemotron, GLM); Copilot is GPT underneath (safe while no GPT competes); a DeepSeek judge stops being independent if a DeepSeek enters.
 
 ### How many evaluations per prompt?
 Four verdicts: 2 models × 2 judges. You may use the same judge twice if needed.

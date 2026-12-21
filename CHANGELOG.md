@@ -13,6 +13,14 @@ Todas as mudanças relevantes neste repositório. Formato inspirado em [Keep a C
 - Chat: `finally` do envio usa o `CancellationTokenSource` e a mensagem locais, evitando persistir a mensagem do utilizador como resposta ou libertar o CTS de outro envio.
 - Benchmarks: o aviso da análise local conta corretamente respostas por avaliar quando as notas ainda são nulas.
 
+### Desempenho
+- Chat: chunks sem alteração visual (p. ex. raciocínio oculto com `EnableReasoning` desligado) deixam de disparar re-render/scroll; o scroll durante o streaming é limitado a ~20 atualizações/s e deixou de existir o atraso fixo de 10 ms por chunk.
+- Logs por linha/chunk de raciocínio do OpenRouter/Gemini passam de `Information` para `Debug`, reduzindo escritas no SQLite durante o streaming.
+
+### Manutenção
+- Allowlist OpenRouter: removidas 4 entradas que já não existem no catálogo público (`nvidia/nemotron-3-super-120b-a12b:free`, `minimax/minimax-m3:free`, `minimax/minimax-m2.7:free`, `z-ai/glm-5.2:free`) e acrescentado `z-ai/glm-5.3:free` (sucessor do GLM 5.2, `text->text`; teste mínimo devolveu 429 transitório de provider sobrecarregado); restantes modelos aprovados atualizados nos testes.
+- Projeto de testes: `Microsoft.Extensions.Validation` fixado em `10.0.16` (corrige o aviso `NU1903` / GHSA-rqwp-67g9-2w53 transitivo); sem alteração ao runtime publicado.
+
 ### Interface
 - Nova página `/ajuda` com separadores **Guia do Utilizador** e **FAQ** (Markdown localizado PT/EN) e botão **Ajuda** no cabeçalho.
 - Links relativos na página `/ajuda`: **FAQ** ↔ **Guia do Utilizador** alternam o separador na própria app (`?tab=faq` / `?tab=guide`) sem recarregar; restantes documentos abrem no GitHub em novo separador.

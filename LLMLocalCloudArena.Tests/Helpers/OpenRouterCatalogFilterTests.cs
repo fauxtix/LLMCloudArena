@@ -8,12 +8,9 @@ public class OpenRouterCatalogFilterTests
     [InlineData("google/gemma-4-31b-it:free", true)]
     [InlineData("google/gemma-4-26b-a4b-it:free", true)]
     [InlineData("nvidia/nemotron-3-ultra-550b-a55b:free", true)]
-    [InlineData("nvidia/nemotron-3-super-120b-a12b:free", true)]
     [InlineData("nvidia/nemotron-3.5-lightning:free", true)]
     [InlineData("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", true)]
-    [InlineData("minimax/minimax-m3:free", true)]
-    [InlineData("minimax/minimax-m2.7:free", true)]
-    [InlineData("z-ai/glm-5.2:free", true)]
+    [InlineData("z-ai/glm-5.3:free", true)]
     public void EhModeloChatValido_ModelosAprovados_DevolveTrue(string modelId, bool esperado)
     {
         Assert.Equal(esperado, OpenRouterCatalogService.EhModeloChatValido(modelId));
@@ -21,6 +18,10 @@ public class OpenRouterCatalogFilterTests
 
     [Theory]
     [InlineData("openrouter/free")]
+    [InlineData("nvidia/nemotron-3-super-120b-a12b:free")]
+    [InlineData("minimax/minimax-m3:free")]
+    [InlineData("minimax/minimax-m2.7:free")]
+    [InlineData("z-ai/glm-5.2:free")]
     [InlineData("nvidia/nemotron-3.5-content-safety:free")]
     [InlineData("google/lyria-3-pro-preview")]
     [InlineData("google/lyria-3-clip-preview")]

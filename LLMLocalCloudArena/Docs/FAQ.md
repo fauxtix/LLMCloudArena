@@ -28,7 +28,7 @@ Não. Os nomes `ChatGPT`, `Grok`, etc. são **etiquetas de interface**. A app ge
 Porque neste projeto a avaliação é manual por design. A origem indica de onde veio o veredicto guardado; não há chamada automática a juízes.
 
 ### Que regra de independência devo seguir?
-Não usar como juiz um modelo da mesma família dos modelos a concurso. Hoje os concorrentes são Gemini e modelos gratuitos do OpenRouter (Gemma, Nemotron, MiniMax, GLM); o Copilot é GPT por baixo (seguro enquanto não houver GPT a concurso); um juiz DeepSeek deixa de ser independente se entrar um DeepSeek.
+Não usar como juiz um modelo da mesma família dos modelos a concurso. Hoje os concorrentes são Gemini e modelos gratuitos do OpenRouter (Gemma, Nemotron, GLM); o Copilot é GPT por baixo (seguro enquanto não houver GPT a concurso); um juiz DeepSeek deixa de ser independente se entrar um DeepSeek.
 
 ### Quantas avaliações por prompt?
 Quatro veredictos: 2 modelos × 2 juízes. Podes usar o mesmo juiz duas vezes, se necessário.

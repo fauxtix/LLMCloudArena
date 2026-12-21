@@ -25,12 +25,9 @@ public class OpenRouterCatalogService : IOpenRouterCatalogService
         "google/gemma-4-31b-it:free",
         "google/gemma-4-26b-a4b-it:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "nvidia/nemotron-3-super-120b-a12b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "minimax/minimax-m3:free",
-        "minimax/minimax-m2.7:free",
-        "z-ai/glm-5.2:free"
+        "z-ai/glm-5.3:free"
     };
 
     public OpenRouterCatalogService(HttpClient httpClient, ILogger<OpenRouterCatalogService> logger) { _httpClient = httpClient; _logger = logger; }

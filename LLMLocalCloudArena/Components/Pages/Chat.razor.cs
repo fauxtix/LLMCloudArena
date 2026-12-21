@@ -417,11 +417,14 @@ public partial class Chat : IDisposable
                     aiMessage.Reasoning = null;
                     aiMessage.Text = "...";
                     Volatile.Write(ref _firstChunkReceived, false);
+                    long lastStreamScrollMs = 0;
 
                     try
                     {
                         await foreach (var chunk in ChatService.StreamChatAsync(prepared.Payload, cts.Token))
                         {
+                            bool hasDisplayUpdate = false;
+
                             if (!string.IsNullOrEmpty(chunk.Text))
                             {
                                 if (!Volatile.Read(ref _firstChunkReceived))
@@ -436,12 +439,14 @@ public partial class Chat : IDisposable
                                     aiMessage.Text += chunk.Text;
                                 }
                                 _contextUsedTokens += ChatComposerService.EstimateTokens(chunk.Text);
+                                hasDisplayUpdate = true;
                             }
 
                             if (prepared.Payload.EnableReasoning && !string.IsNullOrWhiteSpace(chunk.Reasoning))
                             {
                                 aiMessage.Reasoning ??= string.Empty;
                                 aiMessage.Reasoning += chunk.Reasoning;
+                                hasDisplayUpdate = true;
                             }
 
                             ApplyRealUsage(chunk);
@@ -457,8 +462,18 @@ public partial class Chat : IDisposable
                             }
 
                             usedModel = model;
-                            await StreamScrollAsync();
-                            StateHasChanged();
+
+                            if (hasDisplayUpdate)
+                            {
+                                StateHasChanged();
+
+                                long nowMs = sw.ElapsedMilliseconds;
+                                if (nowMs - lastStreamScrollMs >= 50)
+                                {
+                                    lastStreamScrollMs = nowMs;
+                                    await StreamScrollAsync();
+                                }
+                            }
                         }
 
                         realServedModel ??= model;
@@ -995,7 +1010,6 @@ public partial class Chat : IDisposable
     {
         try
         {
-            await Task.Delay(10);
             if (messagesDiv.Context != null)
             {
                 await JS.InvokeVoidAsync("chatScroll.scrollDuringStream", messagesDiv);
