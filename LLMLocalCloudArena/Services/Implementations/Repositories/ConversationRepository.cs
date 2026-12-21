@@ -158,7 +158,11 @@ public class ConversationRepository : IConversationRepository
             }
             tx.Commit();
         }
-        catch (Exception ex) { _logger.LogError(ex, "Falha ao importar conversas"); }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Falha ao importar conversas");
+            return (0, 0);
+        }
         return (contagemConversas, contagemMensagens);
     }
 }

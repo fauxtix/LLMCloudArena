@@ -97,9 +97,6 @@ public sealed class ChatComposerService
             }
         }
 
-        if (trimmed.Count == 0 || trimmed[^1].Role != "user")
-            return history;
-
         return trimmed;
     }
 

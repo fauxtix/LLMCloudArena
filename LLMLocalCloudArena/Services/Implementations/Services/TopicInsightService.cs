@@ -55,10 +55,12 @@ public class TopicInsightService : ITopicInsightService
             double slot1Rating = Convert.ToDouble(b.Slot1Rating.GetValueOrDefault());
             double slot2Rating = Convert.ToDouble(b.Slot2Rating.GetValueOrDefault());
 
-            double slot1Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: true), _pesosJuiz)
-                                ?? slot1Rating;
-            double slot2Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: false), _pesosJuiz)
-                                ?? slot2Rating;
+            double slot1Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: true), _pesosJuiz,
+                                      recusaCorreta: b.Slot1RefusalHandled == 1)
+                                 ?? slot1Rating;
+            double slot2Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: false), _pesosJuiz,
+                                      recusaCorreta: b.Slot2RefusalHandled == 1)
+                                 ?? slot2Rating;
 
             var chave = (topico, b.NomeModelo, b.ModeloResolvido);
             acumulados.TryGetValue(chave, out var atual);

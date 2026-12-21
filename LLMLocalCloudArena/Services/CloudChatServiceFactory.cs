@@ -149,13 +149,20 @@ public sealed class CloudChatServiceFactory : ICloudChatService
             throw new CloudProviderTransientException($"Erro de rede ao comunicar com OpenRouter: {ex.Message}", ex);
         }
 
-        var responseBody = await response.Content.ReadAsStringAsync(ct);
-
         if (!response.IsSuccessStatusCode)
         {
             var statusCode = response.StatusCode;
+            string responseBody;
+            try
+            {
+                responseBody = await response.Content.ReadAsStringAsync(ct);
+            }
+            finally
+            {
+                response.Dispose();
+            }
+
             _logger.LogWarning("[OpenRouter] HTTP {StatusCode}: {Body}", (int)statusCode, responseBody);
-            response.Dispose();
 
             if (statusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -177,8 +184,16 @@ public sealed class CloudChatServiceFactory : ICloudChatService
             throw new InvalidOperationException($"OpenRouter: erro HTTP {(int)statusCode}: {responseBody}");
         }
 
-        var stream = await response.Content.ReadAsStreamAsync(ct);
-        return (response, new System.IO.StreamReader(stream, System.Text.Encoding.UTF8));
+        try
+        {
+            var stream = await response.Content.ReadAsStreamAsync(ct);
+            return (response, new System.IO.StreamReader(stream, System.Text.Encoding.UTF8));
+        }
+        catch
+        {
+            response.Dispose();
+            throw;
+        }
     }
 
     private async IAsyncEnumerable<CloudChatChunk> StreamGeminiInternalAsync(
@@ -297,13 +312,20 @@ public sealed class CloudChatServiceFactory : ICloudChatService
             throw new CloudProviderTransientException($"Erro de rede ao comunicar com Gemini: {ex.Message}", ex);
         }
 
-        var responseBody = await response.Content.ReadAsStringAsync(ct);
-
         if (!response.IsSuccessStatusCode)
         {
             var statusCode = response.StatusCode;
+            string responseBody;
+            try
+            {
+                responseBody = await response.Content.ReadAsStringAsync(ct);
+            }
+            finally
+            {
+                response.Dispose();
+            }
+
             _logger.LogWarning("[Gemini] HTTP {StatusCode}: {Body}", (int)statusCode, responseBody);
-            response.Dispose();
 
             if (statusCode == System.Net.HttpStatusCode.NotFound)
                 throw new InvalidOperationException($"Gemini: modelo '{model}' não encontrado ou URL incorreta.");
@@ -324,8 +346,16 @@ public sealed class CloudChatServiceFactory : ICloudChatService
             throw new InvalidOperationException($"Gemini: erro HTTP {(int)statusCode}: {responseBody}");
         }
 
-        var stream = await response.Content.ReadAsStreamAsync(ct);
-        return (response, new System.IO.StreamReader(stream, System.Text.Encoding.UTF8));
+        try
+        {
+            var stream = await response.Content.ReadAsStreamAsync(ct);
+            return (response, new System.IO.StreamReader(stream, System.Text.Encoding.UTF8));
+        }
+        catch
+        {
+            response.Dispose();
+            throw;
+        }
     }
 
     private static bool IsReasoningErrorResponse(string body)

@@ -334,7 +334,8 @@ public partial class Chat : IDisposable
         _modeloIndisponivelDetetado = false;
         _timeToFirstChunkMs = 0;
         _elapsed = 0;
-        _cts = new CancellationTokenSource();
+        var cts = new CancellationTokenSource();
+        _cts = cts;
         var sw = System.Diagnostics.Stopwatch.StartNew();
         PreparedCloudRequest? prepared = null;
         bool wasCancelled = false;
@@ -353,6 +354,7 @@ public partial class Chat : IDisposable
             IsCurrentUser = false,
             ElapsedTime = "0.00s"
         };
+        bool aiMessageAdded = false;
 
         using var timer = new System.Threading.Timer(_ =>
         {
@@ -391,6 +393,7 @@ public partial class Chat : IDisposable
             _showContextBar = true;
 
             _messages.Add(aiMessage);
+            aiMessageAdded = true;
             StateHasChanged();
             await ForceScrollToBottomAsync();
 
@@ -417,7 +420,7 @@ public partial class Chat : IDisposable
 
                     try
                     {
-                        await foreach (var chunk in ChatService.StreamChatAsync(prepared.Payload, _cts.Token))
+                        await foreach (var chunk in ChatService.StreamChatAsync(prepared.Payload, cts.Token))
                         {
                             if (!string.IsNullOrEmpty(chunk.Text))
                             {
@@ -493,7 +496,7 @@ public partial class Chat : IDisposable
         }
         catch (OperationCanceledException ex)
         {
-            bool userCancelled = _cts is { IsCancellationRequested: true };
+            bool userCancelled = cts.IsCancellationRequested;
             wasCancelled = userCancelled;
             Logger.LogWarning(ex, "Streaming excecao de cancelamento ({Provider}/{Model}). userCancelled={UserCancelled}", _activeSlotProvider, usedModel, userCancelled);
             aiMessage.Text = aiMessage.Text == "..."
@@ -521,7 +524,7 @@ public partial class Chat : IDisposable
             }
             else
             {
-                _messages.Add(new ChatMessage
+                aiMessage = new ChatMessage
                 {
                     User = L["Chat.AssistantName"],
                     Text = $"{L["Common.Error"]}: {ex.Message}",
@@ -529,7 +532,9 @@ public partial class Chat : IDisposable
                     ModelName = usedModel,
                     Provider = _activeSlotProvider,
                     IsError = true
-                });
+                };
+                _messages.Add(aiMessage);
+                aiMessageAdded = true;
             }
 
             ToastService.ShowError(ex.Message);
@@ -539,7 +544,7 @@ public partial class Chat : IDisposable
             sw.Stop();
             _elapsed = sw.Elapsed.TotalSeconds;
 
-            var aiMsg = _messages.LastOrDefault(); // m => !m.IsCurrentUser && m.Text == "...");
+            var aiMsg = aiMessageAdded && _messages.Contains(aiMessage) ? aiMessage : null;
             if (aiMsg is not null)
             {
                 if (aiMsg.Text == "..." && !wasCancelled)
@@ -578,9 +583,12 @@ public partial class Chat : IDisposable
 
             CompletePendingComparison(aiMsg, wasCancelled);
 
-            _streaming = false;
-            try { _cts?.Dispose(); } catch { }
-            _cts = null;
+            if (ReferenceEquals(_cts, cts))
+            {
+                _streaming = false;
+                _cts = null;
+            }
+            try { cts.Dispose(); } catch { }
 
             StateHasChanged();
             await ForceScrollToBottomAsync();

@@ -4,6 +4,15 @@ Todas as mudanças relevantes neste repositório. Formato inspirado em [Keep a C
 
 ## [Não lançado]
 
+### Corrigido
+- Chat: respostas OpenRouter/Gemini voltam a fazer streaming incremental (o corpo SSE deixou de ser lido por inteiro antes de mostrar os tokens) e a resposta HTTP é libertada em caso de erro de leitura.
+- Ranking, análise local e separador Tópicos usam a mesma regra de recusa correta (`REFUSAL_HANDLED`): Factual/Compliance/Relevance são excluídas da ponderação também na análise e nos tópicos.
+- UPSERT de prompts: repetir o mesmo texto mantém intactos `Descricao` e `Temperatura` do prompt existente.
+- Importação de conversas: em erro a transação faz rollback e devolve `(0, 0)` em vez de contagens parciais.
+- Corte de histórico para a janela de contexto nunca devolve o histórico original não truncado quando a última mensagem não é `user`.
+- Chat: `finally` do envio usa o `CancellationTokenSource` e a mensagem locais, evitando persistir a mensagem do utilizador como resposta ou libertar o CTS de outro envio.
+- Benchmarks: o aviso da análise local conta corretamente respostas por avaliar quando as notas ainda são nulas.
+
 ### Interface
 - Nova página `/ajuda` com separadores **Guia do Utilizador** e **FAQ** (Markdown localizado PT/EN) e botão **Ajuda** no cabeçalho.
 - Links relativos na página `/ajuda`: **FAQ** ↔ **Guia do Utilizador** alternam o separador na própria app (`?tab=faq` / `?tab=guide`) sem recarregar; restantes documentos abrem no GitHub em novo separador.

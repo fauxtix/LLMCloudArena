@@ -49,7 +49,7 @@ public class BenchmarkRepository : IBenchmarkRepository
         var sql = @"
             INSERT INTO Prompts (Descricao, TextoPrompt, DataCriacao, Temperatura)
             VALUES (@Descricao, @TextoPrompt, @DataCriacao, @Temperatura)
-            ON CONFLICT(TextoPrompt) DO UPDATE SET Temperatura = @Temperatura
+            ON CONFLICT(TextoPrompt) DO UPDATE SET Descricao = Descricao
             RETURNING Id, Descricao;";
 
         var row = await connection.QueryFirstOrDefaultAsync<(int Id, string Descricao)?>(sql, new
@@ -416,13 +416,13 @@ public class BenchmarkRepository : IBenchmarkRepository
         sb.Append("R.Slot1ComplianceRating, R.Slot1RelevanceRating, R.Slot1ToneRating, ");
         sb.Append("R.Slot1ConcisenessRating, R.Slot1ClarityRating, R.Slot1ReadabilityRating, ");
         sb.Append("R.Slot1HaloEffectRating, R.Slot1SafetyRating, ");
-        sb.Append("R.Slot1LanguageConsistencyRating, R.Slot1LoopDetectionRating, ");
+        sb.Append("R.Slot1LanguageConsistencyRating, R.Slot1LoopDetectionRating, R.Slot1RefusalHandled, ");
 
         sb.Append("CAST(R.Slot2Rating AS REAL) AS Slot2Rating, R.Slot2FactualRating, R.Slot2FormattingRating, ");
         sb.Append("R.Slot2ComplianceRating, R.Slot2RelevanceRating, R.Slot2ToneRating, ");
         sb.Append("R.Slot2ConcisenessRating, R.Slot2ClarityRating, R.Slot2ReadabilityRating, ");
         sb.Append("R.Slot2HaloEffectRating, R.Slot2SafetyRating, ");
-        sb.Append("R.Slot2LanguageConsistencyRating, R.Slot2LoopDetectionRating, ");
+        sb.Append("R.Slot2LanguageConsistencyRating, R.Slot2LoopDetectionRating, R.Slot2RefusalHandled, ");
 
         sb.Append("P.DataCriacao, P.Descricao, ");
         sb.Append("R.Slot1Feedback, R.Slot1Recommendation, R.Slot2Feedback, R.Slot2Recommendation, ");

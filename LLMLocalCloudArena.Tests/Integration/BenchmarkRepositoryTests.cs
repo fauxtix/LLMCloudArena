@@ -31,6 +31,22 @@ public class BenchmarkRepositoryTests : IClassFixture<DatabaseFixture>
     }
 
     [Fact]
+    public async Task GetOrCreate_PromptExistente_NaoAlteraDescricaoNemTemperatura()
+    {
+        string texto = $"Prompt imutável {Guid.NewGuid():N}";
+        var (id1, desc1) = await _repo.GetOrCreatePromptIdAsync(texto, "desc original", 0.25);
+        var (id2, desc2) = await _repo.GetOrCreatePromptIdAsync(texto, "desc nova", 0.85);
+
+        Assert.Equal(id1, id2);
+        Assert.Equal("desc original", desc1);
+        Assert.Equal("desc original", desc2);
+
+        double temperatura = _fixture.QueryScalar<double>(
+            "SELECT Temperatura FROM Prompts WHERE Id = @id", new { id = id1 });
+        Assert.Equal(0.25, temperatura, 3);
+    }
+
+    [Fact]
     public async Task GetOrCreate_TextosDiferentes_CriaPromptsDistintos()
     {
         var (id1, _) = await _repo.GetOrCreatePromptIdAsync("Primeiro texto único A", "a", 0.5);

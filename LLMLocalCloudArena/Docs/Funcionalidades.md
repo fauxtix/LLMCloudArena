@@ -37,7 +37,7 @@ Documentação técnica de referência da aplicação. Para a visão de produto 
 
 | Ficheiro | Responsabilidade |
 |---|---|
-| `CloudChatServiceFactory.cs` | Cria o cliente do provider (OpenRouter/Gemini) para o slot pedido. |
+| `CloudChatServiceFactory.cs` | Cria o cliente do provider (OpenRouter/Gemini) para o slot pedido e faz streaming SSE incremental. |
 | `Services/Implementations/Services/*` | `OpenRouterCatalogService`, `GeminiCatalogService`, `EvaluationCockpitService`, `LocalAnalysisService`, `TopicInsightService`, `JudgeNameService`, `DatabaseSchemaInitializer`, `DapperContext`. |
 | `ChatComposerService.cs` | Montagem do payload de chat (mensagens, temperatura, reasoning). |
 | `ChatMeasureTemperature.cs` | Análise lexical PT/EN (757 linhas) que recomenda temperatura 0.10–0.90. |
@@ -92,7 +92,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 - Streaming SSE com Markdig; cada resposta mostra modelo, tempo, tokens, tokens/s, temperatura e reasoning (bloco colapsável quando ativo).
 - **Repetir no outro slot** e **Comparar**: reenviam o último prompt ao outro provider num contexto novo; a comparação mostra as duas respostas lado a lado com acesso à avaliação.
 - **Novo Chat**, **Cancelar**, barra de contexto (reserva de 25% + recorte progressivo), aviso de língua/ mistura de idiomas, **Histórico** com separadores **Conversas** e **Benchmarks**.
-- Persistência automática: conversa + mensagens + benchmark; UPSERT do prompt por `TextoPrompt`.
+- Persistência automática: conversa + mensagens + benchmark; UPSERT do prompt por `TextoPrompt` (cria se não existir; chamadas repetidas não alteram `Descricao` nem `Temperatura`).
 
 ### Avaliação (`/avaliacao`)
 - Matriz 2×2 (modelos × juízes) e fila de veredictos pendentes.
@@ -101,7 +101,7 @@ dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 - Drafts persistem no browser (`localStorage`/JS interop).
 
 ### Benchmarks (`/benchmark-evaluations`)
-- Separador **Avaliações** (grelha com pesquisa/filtros Todos/Por Avaliar/Avaliados) e separador **Tópicos** (`TopicInsightService`, badge ≥ 4,0/5).
+- Separador **Avaliações** (grelha com pesquisa/filtros Todos/Por Avaliar/Avaliados) e separador **Tópicos** (`TopicInsightService`, badge ≥ 4,0/5, com a mesma fórmula de score do ranking incluindo a regra de recusa correta).
 - Exportação Excel (uma worksheet por juiz), PDF por modelo, imagem de gráficos/radares; eliminação seletiva; análise local em diálogo inline (`LocalAnalysisService`).
 
 ### Qualidade e Métricas (`/benchmarks`)

@@ -592,7 +592,7 @@ namespace LLMLocalCloudArena.Components.Pages
 
             if (!todosAvaliados)
             {
-                var naoAvaliados = dadosFiltrados.Count(b => b.Slot1Rating == 0 || b.Slot2Rating == 0);
+                var naoAvaliados = dadosFiltrados.Count(b => !(b.Slot1Rating > 0 && b.Slot2Rating > 0));
                 string mensagemHtml = $@"
         <div style='padding: 8px; border-left: 5px solid #e73618;'>
             <strong style='color: #e73618; font-size: 16px;'>{L["Benchmarks.AttentionWarning"]}</strong><br><br>

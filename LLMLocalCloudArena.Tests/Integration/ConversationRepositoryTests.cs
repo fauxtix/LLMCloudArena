@@ -1,4 +1,5 @@
 using Dapper;
+using LLMLocalCloudArena.Models.DTO;
 using LLMLocalCloudArena.Models.Entities;
 using LLMLocalCloudArena.Services.Implementations.Repositories;
 using LLMLocalCloudArena.Services.Interfaces.Repositories;
@@ -225,6 +226,38 @@ public class ConversationRepositoryTests : IClassFixture<DatabaseFixture>
         var restantes = await _repo.GetConversationsAsync();
         Assert.DoesNotContain(restantes, c => c.Id == primeira);
         Assert.DoesNotContain(restantes, c => c.Id == segunda);
+    }
+
+    [Fact]
+    public async Task Import_ErroDuranteGravacao_FazRollbackEDevolveZero()
+    {
+        string titulo = $"Import rollback {Guid.NewGuid():N}";
+        var itens = new List<ConversationExportItem>
+        {
+            new()
+            {
+                Titulo = titulo,
+                NomeModelo = "m",
+                DataCriacao = DateTime.UtcNow,
+                DataUltimaAtividade = DateTime.UtcNow,
+                Mensagens =
+                [
+                    new ChatConversationMessage
+                    {
+                        Role = "user",
+                        Content = null!,
+                        Timestamp = DateTime.UtcNow
+                    }
+                ]
+            }
+        };
+
+        var (convCount, msgCount) = await _repo.ImportAsync(itens);
+
+        Assert.Equal(0, convCount);
+        Assert.Equal(0, msgCount);
+        var conversas = await _repo.GetConversationsAsync();
+        Assert.DoesNotContain(conversas, c => c.Titulo == titulo);
     }
 
     [Fact]

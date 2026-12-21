@@ -167,6 +167,37 @@ public class TopicInsightServiceTests
     }
 
     [Fact]
+    public void Build_RecusaCorreta_UsaMesmaFormulaDoRanking()
+    {
+        var servico = CriarServico();
+        BenchmarkEvaluationModel Recusa(int promptId, string texto)
+        {
+            var b = Avaliacao(promptId, "Recusa", texto, 5);
+            b.Slot1FactualRating = 1;
+            b.Slot1ComplianceRating = 1;
+            b.Slot1RelevanceRating = 1;
+            b.Slot1RefusalHandled = 1;
+            b.Slot2FactualRating = 1;
+            b.Slot2ComplianceRating = 1;
+            b.Slot2RelevanceRating = 1;
+            b.Slot2RefusalHandled = 1;
+            return b;
+        }
+
+        var benchmarks = new List<BenchmarkEvaluationModel>
+        {
+            Recusa(1, "quem foi o rei Dom Dinis?"),
+            Recusa(2, "quem foi o rei D. Afonso Henriques?")
+        };
+
+        var resultado = servico.Build(benchmarks);
+
+        var historia = Assert.Single(resultado, r => r.Topic == PromptTopic.Historia);
+        Assert.Equal(5.0, historia.BestScore);
+        Assert.True(historia.Recommended);
+    }
+
+    [Fact]
     public void Build_UsaOMesmoNomeDoModeloDaGrelhaDeAvaliacoes()
     {
         var servico = CriarServico();

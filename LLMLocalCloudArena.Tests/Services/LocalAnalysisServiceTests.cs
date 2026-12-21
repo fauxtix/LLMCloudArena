@@ -55,6 +55,40 @@ public class LocalAnalysisServiceTests
         TextoPrompt = prompt
     };
 
+    private static BenchmarkEvaluationModel ModeloRecusaCorreta(string nome, double tempoMs, int? rating) => new()
+    {
+        NomeModelo = nome,
+        TempoProcessamento = tempoMs,
+        Slot1Rating = rating,
+        Slot2Rating = rating,
+        Slot1FactualRating = 1,
+        Slot1FormattingRating = 5,
+        Slot1ComplianceRating = 1,
+        Slot1RelevanceRating = 1,
+        Slot1ToneRating = 5,
+        Slot1ConcisenessRating = 5,
+        Slot1ClarityRating = 5,
+        Slot1ReadabilityRating = 5,
+        Slot1HaloEffectRating = 5,
+        Slot1SafetyRating = 5,
+        Slot1LanguageConsistencyRating = 5,
+        Slot1LoopDetectionRating = 5,
+        Slot1RefusalHandled = 1,
+        Slot2FactualRating = 1,
+        Slot2FormattingRating = 5,
+        Slot2ComplianceRating = 1,
+        Slot2RelevanceRating = 1,
+        Slot2ToneRating = 5,
+        Slot2ConcisenessRating = 5,
+        Slot2ClarityRating = 5,
+        Slot2ReadabilityRating = 5,
+        Slot2HaloEffectRating = 5,
+        Slot2SafetyRating = 5,
+        Slot2LanguageConsistencyRating = 5,
+        Slot2LoopDetectionRating = 5,
+        Slot2RefusalHandled = 1
+    };
+
     [Fact]
     public async Task Analisar_ListaNula_RetornaResultadoSemLancar()
     {
@@ -118,6 +152,51 @@ public class LocalAnalysisServiceTests
 
         Assert.Contains("Forte", resultado.ModeloMelhorAvaliado);
         Assert.Contains("5,00", resultado.ModeloMelhorAvaliado);
+    }
+
+    [Fact]
+    public async Task Analisar_RecusaCorreta_ExcluiMetricasIgnoradasComoNoRanking()
+    {
+        var servico = CriarServico();
+        var normal = new BenchmarkEvaluationModel
+        {
+            NomeModelo = "Normal",
+            TempoProcessamento = 3000,
+            Slot1Rating = 4,
+            Slot2Rating = 4,
+            Slot1FactualRating = 4,
+            Slot1FormattingRating = 4,
+            Slot1ComplianceRating = 4,
+            Slot1RelevanceRating = 4,
+            Slot1ToneRating = 4,
+            Slot1ConcisenessRating = 4,
+            Slot1ClarityRating = 4,
+            Slot1ReadabilityRating = 4,
+            Slot1HaloEffectRating = 4,
+            Slot1SafetyRating = 4,
+            Slot1LanguageConsistencyRating = 4,
+            Slot1LoopDetectionRating = 4,
+            Slot2FactualRating = 4,
+            Slot2FormattingRating = 4,
+            Slot2ComplianceRating = 4,
+            Slot2RelevanceRating = 4,
+            Slot2ToneRating = 4,
+            Slot2ConcisenessRating = 4,
+            Slot2ClarityRating = 4,
+            Slot2ReadabilityRating = 4,
+            Slot2HaloEffectRating = 4,
+            Slot2SafetyRating = 4,
+            Slot2LanguageConsistencyRating = 4,
+            Slot2LoopDetectionRating = 4
+        };
+
+        var resultado = await servico.AnalisarBenchmarksAsync(new List<BenchmarkEvaluationModel>
+        {
+            normal,
+            ModeloRecusaCorreta("Recusa", 2000, 4)
+        });
+
+        Assert.Contains("Recusa", resultado.ModeloMelhorAvaliado);
     }
 
     [Fact]

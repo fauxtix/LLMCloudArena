@@ -33,6 +33,7 @@ public class BenchmarkEvaluationModel
     public int? Slot1SafetyRating { get; set; }
     public int? Slot1LanguageConsistencyRating { get; set; }
     public int? Slot1LoopDetectionRating { get; set; }
+    public int? Slot1RefusalHandled { get; set; }
 
     public int? Slot2FactualRating { get; set; }
     public int? Slot2FormattingRating { get; set; }
@@ -46,6 +47,7 @@ public class BenchmarkEvaluationModel
     public int? Slot2SafetyRating { get; set; }
     public int? Slot2LanguageConsistencyRating { get; set; }
     public int? Slot2LoopDetectionRating { get; set; }
+    public int? Slot2RefusalHandled { get; set; }
 
     public string Slot1Feedback { get; set; } = string.Empty;
     public string Slot1Recommendation { get; set; } = string.Empty;

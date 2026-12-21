@@ -72,9 +72,11 @@ public class LocalAnalysisService : IAnalysisService
             double slot1Rating = Convert.ToDouble(b.Slot1Rating.GetValueOrDefault());
             double slot2Rating = Convert.ToDouble(b.Slot2Rating.GetValueOrDefault());
 
-            double slot1Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: true), _pesosJuiz)
+            double slot1Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: true), _pesosJuiz,
+                                      recusaCorreta: b.Slot1RefusalHandled == 1)
                                  ?? slot1Rating;
-            double slot2Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: false), _pesosJuiz)
+            double slot2Score = ScoreCalculator.CalcularScoreFinal(ParaInputJuiz(b, slot1: false), _pesosJuiz,
+                                      recusaCorreta: b.Slot2RefusalHandled == 1)
                                  ?? slot2Rating;
 
             return new

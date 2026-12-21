@@ -119,6 +119,24 @@ public class ChatComposerServiceTests
     }
 
     [Fact]
+    public void BuildHistory_JanelaPequenaETerminaEmAssistant_NaoDevolveHistoricoOriginal()
+    {
+        var mensagens = new List<ChatMessage>
+        {
+            Msg(true, new string('a', 400)),
+            Msg(false, new string('b', 400)),
+            Msg(true, new string('c', 400)),
+            Msg(false, "resposta final")
+        };
+
+        var historia = ChatComposerService.BuildHistory(mensagens, "", "welcome", contextLength: 100);
+
+        Assert.Single(historia);
+        Assert.Equal("resposta final", historia[0].Content);
+        Assert.Equal("assistant", historia[0].Role);
+    }
+
+    [Fact]
     public void BuildHistory_ComJanelaSuficiente_NaoTrunca()
     {
         var mensagens = new List<ChatMessage>
