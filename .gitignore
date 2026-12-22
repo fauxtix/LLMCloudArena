@@ -383,3 +383,5 @@ LLMLocalCloudArena/appsettings.Local.json
 # Capturas em bruto da apresentação e imagens de referência (versionadas para consulta individual)
 # Pasta temporária de trabalho das versões EN (não versionada)
 LLMLocalCloudArena/Screenshots/en/Temp/
+# Backup local de imagens (não versionado)
+LLMLocalCloudArena/wwwroot/images/Bak/
