@@ -1,5 +1,7 @@
 # Arquitetura — LLM Cloud Arena
 
+> **TL;DR (EN):** High-level architecture of LLM Cloud Arena: a Blazor Server UI talks to OpenRouter and Gemini through `CloudChatServiceFactory` (SSE streaming, context-window trimming, automatic temperature, resolved-model tracking). Evaluation is manual-assisted — the cockpit builds an audit prompt (`[CRITICAL CONTEXT]` with training year, theme, topic and expected language), the user pastes the external judge's verdict back, and `EvaluationParser` → `JudgeLanguageGuard` → `ScoreCalculator` produce the scores. Results are stored in local SQLite (`cloud_arena.db`) and processed locally (`LocalAnalysisService`, `TopicInsightService`) with Excel/PDF exports. Also summarises provider fallbacks, data persistence and the relationship with the twin OllamaArena repo.
+
 Complementa [`Funcionalidades.md`](./Funcionalidades.md) e o README. O objetivo é explicar **como as peças encaixam**, sobretudo para quem chega do repositório gémeo **`fauxtix/OllamaArena`**.
 
 ## 1. Visão de alto nível

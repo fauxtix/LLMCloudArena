@@ -1,5 +1,7 @@
 # Changelog
 
+> **TL;DR (EN):** Repository change history in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style. Entries are written in Portuguese; see the `[Não lançado]` (Unreleased) and `[0.1.0]` sections for fixes, performance, maintenance, UI and documentation changes.
+
 Todas as mudanças relevantes neste repositório. Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/).
 
 ## [Não lançado]

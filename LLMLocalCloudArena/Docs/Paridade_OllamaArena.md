@@ -1,5 +1,7 @@
 # Paridade com o repositório gémeo OllamaArena
 
+> **TL;DR (EN):** Comparison between LLM Cloud Arena and its twin repo `fauxtix/OllamaArena`. Both are parallel data-driven labs sharing the same evaluation method (12 metrics, weights, `[CRITICAL CONTEXT]`, language guard, `ScoreCalculator`), but cloud vs. local: here models are free cloud models (OpenRouter `:free` allowlist + Gemini free tier) judged manually by external chats pasted into the cockpit, with no hardware needed. The doc lists shared features, what is exclusive to each repo (e.g. dual-slot chat/Compare/evaluation cockpit here; local model management/automated API judging there), deliberate methodological differences, equivalent documentation files and a short backlog.
+
 Este documento mapeia o que é **comum**, **exclusivo de cada lado** e **deliberadamente diferente** entre o **LLM Cloud Arena** (este repo) e o **OllamaArena** (`fauxtix/OllamaArena`).
 
 > Os dois projetos não são um fork um do outro: partilham a filosofia de engenharia orientada a dados e o método de avaliação (12 métricas, pesos, `[CRITICAL CONTEXT]`, guarda de língua, `ScoreCalculator`), mas aplicam-no a mundos diferentes — modelos cloud gratuitos vs. modelos locais via Ollama.

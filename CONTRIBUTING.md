@@ -1,5 +1,7 @@
 # Contribuir para o LLM Cloud Arena
 
+> **TL;DR (EN):** Personal open lab — small, focused PRs are welcome. Run locally on Windows + PowerShell 5.1 with .NET 10: `cd LLMLocalCloudArena; dotnet watch run` and open `https://localhost:7250`. After changing code, run `dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj` and `dotnet build LLMLocalCloudArena.slnx`; any failing test blocks the task. Never commit `cloud_arena.db*` or `appsettings.Local.json` (they contain API keys). Follow existing patterns, keep diffs minimal, keep PT/EN docs in parity, and report vulnerabilities privately per `SECURITY.md`. `deploy-iis.yml` is manual and only applies to the maintainer's runner; `build.yml` is the relevant CI check.
+
 Obrigado pelo interesse. Este é um **laboratório pessoal** mantido em aberto: sugestões, issues e PRs são bem-vindos, mas mantém as alterações pequenas e focadas.
 
 ## Antes de começar

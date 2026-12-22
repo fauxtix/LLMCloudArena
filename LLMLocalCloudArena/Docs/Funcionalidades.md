@@ -1,5 +1,7 @@
 # Funcionalidades — LLM Cloud Arena
 
+> **TL;DR (EN):** Technical reference for LLM Cloud Arena: ASP.NET Core .NET 10 + Blazor Server + FluentUI Blazor, SQLite + Dapper, two free cloud chat providers (OpenRouter `:free` allowlist and Google Gemini free tier) in independent slots, and two external manual judges whose verdicts are pasted into an evaluation cockpit and parsed into 12 weighted quality metrics. Covers pages/routes, services and helpers, database schema, configuration, IIS deploy/CI-CD, tests and per-page details. The `README.md` is the product overview; see sections below for implementation details.
+
 Documentação técnica de referência da aplicação. Para a visão de produto (com capturas e fluxo de utilizador), ver o [`README.md`](../../README.md) e a apresentação [`LLM_Cloud_Arena_Apresentacao.pptx`](../Screenshots/LLM_Cloud_Arena_Apresentacao.pptx).
 
 > Este documento segue o modelo do repositório gémeo **`fauxtix/OllamaArena`** (`OllamaArena/Docs/Funcionalidades.md`). Onde lá está o Ollama local, aqui estão os providers cloud gratuitos (OpenRouter e Gemini).
