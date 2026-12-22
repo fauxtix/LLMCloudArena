@@ -22,7 +22,7 @@ O juiz é **o chat que já tem aberto**: ChatGPT, Copilot, DeepSeek, Claude, Qwe
 A aplicação é mais do que um simples chat: é um **laboratório com método fixo** — 12 métricas ponderadas, contexto justo (ano de treino do modelo avaliado), classificação de tema e guarda de língua. Os nomes dos juízes são apenas **etiquetas de interface**: a app não chama, não verifica e não sabe qual foi o modelo real que julgou.
 
 ### 📸 Screenshots e apresentação
-A pasta **`LLMLocalCloudArena/Screenshots/`** guarda as capturas de ecrã e diagramas usados na apresentação **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9, template azul-escuro com acento Fluent), que organiza as imagens na ordem deste README. Os PNGs em bruto são a fonte das slides (não versionados — ver `.gitignore`); o `.pptx` é o artefacto versionado. Para regenerar a apresentação depois de atualizar as capturas, corre:
+A pasta **`LLMLocalCloudArena/Screenshots/`** guarda as capturas de ecrã e diagramas usados na apresentação **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9, template azul-escuro com acento Fluent), que organiza as imagens na ordem deste README. Os PNGs em bruto são a fonte das slides e ficam versionados para consulta individual, incluindo a subpasta `en/` com as versões em inglês; o `.pptx` é o artefacto de apresentação. Para regenerar a apresentação depois de atualizar as capturas, corre:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screenshots\gerar_apresentacao.ps1"

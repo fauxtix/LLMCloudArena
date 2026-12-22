@@ -380,6 +380,6 @@ LLMLocalCloudArena/appsettings.Local.json
 # Configuração local do harness de agentes (não faz parte da app)
 .opencode/
 
-# Capturas em bruto usadas na apresentação (já embebidas no .pptx versionado)
-# Descomentar/remover se passarem a ser referenciadas no README
-LLMLocalCloudArena/Screenshots/*.png
+# Capturas em bruto da apresentação e imagens de referência (versionadas para consulta individual)
+# Pasta temporária de trabalho das versões EN (não versionada)
+LLMLocalCloudArena/Screenshots/en/Temp/

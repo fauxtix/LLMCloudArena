@@ -22,7 +22,7 @@ The judge is **the chat you already have open**: ChatGPT, Copilot, DeepSeek, Cla
 This application is more than a simple chat: it is a **laboratory with a fixed method** — 12 weighted metrics, fair context (the evaluated model's training year), theme classification and a language guard. Judge names are just **UI labels**: the app does not call, verify or know which model actually produced the verdict.
 
 ### 📸 Screenshots and presentation
-The **`LLMLocalCloudArena/Screenshots/`** folder holds the screenshots and diagrams used in **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9, dark-blue template with Fluent accent), which organises the images in the order of this README. The raw PNGs are the source for the slides (not versioned — see `.gitignore`); the `.pptx` is the versioned artefact. To regenerate the deck after updating the screenshots, run:
+The **`LLMLocalCloudArena/Screenshots/`** folder holds the screenshots and diagrams used in **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9, dark-blue template with Fluent accent), which organises the images in the order of this README. The raw PNGs are the source for the slides and are versioned for individual browsing, including the `en/` subfolder with the English versions; the `.pptx` is the presentation artefact. To regenerate the deck after updating the screenshots, run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screenshots\gerar_apresentacao.ps1"
@@ -93,7 +93,7 @@ What is **conceptually and deliberately shared**: the 12 metrics, the `[CRITICAL
 
 ## ⚡ Benchmarking Laboratory (Performance Tests)
 
-![Benchmarking flow — single prompt, send to models, measure metrics and local storage](LLMLocalCloudArena/wwwroot/images/features/en/benchmark.jpg)
+![Benchmarking laboratory — one prompt sent to both models, metrics measured and stored locally](LLMLocalCloudArena/Screenshots/en/benchmarking.png)
 
 Turn every conversation into a scientific test. Every time you send a message, the app automatically measures the model's behaviour in real time. The prompt is deduplicated in the database (UPSERT on unique text) — each prompt appears only once, with all responses from multiple models grouped together:
 
@@ -122,7 +122,7 @@ With this data collected automatically, you can:
 
 ## ⚖️ Evaluation by Two External Judges (cockpit)
 
-![Evaluation flow — copy prompt, external judge, paste verdict, parse 12 metrics and save](LLMLocalCloudArena/wwwroot/images/features/en/evaluation.jpg)
+![Evaluation cockpit — copy prompt, paste verdict, parse the 12 metrics](LLMLocalCloudArena/Screenshots/en/evaluation.png)
 
 Evaluation is manual but assisted. The judges are **two external chats of your choice** — any service where you can paste a prompt in a browser works: ChatGPT, Copilot, DeepSeek, Claude, Qwen, Grok… Settings only store the **name** of each judge: the app does not call, verify or know which model actually answered. The `ChatGPT` and `Grok` defaults are just examples.
 
@@ -155,7 +155,7 @@ The normal workflow uses **one browser tab per judge** and produces **four verdi
 
 ### 📊 The 12 quality metrics (1–5 scale)
 
-![The 12 quality metrics and their weights](LLMLocalCloudArena/wwwroot/images/features/en/metrics.jpg)
+![The 12 quality metrics (1–5 scale) and their weights](LLMLocalCloudArena/Screenshots/en/metrics.png)
 
 Each judge evaluates the response on **12 independent criteria** (1 = poor … 5 = excellent), plus the **Overall** score:
 
@@ -180,7 +180,7 @@ The **Overall** score weighs the 12 metrics (**Factual** has the highest weight,
 
 ## 📈 Dashboard
 
-![Dashboard flow — benchmarks and evaluations aggregated into radar, ranking, head-to-head and trend](LLMLocalCloudArena/wwwroot/images/features/en/dashboard.jpg)
+![Dashboard — radar, ranking, head-to-head and score trend](LLMLocalCloudArena/Screenshots/en/dashboard.png)
 
 The **Dashboard** panel consolidates everything the judges have evaluated into a single screen:
 
@@ -193,7 +193,7 @@ The **Dashboard** panel consolidates everything the judges have evaluated into a
 
 ## 💬 Chat Interface
 
-![Chat flow — user, prompt, providers, streaming response, benchmark and local storage](LLMLocalCloudArena/wwwroot/images/features/en/chat.jpg)
+![Chat interface — dual provider slots, streaming and comparison](LLMLocalCloudArena/Screenshots/en/chat.png)
 
 Although the main focus is benchmarking responses, the chat interface also works as a **regular daily chat**: just converse and get quality answers from cloud models (OpenRouter and Gemini), with no evaluation setup required — benchmarking is optional and the evaluation cockpit is only used when you open **Evaluation** or click **“Evaluate”**.
 
@@ -221,7 +221,7 @@ Although the main focus is benchmarking responses, the chat interface also works
 
 ## 📂 OpenRouter Model Catalog
 
-![Model catalog flow — OpenRouter catalog, free filter, indices and model selection](LLMLocalCloudArena/wwwroot/images/features/en/catalog.jpg)
+![OpenRouter model catalog — free filter and Artificial Analysis indices](LLMLocalCloudArena/Screenshots/en/catalog.png)
 
 The **Model Cloud** panel lets you explore the full catalog of models available on OpenRouter:
 
@@ -236,7 +236,7 @@ The **Model Cloud** panel lets you explore the full catalog of models available 
 
 ## 📝 Prompt Management and Editing
 
-![Prompt management — open files, built-in editor, save/cancel and immediate effect](LLMLocalCloudArena/wwwroot/images/features/en/prompts.jpg)
+![Prompt management — built-in editor with save/cancel](LLMLocalCloudArena/Screenshots/en/prompts.png)
 
 Adjust the "character" and guidelines of your AI assistant without leaving the app:
 
@@ -248,7 +248,7 @@ Adjust the "character" and guidelines of your AI assistant without leaving the a
 
 ## 📋 Test Plan
 
-![Test plan — 15 cases, prompt and expected theme, manual check and PT/EN viewer](LLMLocalCloudArena/wwwroot/images/features/en/test-plan.jpg)
+![Test plan — 15 cases with prompt, expected theme and checklist](LLMLocalCloudArena/Screenshots/en/test-plan.png)
 
 A practical tool for validating model behavior with **ready-to-use sample prompts** — beyond *how well* models answer, it shows how they behave in demanding situations:
 
@@ -260,7 +260,7 @@ A practical tool for validating model behavior with **ready-to-use sample prompt
 
 ## 🧪 Comparing Models
 
-![Methodology — 5 steps to compare models reproducibly](LLMLocalCloudArena/wwwroot/images/features/en/methodology.jpg)
+![Comparing models — reproducible 5-step methodology](LLMLocalCloudArena/Screenshots/en/compare-models.png)
 
 The **Compare** button (header) opens the **`/comparar-modelos`** guide — a **read-only** page with the methodology to turn the lab into a reproducible comparison method:
 
@@ -276,7 +276,7 @@ As with the **Test Plan**, the content is read-only and rendered as formatted Ma
 
 ## 📊 System Logs
 
-![System logs — Serilog in SQLite, filters, search, exception details and selective deletion](LLMLocalCloudArena/wwwroot/images/features/en/logs.jpg)
+![System logs — Serilog viewer with filters and search](LLMLocalCloudArena/Screenshots/en/logs.png)
 
 The **System Logs** panel lets you monitor the application's internal activity:
 
@@ -290,9 +290,13 @@ The **System Logs** panel lets you monitor the application's internal activity:
 
 ## 🧭 User Experience
 
+![User experience — side-menu navigation flow](LLMLocalCloudArena/Screenshots/en/user-experience.png)
+
 Navigation is simple. The side menu shows every section of the app: **Chat** (with **Compare**), **Evaluation** (verdict cockpit), **Benchmarks** (results), **Quality & Metrics** (prompts and responses), **Dashboard**, **Model Cloud**, **Prompts**, **Logs** and **Settings**.
 
 ### 🧭 Menu map: primary vs alternative
+
+![Menu map — sidebar routes, comparison table and global header](LLMLocalCloudArena/Screenshots/en/menu-map.png)
 
 | Menu | Route | Role | When to use |
 |---|---|---|---|
@@ -331,6 +335,8 @@ Start by sending a message in the Chat — the app handles everything else.
 
 ## ⚠️ Limits and honesty
 
+![Limits and honesty — what the app does and does not guarantee](LLMLocalCloudArena/Screenshots/en/limits.png)
+
 This is a **personal arena**, not an authority. In practice:
 
 - **Evaluation is manual by design** (independence and zero cost): **4 verdicts per prompt** (2 models × 2 judges). A batch of 5 prompts ≈ 45–60 min;
@@ -354,6 +360,8 @@ What the app does guarantee: **a reproducible method** (template, `[CRITICAL CON
 ---
 
 ## 🚀 How to run and test
+
+![How to run and test — prerequisites and steps](LLMLocalCloudArena/Screenshots/en/run-test.png)
 
 ### Prerequisites
 - **[.NET 10 SDK](https://dotnet.microsoft.com/download)** installed;
@@ -402,17 +410,22 @@ The weights of the 12 evaluation metrics are configurable in `appsettings.json` 
 
 ### Database
 
-![Local data flow — conversations and benchmarks, SQLite, Excel/PDF export and backup](LLMLocalCloudArena/wwwroot/images/features/en/local-data.jpg)
+![SQLite database — schema and data flow](LLMLocalCloudArena/Screenshots/en/database.png)
 
 The SQLite database (`cloud_arena.db`) is created automatically on first start and **is not versioned** (it's in `.gitignore` since it contains API keys). The schema is initialized by `DatabaseSchemaInitializer` with 6 tables: `Prompts`, `Respostas`, `Conversas`, `ConversaMensagens`, `Configuracoes` and `Logs`. The `Respostas` table includes additional columns for the resolved model (`ModeloResolvido`), judge origins (`Slot1Origem`, `Slot2Origem`), **judge name snapshots** (`Slot1JuizNome`, `Slot2JuizNome`), **evaluation timestamps** (`Slot1AvaliadoEm`, `Slot2AvaliadoEm`), refusal states (`Slot1RefusalHandled`, `Slot2RefusalHandled`) and the 24 metric ratings (12 × 2 slots).
 
 ### Tests
+
+![.NET test suite — unit and SQLite integration tests](LLMLocalCloudArena/Screenshots/en/tests-infographic.png)
+
 ```bash
 dotnet test LLMLocalCloudArena.Tests/LLMLocalCloudArena.Tests.csproj
 ```
 The test suite includes pure logic unit tests (ScoreCalculator, EvaluationParser, PromptThemeClassifier, JudgeLanguageGuard, EvaluationCockpitService, TrainingYearResolver, etc.), model tests and SQLite integration tests (including the judge snapshot).
 
 ### CI/CD and Deployment (IIS)
+
+![CI/CD — automated build + test pipeline](LLMLocalCloudArena/Screenshots/en/cicd-pipeline.png)
 
 The repository includes two GitHub Actions workflows:
 
@@ -426,6 +439,8 @@ The repository includes two GitHub Actions workflows:
   - **Validates and auto-repairs the `web.config`** after the copy (fixes 500.19 corruption);
   - Writes `Security.EnableHttpsRedirection=false` into the server's `appsettings.Local.json`;
   - Runs an HTTP **smoke test** (expects 200) against `http://localhost:<port>`.
+
+![IIS deploy flow — self-hosted runner](LLMLocalCloudArena/Screenshots/en/cicd-deploy.png)
 
 ---
 

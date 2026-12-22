@@ -1,6 +1,6 @@
 # Guia: Apresentação de Screenshots (`LLM_Cloud_Arena_Apresentacao.pptx`)
 
-> **TL;DR (EN):** How the screenshot deck is built and regenerated. `LLMLocalCloudArena/Screenshots/` holds the raw PNG captures (local, gitignored) and the generated `LLM_Cloud_Arena_Apresentacao.pptx` (versioned, 16:9). To rebuild it after updating screenshots on Windows with PowerPoint 2016+, run: `powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screenshots\gerar_apresentacao.ps1"`. The script reads the PNGs plus the two intro images in `wwwroot/images/`, applies a dark-blue Fluent template with transitions and 10 s auto-advance, and saves/overwrites the `.pptx`. Adapted from the twin `fauxtix/OllamaArena` repo.
+> **TL;DR (EN):** How the screenshot deck is built and regenerated. `LLMLocalCloudArena/Screenshots/` holds the raw PNG captures (versioned, with English versions in `en/`) and the generated `LLM_Cloud_Arena_Apresentacao.pptx` (versioned, 16:9). To rebuild it after updating screenshots on Windows with PowerPoint 2016+, run: `powershell -NoProfile -ExecutionPolicy Bypass -File "LLMLocalCloudArena\Screenshots\gerar_apresentacao.ps1"`. The script reads the PNGs plus the two intro images in `wwwroot/images/`, applies a dark-blue Fluent template with transitions and 10 s auto-advance, and saves/overwrites the `.pptx`. Adapted from the twin `fauxtix/OllamaArena` repo.
 
 O repositório inclui a pasta **`LLMLocalCloudArena/Screenshots/`** com capturas de ecrã (PNG) das principais páginas e diagramas da aplicação, e a apresentação **`LLM_Cloud_Arena_Apresentacao.pptx`** (16:9), que as organiza num deck.
 
@@ -12,7 +12,7 @@ O repositório inclui a pasta **`LLMLocalCloudArena/Screenshots/`** com capturas
 | `LLM_Cloud_Arena_Apresentacao.pptx` | **Apresentação gerada** a partir das capturas (ver estrutura abaixo). É o artefacto versionado no Git. |
 | `gerar_apresentacao.ps1` | Script PowerShell (COM do PowerPoint) que regenera o `.pptx` a partir das capturas presentes na pasta. |
 
-> Os PNGs são as imagens em bruto usadas na apresentação; estão listados no `.gitignore` (não versionados) para evitar duplicar ~25 MB que já viajam dentro do `.pptx`. Se passarem a ser referenciados no README, remova a linha correspondente do `.gitignore`.
+> Os PNGs são as imagens em bruto usadas na apresentação e ficam versionados para consulta individual, incluindo a subpasta `en/` com as versões em inglês. O `.pptx` continua a ser o artefacto de apresentação.
 
 ## 2. Estrutura do deck (16:9 — 960 × 540 pt)
 
